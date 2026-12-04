@@ -1,0 +1,142 @@
++ <BUILD_HOST>\.platformio\penv\Scripts\pio.exe run -e esp32s3_sup_comp01_c0_o3
+Processing esp32s3_sup_comp01_c0_o3 (platform: espressif32; board: esp32-s3-devkitc-1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-s3-devkitc-1.html
+PLATFORM: Espressif 32 (7.0.1) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 8MB Flash
+DEBUG: Current (esp-builtin) On-board (esp-builtin) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5 
+ - toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 33 compatible libraries
+Scanning dependencies...
+No dependencies
+Building in release mode
+[sup_comp01] pio_strip_os: removed -Os from nothing
+Retrieving maximum program size .pio\build\esp32s3_sup_comp01_c0_o3\firmware.elf
+Checking size .pio\build\esp32s3_sup_comp01_c0_o3\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [====      ]  36.1% (used 118352 bytes from 327680 bytes)
+Flash: [==        ]  21.9% (used 730793 bytes from 3342336 bytes)
+========================= [SUCCESS] Took 4.19 seconds =========================
+
+Environment               Status    Duration
+------------------------  --------  ------------
+esp32s3_sup_comp01_c0_o3  SUCCESS   00:00:04.189
+========================= 1 succeeded in 00:00:04.189 =========================
++ <BUILD_HOST>\.platformio\penv\Scripts\pio.exe run -e esp32s3_sup_comp01_c0_o3 -t upload --upload-port COM7
+Processing esp32s3_sup_comp01_c0_o3 (platform: espressif32; board: esp32-s3-devkitc-1; framework: arduino)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+CONFIGURATION: https://docs.platformio.org/page/boards/espressif32/esp32-s3-devkitc-1.html
+PLATFORM: Espressif 32 (7.0.1) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+HARDWARE: ESP32S3 240MHz, 320KB RAM, 8MB Flash
+DEBUG: Current (esp-builtin) On-board (esp-builtin) External (cmsis-dap, esp-bridge, esp-prog, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa)
+PACKAGES: 
+ - framework-arduinoespressif32 @ 3.20017.241212+sha.dcc1105b 
+ - tool-esptoolpy @ 2.41100.0 (4.11.0) 
+ - tool-mkfatfs @ 2.0.1 
+ - tool-mklittlefs @ 1.203.210628 (2.3) 
+ - tool-mkspiffs @ 2.230.0 (2.30) 
+ - toolchain-riscv32-esp @ 8.4.0+2021r2-patch5 
+ - toolchain-xtensa-esp32s3 @ 8.4.0+2021r2-patch5
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 33 compatible libraries
+Scanning dependencies...
+No dependencies
+Building in release mode
+[sup_comp01] pio_strip_os: removed -Os from nothing
+Retrieving maximum program size .pio\build\esp32s3_sup_comp01_c0_o3\firmware.elf
+Checking size .pio\build\esp32s3_sup_comp01_c0_o3\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [====      ]  36.1% (used 118352 bytes from 327680 bytes)
+Flash: [==        ]  21.9% (used 730793 bytes from 3342336 bytes)
+Configuring upload protocol...
+AVAILABLE: cmsis-dap, esp-bridge, esp-builtin, esp-prog, espota, esptool, iot-bus-jtag, jlink, minimodule, olimex-arm-usb-ocd, olimex-arm-usb-ocd-h, olimex-arm-usb-tiny-h, olimex-jtag-tiny, tumpa
+CURRENT: upload_protocol = esptool
+Looking for upload port...
+Using manually specified: COM7
+Uploading .pio\build\esp32s3_sup_comp01_c0_o3\firmware.bin
+esptool.py v4.11.0
+Serial port COM7
+Connecting...
+Chip is ESP32-S3 (QFN56) (revision v0.2)
+Features: WiFi, BLE, Embedded PSRAM 8MB (AP_3v3)
+Crystal is 40MHz
+MAC: <BOARD_MAC>
+Uploading stub...
+Running stub...
+Stub running...
+Changing baud rate to 460800
+Changed.
+Configuring flash size...
+Flash will be erased from 0x00000000 to 0x00003fff...
+Flash will be erased from 0x00008000 to 0x00008fff...
+Flash will be erased from 0x0000e000 to 0x0000ffff...
+Flash will be erased from 0x00010000 to 0x000c2fff...
+SHA digest in image updated
+Compressed 15104 bytes to 10429...
+Writing at 0x00000000... (100 %)
+Wrote 15104 bytes (10429 compressed) at 0x00000000 in 0.3 seconds (effective 363.8 kbit/s)...
+Hash of data verified.
+Compressed 3072 bytes to 146...
+Writing at 0x00008000... (100 %)
+Wrote 3072 bytes (146 compressed) at 0x00008000 in 0.0 seconds (effective 904.4 kbit/s)...
+Hash of data verified.
+Compressed 8192 bytes to 47...
+Writing at 0x0000e000... (100 %)
+Wrote 8192 bytes (47 compressed) at 0x0000e000 in 0.0 seconds (effective 1321.3 kbit/s)...
+Hash of data verified.
+Compressed 731152 bytes to 560468...
+Writing at 0x00010000... (2 %)
+Writing at 0x00015aad... (5 %)
+Writing at 0x0001a251... (8 %)
+Writing at 0x0001ec63... (11 %)
+Writing at 0x00023160... (14 %)
+Writing at 0x0002782d... (17 %)
+Writing at 0x0002bcd7... (20 %)
+Writing at 0x000301f4... (22 %)
+Writing at 0x00034705... (25 %)
+Writing at 0x00038ad2... (28 %)
+Writing at 0x0003cda0... (31 %)
+Writing at 0x0004107d... (34 %)
+Writing at 0x0004530a... (37 %)
+Writing at 0x000496df... (40 %)
+Writing at 0x0004db25... (42 %)
+Writing at 0x00051f3b... (45 %)
+Writing at 0x00056249... (48 %)
+Writing at 0x0005a507... (51 %)
+Writing at 0x0005e7c7... (54 %)
+Writing at 0x00062a6d... (57 %)
+Writing at 0x00066ddf... (60 %)
+Writing at 0x0006b06f... (62 %)
+Writing at 0x0006f2b9... (65 %)
+Writing at 0x0007689c... (68 %)
+Writing at 0x00084ae1... (71 %)
+Writing at 0x0008a12d... (74 %)
+Writing at 0x0008faa5... (77 %)
+Writing at 0x00095255... (80 %)
+Writing at 0x0009a797... (82 %)
+Writing at 0x0009fd9f... (85 %)
+Writing at 0x000a52c3... (88 %)
+Writing at 0x000aa8e9... (91 %)
+Writing at 0x000b0e83... (94 %)
+Writing at 0x000b99e5... (97 %)
+Writing at 0x000c122c... (100 %)
+Wrote 731152 bytes (560468 compressed) at 0x00010000 in 12.6 seconds (effective 466.0 kbit/s)...
+Hash of data verified.
+
+Leaving...
+Hard resetting via RTS pin...
+========================= [SUCCESS] Took 20.05 seconds =========================
+
+Environment               Status    Duration
+------------------------  --------  ------------
+esp32s3_sup_comp01_c0_o3  SUCCESS   00:00:20.046
+========================= 1 succeeded in 00:00:20.046 =========================

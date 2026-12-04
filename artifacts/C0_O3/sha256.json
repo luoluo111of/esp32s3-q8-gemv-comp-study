@@ -1,0 +1,19 @@
+{
+  "config_id": "C0_O3",
+  "env": "esp32s3_sup_comp01_c0_o3",
+  "sanitization": "<BUILD_HOST> replaces the build-host user profile root; flags and object paths unchanged",
+  "files": {
+    "firmware.bin": {
+      "sha256": "4863d105df69aa91844a94c63c847c9db381b40e32a00fed9c314c6ed5d3b834",
+      "size": 731152
+    },
+    "firmware.elf": {
+      "sha256": "b33f1dcff41f2c88cef755e96d3995ef3ca67bc53b91ba3a540845a50e9c2272",
+      "size": 8490964
+    },
+    "firmware.map": {
+      "sha256": "7f167b3b805966007aa5afa8092df52c92e83b96cf0acaf60da3c37650efd56e",
+      "size": 10182044
+    }
+  }
+}

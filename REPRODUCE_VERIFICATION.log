@@ -1,0 +1,331 @@
+SUP-COMP-01 PUBLIC PACKAGE - RELOCATED OFFLINE VERIFICATION
+Package root: <PACKAGE_ROOT> (clean relocated copy)
+Command: python -I reproduce_all.py
+Exit code: 0
+Warnings: 0
+Manifest scope: 422 payload files; 15 generated outputs are excluded from the pre-run hash check.
+
+SUP-COMP-01 public package reproduction
+package root: <PACKAGE_ROOT>
+python: 3.14.7
+
+[1/9] MANIFEST.sha256
+manifest: 407 files verified, 0 bad (regenerated results/ excluded)
+
+[2/9] protocol lock
+protocol_lock.json: 8/8 files verified
+
+[3/9] frozen parser over 48 completed logs
+
+[parse] scripts/parse_and_analyze.py --schedule protocol/formal_schedule.json --json results/formal_parser_raw.json --log logs/formal/formal_boot000_C0_O3_att1_20261202T033919Z.log --log logs/formal/formal_boot001_C0_Os_att1_20261202T034404Z.log --log logs/formal/formal_boot002_C1_O3_att1_20261202T035209Z.log --log logs/formal/formal_boot003_C2_O3_att1_20261202T040235Z.log --log logs/formal/formal_boot004_C0_Os_att1_20261202T040717Z.log --log logs/formal/formal_boot005_C2_O3_att1_20261202T103523Z.log --log logs/formal/formal_boot006_C0_O3_att1_20261202T104123Z.log --log logs/formal/formal_boot007_C1_O3_att1_20261202T105120Z.log --log logs/formal/formal_boot008_C1_O3_att1_20261202T105955Z.log --log logs/formal/formal_boot009_C2_O3_att1_20261202T111304Z.log --log logs/formal/formal_boot010_C0_O3_att1_20261202T112004Z.log --log logs/formal/formal_boot011_C0_Os_att1_20261202T113030Z.log --log logs/formal/formal_boot012_C2_O3_att1_20261202T113957Z.log --log logs/formal/formal_boot013_C1_O3_att1_20261202T115021Z.log --log logs/formal/formal_boot014_C0_O3_att1_20261202T120548Z.log --log logs/formal/formal_boot015_C0_Os_att1_20261202T134633Z.log --log logs/formal/formal_boot016_C2_O3_att1_20261202T135938Z.log --log logs/formal/formal_boot017_C0_O3_att1_20261202T141150Z.log --log logs/formal/formal_boot018_C0_Os_att1_20261202T142447Z.log --log logs/formal/formal_boot019_C1_O3_att1_20261202T143400Z.log --log logs/formal/formal_boot020_C2_O3_att1_20261202T144658Z.log --log logs/formal/formal_boot021_C0_O3_att1_20261202T145446Z.log --log logs/formal/formal_boot022_C1_O3_att1_20261202T150024Z.log --log logs/formal/formal_boot023_C0_Os_att1_20261202T151126Z.log --log logs/formal/formal_boot024_C1_O3_att1_20261202T151904Z.log --log logs/formal/formal_boot025_C0_O3_att1_20261202T152927Z.log --log logs/formal/formal_boot026_C0_Os_att1_20261202T154507Z.log --log logs/formal/formal_boot027_C2_O3_att1_20261202T160533Z.log --log logs/formal/formal_boot028_C1_O3_att1_20261202T161506Z.log --log logs/formal/formal_boot029_C0_Os_att1_20261202T162547Z.log --log logs/formal/formal_boot030_C2_O3_att1_20261202T163724Z.log --log logs/formal/formal_boot031_C0_O3_att1_20261203T042252Z.log --log logs/formal/formal_boot032_C0_O3_att1_20261203T043757Z.log --log logs/formal/formal_boot033_C1_O3_att1_20261203T045133Z.log --log logs/formal/formal_boot034_C0_Os_att1_20261203T050707Z.log --log logs/formal/formal_boot035_C2_O3_att2_20261203T052210Z.log --log logs/formal/formal_boot036_C0_Os_att1_20261203T053752Z.log --log logs/formal/formal_boot037_C2_O3_att1_20261203T054522Z.log --log logs/formal/formal_boot038_C1_O3_att1_20261203T055828Z.log --log logs/formal/formal_boot039_C0_O3_att1_20261203T060524Z.log --log logs/formal/formal_boot040_C0_O3_att1_20261203T061146Z.log --log logs/formal/formal_boot041_C0_Os_att1_20261203T061726Z.log --log logs/formal/formal_boot042_C2_O3_att1_20261203T062536Z.log --log logs/formal/formal_boot043_C1_O3_att1_20261203T062947Z.log --log logs/formal/formal_boot044_C0_Os_att1_20261203T063542Z.log --log logs/formal/formal_boot045_C1_O3_att1_20261203T064123Z.log --log logs/formal/formal_boot046_C2_O3_att1_20261203T064633Z.log --log logs/formal/formal_boot047_C0_O3_att1_20261203T065200Z.log
+schedule=formal_schedule logs=48
+BOOT TM_TA_NONCE_E6AC24F4D868839F config=C0_O3 round=0 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108641/0.860271  Q8U8-A1U1 -87737/0.887158  A1U8-Q8U8 -20904/0.969693
+  C64 d/r: A1U8-A1U1 -187922/0.866418  Q8U8-A1U1 -151773/0.892114  A1U8-Q8U8 -36148/0.971197
+BOOT TM_TA_NONCE_58611D3620CA4AA1 config=C0_Os round=0 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -237497/0.748219  Q8U8-A1U1 -229197/0.757019  A1U8-Q8U8 -8300/0.988376
+  C64 d/r: A1U8-A1U1 -410826/0.760388  Q8U8-A1U1 -396446/0.768775  A1U8-Q8U8 -14380/0.989090
+BOOT TM_TA_NONCE_BF24E3441B3834B9 config=C1_O3 round=0 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108637/0.860275  Q8U8-A1U1 -87734/0.887160  A1U8-Q8U8 -20903/0.969695
+  C64 d/r: A1U8-A1U1 -187920/0.866417  Q8U8-A1U1 -151767/0.892116  A1U8-Q8U8 -36152/0.971193
+BOOT TM_TA_NONCE_514570BCFF32E728 config=C2_O3 round=0 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -935/0.998591  Q8U8-A1U1 +18169/1.027362  A1U8-Q8U8 -19105/0.971995
+  C64 d/r: A1U8-A1U1 -1627/0.998646  Q8U8-A1U1 +31443/1.026153  A1U8-Q8U8 -33071/0.973195
+BOOT TM_TA_NONCE_493E25587A85074C config=C0_Os round=1 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -237500/0.748217  Q8U8-A1U1 -229193/0.757024  A1U8-Q8U8 -8307/0.988367
+  C64 d/r: A1U8-A1U1 -410826/0.760387  Q8U8-A1U1 -396443/0.768777  A1U8-Q8U8 -14383/0.989088
+BOOT TM_TA_NONCE_990B2F197C31D22E config=C2_O3 round=1 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -946/0.998575  Q8U8-A1U1 +18170/1.027363  A1U8-Q8U8 -19116/0.971978
+  C64 d/r: A1U8-A1U1 -1622/0.998650  Q8U8-A1U1 +31449/1.026157  A1U8-Q8U8 -33071/0.973195
+BOOT TM_TA_NONCE_841EF615D4C2FCDA config=C0_O3 round=1 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108634/0.860280  Q8U8-A1U1 -87733/0.887162  A1U8-Q8U8 -20901/0.969699
+  C64 d/r: A1U8-A1U1 -187928/0.866414  Q8U8-A1U1 -151766/0.892119  A1U8-Q8U8 -36161/0.971187
+BOOT TM_TA_NONCE_979F8D6D8E3EA620 config=C1_O3 round=1 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108632/0.860281  Q8U8-A1U1 -87729/0.887164  A1U8-Q8U8 -20902/0.969697
+  C64 d/r: A1U8-A1U1 -187917/0.866419  Q8U8-A1U1 -151767/0.892117  A1U8-Q8U8 -36150/0.971195
+BOOT TM_TA_NONCE_47F2A9F61FFE2D7C config=C1_O3 round=2 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108632/0.860282  Q8U8-A1U1 -87738/0.887154  A1U8-Q8U8 -20893/0.969709
+  C64 d/r: A1U8-A1U1 -187923/0.866415  Q8U8-A1U1 -151767/0.892117  A1U8-Q8U8 -36155/0.971191
+BOOT TM_TA_NONCE_F6612E506C48977E config=C2_O3 round=2 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -944/0.998578  Q8U8-A1U1 +18163/1.027353  A1U8-Q8U8 -19107/0.971991
+  C64 d/r: A1U8-A1U1 -1626/0.998647  Q8U8-A1U1 +31444/1.026153  A1U8-Q8U8 -33071/0.973195
+BOOT TM_TA_NONCE_E0335D5937BF7D67 config=C0_O3 round=2 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108628/0.860288  Q8U8-A1U1 -87733/0.887162  A1U8-Q8U8 -20895/0.969708
+  C64 d/r: A1U8-A1U1 -187919/0.866420  Q8U8-A1U1 -151769/0.892117  A1U8-Q8U8 -36150/0.971196
+BOOT TM_TA_NONCE_3285981563474ED6 config=C0_Os round=2 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -237508/0.748210  Q8U8-A1U1 -229202/0.757015  A1U8-Q8U8 -8305/0.988368
+  C64 d/r: A1U8-A1U1 -410824/0.760389  Q8U8-A1U1 -396443/0.768776  A1U8-Q8U8 -14380/0.989090
+BOOT TM_TA_NONCE_2E705C1FCA2F41E0 config=C2_O3 round=3 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -925/0.998606  Q8U8-A1U1 +18182/1.027382  A1U8-Q8U8 -19108/0.971991
+  C64 d/r: A1U8-A1U1 -1619/0.998653  Q8U8-A1U1 +31455/1.026163  A1U8-Q8U8 -33074/0.973192
+BOOT TM_TA_NONCE_598B32DAC7F48986 config=C1_O3 round=3 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108639/0.860273  Q8U8-A1U1 -87737/0.887155  A1U8-Q8U8 -20901/0.969698
+  C64 d/r: A1U8-A1U1 -187915/0.866421  Q8U8-A1U1 -151763/0.892119  A1U8-Q8U8 -36151/0.971194
+BOOT TM_TA_NONCE_FDC79ABE6EFCBBF1 config=C0_O3 round=3 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108634/0.860280  Q8U8-A1U1 -87739/0.887154  A1U8-Q8U8 -20894/0.969708
+  C64 d/r: A1U8-A1U1 -187920/0.866419  Q8U8-A1U1 -151763/0.892121  A1U8-Q8U8 -36156/0.971191
+BOOT TM_TA_NONCE_6A41A24B6FBDF6AE config=C0_Os round=3 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -237507/0.748211  Q8U8-A1U1 -229200/0.757017  A1U8-Q8U8 -8306/0.988368
+  C64 d/r: A1U8-A1U1 -410818/0.760392  Q8U8-A1U1 -396447/0.768773  A1U8-Q8U8 -14370/0.989098
+BOOT TM_TA_NONCE_A10F5977EEBBF053 config=C2_O3 round=4 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -937/0.998588  Q8U8-A1U1 +18167/1.027359  A1U8-Q8U8 -19105/0.971995
+  C64 d/r: A1U8-A1U1 -1625/0.998648  Q8U8-A1U1 +31454/1.026161  A1U8-Q8U8 -33079/0.973188
+BOOT TM_TA_NONCE_E4ED3E87CBF8ED72 config=C0_O3 round=4 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108640/0.860274  Q8U8-A1U1 -87737/0.887158  A1U8-Q8U8 -20902/0.969697
+  C64 d/r: A1U8-A1U1 -187919/0.866420  Q8U8-A1U1 -151763/0.892121  A1U8-Q8U8 -36156/0.971191
+BOOT TM_TA_NONCE_913ABDE130DDE80B config=C0_Os round=4 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -237494/0.748223  Q8U8-A1U1 -229193/0.757023  A1U8-Q8U8 -8301/0.988375
+  C64 d/r: A1U8-A1U1 -410832/0.760386  Q8U8-A1U1 -396458/0.768769  A1U8-Q8U8 -14373/0.989095
+BOOT TM_TA_NONCE_750EF81DDBAF43CF config=C1_O3 round=4 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108639/0.860273  Q8U8-A1U1 -87742/0.887150  A1U8-Q8U8 -20897/0.969704
+  C64 d/r: A1U8-A1U1 -187927/0.866413  Q8U8-A1U1 -151773/0.892112  A1U8-Q8U8 -36153/0.971193
+BOOT TM_TA_NONCE_CC64FBB42F3C87EC config=C2_O3 round=5 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -947/0.998574  Q8U8-A1U1 +18170/1.027363  A1U8-Q8U8 -19117/0.971978
+  C64 d/r: A1U8-A1U1 -1622/0.998651  Q8U8-A1U1 +31447/1.026156  A1U8-Q8U8 -33070/0.973196
+BOOT TM_TA_NONCE_C4F08095CD05A036 config=C0_O3 round=5 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108637/0.860276  Q8U8-A1U1 -87736/0.887158  A1U8-Q8U8 -20901/0.969699
+  C64 d/r: A1U8-A1U1 -187927/0.866415  Q8U8-A1U1 -151772/0.892115  A1U8-Q8U8 -36155/0.971192
+BOOT TM_TA_NONCE_36470E3E531B8750 config=C1_O3 round=5 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108631/0.860282  Q8U8-A1U1 -87737/0.887156  A1U8-Q8U8 -20894/0.969708
+  C64 d/r: A1U8-A1U1 -187924/0.866415  Q8U8-A1U1 -151772/0.892113  A1U8-Q8U8 -36152/0.971194
+BOOT TM_TA_NONCE_C5B4C78AD9A82A81 config=C0_Os round=5 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -237500/0.748217  Q8U8-A1U1 -229205/0.757011  A1U8-Q8U8 -8295/0.988383
+  C64 d/r: A1U8-A1U1 -410813/0.760395  Q8U8-A1U1 -396438/0.768779  A1U8-Q8U8 -14375/0.989094
+BOOT TM_TA_NONCE_B2677A5145E0AF31 config=C1_O3 round=6 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108633/0.860280  Q8U8-A1U1 -87733/0.887160  A1U8-Q8U8 -20899/0.969701
+  C64 d/r: A1U8-A1U1 -187926/0.866413  Q8U8-A1U1 -151760/0.892122  A1U8-Q8U8 -36166/0.971182
+BOOT TM_TA_NONCE_83AAB8A4779EE49B config=C0_O3 round=6 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108623/0.860294  Q8U8-A1U1 -87724/0.887172  A1U8-Q8U8 -20898/0.969703
+  C64 d/r: A1U8-A1U1 -187920/0.866419  Q8U8-A1U1 -151765/0.892120  A1U8-Q8U8 -36155/0.971192
+BOOT TM_TA_NONCE_117FCB6D35B15326 config=C0_Os round=6 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -237501/0.748216  Q8U8-A1U1 -229192/0.757024  A1U8-Q8U8 -8308/0.988365
+  C64 d/r: A1U8-A1U1 -410816/0.760393  Q8U8-A1U1 -396449/0.768773  A1U8-Q8U8 -14367/0.989100
+BOOT TM_TA_NONCE_9FDC48A70D775CEE config=C2_O3 round=6 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -932/0.998596  Q8U8-A1U1 +18168/1.027361  A1U8-Q8U8 -19101/0.972001
+  C64 d/r: A1U8-A1U1 -1621/0.998652  Q8U8-A1U1 +31454/1.026162  A1U8-Q8U8 -33075/0.973191
+BOOT TM_TA_NONCE_1C2BE2EDBAA001A5 config=C1_O3 round=7 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108634/0.860279  Q8U8-A1U1 -87743/0.887149  A1U8-Q8U8 -20891/0.969713
+  C64 d/r: A1U8-A1U1 -187923/0.866415  Q8U8-A1U1 -151767/0.892117  A1U8-Q8U8 -36156/0.971190
+BOOT TM_TA_NONCE_90DC3AD4CDA27744 config=C0_Os round=7 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -237498/0.748218  Q8U8-A1U1 -229192/0.757025  A1U8-Q8U8 -8306/0.988367
+  C64 d/r: A1U8-A1U1 -410835/0.760383  Q8U8-A1U1 -396446/0.768776  A1U8-Q8U8 -14389/0.989084
+BOOT TM_TA_NONCE_D5DE909CC76D5A9B config=C2_O3 round=7 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -941/0.998582  Q8U8-A1U1 +18175/1.027371  A1U8-Q8U8 -19116/0.971979
+  C64 d/r: A1U8-A1U1 -1622/0.998650  Q8U8-A1U1 +31451/1.026159  A1U8-Q8U8 -33074/0.973192
+BOOT TM_TA_NONCE_85914A203AE46386 config=C0_O3 round=7 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108645/0.860268  Q8U8-A1U1 -87740/0.887155  A1U8-Q8U8 -20905/0.969693
+  C64 d/r: A1U8-A1U1 -187921/0.866419  Q8U8-A1U1 -151775/0.892113  A1U8-Q8U8 -36146/0.971199
+BOOT TM_TA_NONCE_84EBEBA7801E79F9 config=C0_O3 round=8 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108636/0.860278  Q8U8-A1U1 -87739/0.887155  A1U8-Q8U8 -20897/0.969704
+  C64 d/r: A1U8-A1U1 -187923/0.866417  Q8U8-A1U1 -151769/0.892117  A1U8-Q8U8 -36154/0.971192
+BOOT TM_TA_NONCE_6BE25ACD3C78E243 config=C1_O3 round=8 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108644/0.860266  Q8U8-A1U1 -87736/0.887157  A1U8-Q8U8 -20907/0.969689
+  C64 d/r: A1U8-A1U1 -187925/0.866415  Q8U8-A1U1 -151772/0.892113  A1U8-Q8U8 -36152/0.971193
+BOOT TM_TA_NONCE_7D0C8F419DCA8EFB config=C0_Os round=8 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -237500/0.748217  Q8U8-A1U1 -229196/0.757020  A1U8-Q8U8 -8303/0.988371
+  C64 d/r: A1U8-A1U1 -410830/0.760386  Q8U8-A1U1 -396449/0.768773  A1U8-Q8U8 -14380/0.989090
+BOOT TM_TA_NONCE_E433C899660EDD33 config=C2_O3 round=8 wl=0 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -943/0.998579  Q8U8-A1U1 +18168/1.027360  A1U8-Q8U8 -19112/0.971985
+  C64 d/r: A1U8-A1U1 -1622/0.998650  Q8U8-A1U1 +31446/1.026155  A1U8-Q8U8 -33069/0.973196
+BOOT TM_TA_NONCE_F0B3A271F2F8CF16 config=C0_Os round=9 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -237494/0.748223  Q8U8-A1U1 -229191/0.757025  A1U8-Q8U8 -8302/0.988373
+  C64 d/r: A1U8-A1U1 -410820/0.760390  Q8U8-A1U1 -396443/0.768776  A1U8-Q8U8 -14376/0.989093
+BOOT TM_TA_NONCE_23895F56E28991BF config=C2_O3 round=9 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -936/0.998589  Q8U8-A1U1 +18171/1.027364  A1U8-Q8U8 -19107/0.971992
+  C64 d/r: A1U8-A1U1 -1621/0.998651  Q8U8-A1U1 +31448/1.026156  A1U8-Q8U8 -33070/0.973196
+BOOT TM_TA_NONCE_62EDC2F4FDCB4DFC config=C1_O3 round=9 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108640/0.860271  Q8U8-A1U1 -87736/0.887157  A1U8-Q8U8 -20904/0.969694
+  C64 d/r: A1U8-A1U1 -187929/0.866412  Q8U8-A1U1 -151775/0.892111  A1U8-Q8U8 -36153/0.971193
+BOOT TM_TA_NONCE_838864E5666CA14B config=C0_O3 round=9 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108647/0.860264  Q8U8-A1U1 -87744/0.887148  A1U8-Q8U8 -20903/0.969696
+  C64 d/r: A1U8-A1U1 -187914/0.866423  Q8U8-A1U1 -151761/0.892122  A1U8-Q8U8 -36153/0.971193
+BOOT TM_TA_NONCE_4980173F97B443B5 config=C0_O3 round=10 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108635/0.860279  Q8U8-A1U1 -87738/0.887155  A1U8-Q8U8 -20896/0.969705
+  C64 d/r: A1U8-A1U1 -187922/0.866418  Q8U8-A1U1 -151763/0.892121  A1U8-Q8U8 -36158/0.971189
+BOOT TM_TA_NONCE_B0B5116AC38AA01B config=C0_Os round=10 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -237505/0.748213  Q8U8-A1U1 -229195/0.757023  A1U8-Q8U8 -8310/0.988362
+  C64 d/r: A1U8-A1U1 -410831/0.760385  Q8U8-A1U1 -396451/0.768772  A1U8-Q8U8 -14379/0.989091
+BOOT TM_TA_NONCE_E8606D631574EDC6 config=C2_O3 round=10 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -945/0.998577  Q8U8-A1U1 +18170/1.027363  A1U8-Q8U8 -19115/0.971980
+  C64 d/r: A1U8-A1U1 -1616/0.998655  Q8U8-A1U1 +31449/1.026157  A1U8-Q8U8 -33066/0.973199
+BOOT TM_TA_NONCE_B68508DEABAC71A0 config=C1_O3 round=10 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108641/0.860270  Q8U8-A1U1 -87738/0.887154  A1U8-Q8U8 -20902/0.969696
+  C64 d/r: A1U8-A1U1 -187924/0.866415  Q8U8-A1U1 -151774/0.892112  A1U8-Q8U8 -36149/0.971195
+BOOT TM_TA_NONCE_7BFA7DCA125976A2 config=C0_Os round=11 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -237505/0.748213  Q8U8-A1U1 -229199/0.757018  A1U8-Q8U8 -8305/0.988368
+  C64 d/r: A1U8-A1U1 -410832/0.760384  Q8U8-A1U1 -396446/0.768775  A1U8-Q8U8 -14386/0.989086
+BOOT TM_TA_NONCE_6CBD76297D646118 config=C1_O3 round=11 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108639/0.860273  Q8U8-A1U1 -87739/0.887153  A1U8-Q8U8 -20899/0.969700
+  C64 d/r: A1U8-A1U1 -187928/0.866412  Q8U8-A1U1 -151765/0.892118  A1U8-Q8U8 -36163/0.971185
+BOOT TM_TA_NONCE_7AE0CA4BC1FDBC5D config=C2_O3 round=11 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -937/0.998588  Q8U8-A1U1 +18165/1.027355  A1U8-Q8U8 -19102/0.971999
+  C64 d/r: A1U8-A1U1 -1622/0.998650  Q8U8-A1U1 +31452/1.026160  A1U8-Q8U8 -33075/0.973191
+BOOT TM_TA_NONCE_AEF87AF3B7D48E3A config=C0_O3 round=11 wl=1 cfg=CFG checks=PASS
+  C37 d/r: A1U8-A1U1 -108638/0.860276  Q8U8-A1U1 -87743/0.887149  A1U8-Q8U8 -20894/0.969708
+  C64 d/r: A1U8-A1U1 -187927/0.866415  Q8U8-A1U1 -151769/0.892117  A1U8-Q8U8 -36157/0.971190
+
+PRIMARY ENDPOINTS (A1U8-A1U1, 95% t / 98.75% Bonferroni)
+  C1_O3/C37 n=12 mean=0.860275 95%=[0.860272,0.860279] 98.75%=[0.860271,0.860280]
+  C1_O3/C64 n=12 mean=0.866415 95%=[0.866413,0.866417] 98.75%=[0.866413,0.866418]
+  C2_O3/C37 n=12 mean=0.998585 95%=[0.998579,0.998591] 98.75%=[0.998577,0.998594]
+  C2_O3/C64 n=12 mean=0.998650 95%=[0.998649,0.998652] 98.75%=[0.998648,0.998652]
+  (d variants are present in --json output)
+
+SECONDARY ENDPOINTS (A1U8-Q8U8, 95% t / 98.75% Bonferroni)
+  C1_O3/C37 n=12 mean=0.969700 95%=[0.969696,0.969705] 98.75%=[0.969694,0.969706]
+  C1_O3/C64 n=12 mean=0.971192 95%=[0.971189,0.971194] 98.75%=[0.971188,0.971195]
+  C2_O3/C37 n=12 mean=0.971989 95%=[0.971983,0.971994] 98.75%=[0.971982,0.971996]
+  C2_O3/C64 n=12 mean=0.973194 95%=[0.973192,0.973196] 98.75%=[0.973191,0.973196]
+
+BRIDGE (C0_Os framework -Os vs C0_O3 true -O3, A1U8-A1U1)
+  C37 C0_Os n=12 r=0.7482164107150951  C0_O3 n=12 r=0.8602773687166675  delta_r=0.11206095800157234
+  C64 C0_Os n=12 r=0.7603881527273453  C0_O3 n=12 r=0.8664181503373233  delta_r=0.106029997609978
+sessions: 48; all ok: True; explicit checks/session: [39]; failed checks: 0
+acquisition meta: total_checks=[40]; recorded failed_checks=0
+
+[4/9] failed attempt (Boot 35 attempt 1) is flagged
+
+[failed-attempt] scripts/parse_and_analyze.py --log logs/formal/formal_boot035_C2_O3_att1_20261203T051454Z.log --schedule protocol/formal_schedule.json --boot-index 35
+schedule=formal_schedule logs=1
+BOOT TM_TA_NONCE_7F9AA6F04DAED5FC config=C2_O3 round=8 wl=0 cfg=CFG checks=FAIL
+  FAIL parse_error line 162: TM_20261129_01 field count 2 != 44
+  FAIL runs_112 111
+  FAIL measured_runs_72 71
+  FAIL run_index_C64 55
+  FAIL block_run_structure 
+  FAIL block_rows_consistent 
+  C37 d/r: A1U8-A1U1 -934/0.998593  Q8U8-A1U1 +18170/1.027363  A1U8-Q8U8 -19104/0.971997
+  C64 d/r: A1U8-A1U1 -1618/0.998654  Q8U8-A1U1 +31448/1.026156  A1U8-Q8U8 -33066/0.973199
+
+PRIMARY ENDPOINTS (A1U8-A1U1, 95% t / 98.75% Bonferroni)
+  C1_O3/C37 n=0 mean=None (CI unavailable)
+  C1_O3/C64 n=0 mean=None (CI unavailable)
+  C2_O3/C37 n=1 mean=0.9985933501935637 (CI unavailable)
+  C2_O3/C64 n=1 mean=0.9986540477652514 (CI unavailable)
+  (d variants are present in --json output)
+
+SECONDARY ENDPOINTS (A1U8-Q8U8, 95% t / 98.75% Bonferroni)
+  C1_O3/C37 n=0 mean=None (CI unavailable)
+  C1_O3/C64 n=0 mean=None (CI unavailable)
+  C2_O3/C37 n=1 mean=0.971996508648514 (CI unavailable)
+  C2_O3/C64 n=1 mean=0.9731986589157785 (CI unavailable)
+
+BRIDGE (C0_Os framework -Os vs C0_O3 true -O3, A1U8-A1U1)
+  C37 C0_Os n=0 r=None  C0_O3 n=0 r=None  delta_r=None
+  C64 C0_Os n=0 r=None  C0_O3 n=0 r=None  delta_r=None
+flagged cleanly: exit=1, 6 failed check(s); first: FAIL parse_error line 162: TM_20261129_01 field count 2 != 44
+
+[5/9] formal summary (frozen parser + audit)
+
+[analyze] scripts/analyze_formal_results.py
+lock 8/8; completed 48/48; attempts 49; failed 1; rerun 1
+runs 5376 (measured 3456); checks failed 0
+wrote results/formal_summary.json and results/formal_report.md
+compare formal_summary           numeric 4751/4751  strings 171/175  PASS
+  note: path/metadata string differs: /campaign/lock_rows[5]/sha256
+  note: path/metadata string differs: /campaign/lock_sha256_file
+  note: path/metadata string differs: /lock/protocol_lock_sha256_file
+  note: path/metadata string differs: /lock/rows[5]/sha256
+compare formal_parser_raw.analysis numeric 10171/10171  strings 235/235  PASS
+
+[6/9] supplemental peer audit
+
+[peer-audit] scripts/supplemental_peer_audit.py
+SUP-COMP-01 SUPPLEMENTAL PEER AUDIT
+lock before: 8/8 OK | after: 8/8 OK
+boots=48 measured_runs=3456  tableA max|diff|=2.274e-13 ms over 24 cells
+  DiD A1U8-A1U1|C37|C2_O3-C1_O3              +107.697660 ms [+107.692263,+107.703057]  +14.941845 pp
+  DiD A1U8-A1U1|C37|C1_O3-C0_Os              +128.863986 ms [+128.859674,+128.868298]  +14.977369 pp
+  DiD A1U8-A1U1|C64|C2_O3-C1_O3              +186.301111 ms [+186.297953,+186.304269]  +14.280935 pp
+  DiD A1U8-A1U1|C64|C1_O3-C0_Os              +222.901896 ms [+222.897047,+222.906745]  +14.282532 pp
+  DiD Q8U8-A1U1|C37|C2_O3-C1_O3              +105.907639 ms [+105.903687,+105.911591]  +14.693500 pp
+  DiD Q8U8-A1U1|C37|C1_O3-C0_Os              +141.459236 ms [+141.455744,+141.462729]  +16.441267 pp
+  DiD Q8U8-A1U1|C64|C2_O3-C1_O3              +183.218750 ms [+183.215659,+183.221841]  +14.044657 pp
+  DiD Q8U8-A1U1|C64|C1_O3-C0_Os              +244.678090 ms [+244.673860,+244.682321]  +15.677851 pp
+  C1_O3-C0_O3 C37 range: -11.659722 .. -11.513889 us
+  C1_O3-C0_O3 C64 range: -21.229167 .. -19.694444 us
+estimator max |mor-rom| = 0.000000040452 pp at C0_Os/C37/A1U8-Q8U8
+bridge full-precision formal-M found: 8 CSV, 0 JSON
+  bridge C37/A1U8-A1U1        dRed=-0.017902 pp  (n12 -237.501111 ms vs M -237.028250 ms)
+  bridge C37/Q8U8-A1U1        dRed=-0.051073 pp  (n12 -229.196556 ms vs M -229.058167 ms)
+  bridge C37/A1U8-Q8U8        dRed=+0.315751 pp  (n12 -8.304556 ms vs M -7.970083 ms)
+  bridge C64/A1U8-A1U1        dRed=-0.013133 pp  (n12 -410.825688 ms vs M -409.993111 ms)
+  bridge C64/Q8U8-A1U1        dRed=-0.045800 pp  (n12 -396.447083 ms vs M -396.210139 ms)
+  bridge C64/A1U8-Q8U8        dRed=+0.284901 pp  (n12 -14.378604 ms vs M -13.782972 ms)
+arm-position max|dev| C37=10.118056 us C64=9.645833 us pooled=9.881944 us
+config-slot max|dev| (abs / paired): C0_Os 3.799/6.938 us; C0_O3 3.597/6.812 us; C1_O3 3.792/5.083 us; C2_O3 3.333/3.535 us
+ready_seen true=12 false=36; power_on_to_end true=116.333 s false=121.639 s (Welch -5.306 s)
+trend max|slope|=0.542832168 us/block at C0_O3/C37/A1U8; CI-excl-zero 2/24
+dual-clock residual per-arm mean cycles: A1U1 322.082, A1U8 314.727, Q8U8 321.929; max|res|=2431 cycles
+  C2_O3 C37 reduction timer=0.141475095% clock=0.141476850% d=-0.000001755 pp (rel -0.001287604%)
+  C2_O3 C64 reduction timer=0.134963206% clock=0.134969226% d=-0.000006020 pp (rel -0.004450382%)
+segmented cells=24 pairs=24 (prefill/5, decode/32|59)
+build C0_Os  opt=-Os unroll=-fno-unroll-loops TUs=12 core+20/26 SDK_archives=115 strip='not loaded'
+build C0_O3  opt=-O3 unroll=-fno-unroll-loops TUs=12 core+20/26 SDK_archives=115 strip='[sup_comp01] pio_strip_os: removed -Os from nothing'
+build C1_O3  opt=-O3 unroll=default TUs=12 core+20/26 SDK_archives=115 strip='[sup_comp01] pio_strip_os: removed -Os from nothing'
+build C2_O3  opt=-O3 unroll=-funroll-loops TUs=12 core+20/26 SDK_archives=115 strip='[sup_comp01] pio_strip_os: removed -Os from nothing'
+model: stories260K_derived_hybrid_INT8 params=260032/292800 zero_rows=0/3000 q=[-127,127] tokenizer=6227 B
+outputs:
+  <PACKAGE_ROOT>\results\peer_audit_summary.json
+  <PACKAGE_ROOT>\results\peer_audit_report.md
+  sha256 json=3ffabaa67d39385447d88e535fe296070c94b1299c1f254b7884f20b74956561
+  sha256 md  =e69da2da7b642027c1a67f636c7942b1597bd28c1113adb77608de73b6150567
+compare peer_audit_summary       numeric 8575/8575  strings 1241/1251  PASS
+  note: path/metadata string differs: /bridge/formal_M_files/absolute_boot_csv
+  note: path/metadata string differs: /bridge/formal_M_files/blocks_72_csv
+  note: path/metadata string differs: /bridge/formal_M_files/paired_boot_csv
+  note: path/metadata string differs: /bridge/formal_M_files/relative_change_csv
+  note: path/metadata string differs: /bridge/formal_M_files/tex
+  note: path/metadata string differs: /lock_after/rows[5]/actual_sha256
+  note: path/metadata string differs: /lock_after/rows[5]/expected_sha256
+  note: path/metadata string differs: /lock_before/rows[5]/actual_sha256
+
+[7/9] figures
+
+[figures] scripts/plot_formal_figures.py
+<PACKAGE_ROOT>\results\figures\fig_comp_overview.pdf 67738 bytes
+<PACKAGE_ROOT>\results\figures\fig_order_position_sensitivity.pdf 46080 bytes
+figure fig_comp_overview.pdf                  67738 bytes sha256=56bc7dcf9ab44fcfa90f762ae97f2b621783daca6b6340924a4fcc6b59d06d35
+figure fig_order_position_sensitivity.pdf     46080 bytes sha256=640faa4d9dded7623494d9729130454afd9f21c2f15fc3b393dd64505e146513
+figure warnings: 0
+
+[8/9] SUP_NUM_01 hardware logs
+
+[sup-num-C1_O3] scripts/parse_sup_num01.py logs/sup_num01_C1_O3_20261203_230408.log --out results/sup_num01_C1_O3_20261203_230408.summary.json
+[parse] PASS sup_num01_C1_O3_20261203_230408.log config=C1_O3 refs=256 pos=512 greedy=24 cmp=16
+[parse]   A1U8: identical=256/256 total_byte_diffs=0 max_abs=0 max_rel_l2=0 top1_agree=256/256
+[parse]   Q8U8: identical=0/256 total_byte_diffs=117596 max_abs=3.27825546e-05 max_rel_l2=1.20716999e-06 top1_agree=256/256
+[parse]   greedy A1U8: exact=8/8 first_div={'0': -1, '1': -1, '2': -1, '3': -1, '4': -1, '5': -1, '6': -1, '7': -1}
+[parse]   greedy Q8U8: exact=8/8 first_div={'0': -1, '1': -1, '2': -1, '3': -1, '4': -1, '5': -1, '6': -1, '7': -1}
+[parse]   wrote results\sup_num01_C1_O3_20261203_230408.summary.json
+SUP_NUM_01 C1_O3: A1U8 256/256 byte-identical; Q8U8 117596 byte diffs, max_abs=3.27825546e-05, max_rel_l2=1.20716999e-06, greedy 8/8+8/8
+
+[sup-num-C2_O3] scripts/parse_sup_num01.py logs/sup_num01_C2_O3_20261203_230531.log --out results/sup_num01_C2_O3_20261203_230531.summary.json
+[parse] PASS sup_num01_C2_O3_20261203_230531.log config=C2_O3 refs=256 pos=512 greedy=24 cmp=16
+[parse]   A1U8: identical=256/256 total_byte_diffs=0 max_abs=0 max_rel_l2=0 top1_agree=256/256
+[parse]   Q8U8: identical=0/256 total_byte_diffs=117596 max_abs=3.27825546e-05 max_rel_l2=1.20716999e-06 top1_agree=256/256
+[parse]   greedy A1U8: exact=8/8 first_div={'0': -1, '1': -1, '2': -1, '3': -1, '4': -1, '5': -1, '6': -1, '7': -1}
+[parse]   greedy Q8U8: exact=8/8 first_div={'0': -1, '1': -1, '2': -1, '3': -1, '4': -1, '5': -1, '6': -1, '7': -1}
+[parse]   wrote results\sup_num01_C2_O3_20261203_230531.summary.json
+SUP_NUM_01 C2_O3: A1U8 256/256 byte-identical; Q8U8 117596 byte diffs, max_abs=3.27825546e-05, max_rel_l2=1.20716999e-06, greedy 8/8+8/8
+
+[9/9] SUP_MICRO_01 dimension sweep
+
+[sup-micro] sup_micro_01/scripts/parse_sup_micro01.py --input sup_micro_01/results/sup_micro01_capture_20261203_231304.log --out-dir sup_micro_01/results --fig sup_micro_01/artifacts/fig_micro_dim_sweep.pdf
+VALIDATION PASS samples=576
+wrote sup_micro_01\artifacts\fig_micro_dim_sweep.pdf
+wrote sup_micro_01/results
+SUP_MICRO_01 d= 32: mean CPM A1U1/A1U8/Q8U8/low = 10.5333/7.4195/8.4917/8.2099; spill share 26.28%
+SUP_MICRO_01 d= 64: mean CPM A1U1/A1U8/Q8U8/low = 10.3075/7.0487/7.7748/7.5073; spill share 36.84%
+SUP_MICRO_01 d=128: mean CPM A1U1/A1U8/Q8U8/low = 10.1944/6.8640/7.4155/7.1559; spill share 47.06%
+SUP_MICRO_01 d=172: mean CPM A1U1/A1U8/Q8U8/low = 10.1650/6.8896/7.4350/7.1833; spill share 46.16%
+SUP_MICRO_01 d=256: mean CPM A1U1/A1U8/Q8U8/low = 10.1376/6.7713/7.2360/6.9804; spill share 55.01%
+SUP_MICRO_01 d=512: mean CPM A1U1/A1U8/Q8U8/low = 10.3090/6.9273/7.3535/7.0935; spill share 61.00%
+SUP_MICRO_01 figure: 55258 bytes, vector PDF header OK
+
+KEY R05 HEADERS
+  c1ea38e6614413a324a16f530a61a0069fcb38bd652920072febce3169bf0734  firmware/include/model_int8_data.h
+  80a58f8e23b30692b35ff455b96eccbaff2a4923e6d1ba5de0f7958b61298ea9  firmware/include/tokenizer_data.h
+
+REPRODUCTION PASSED
+numeric leaves compared: see compare lines above

@@ -1,0 +1,267 @@
+{
+  "project": "SUP_MICRO_01",
+  "generated_utc": "2026-12-03T15:08:56.118352+00:00",
+  "environment": "esp32s3_sup_micro01_c1_o3",
+  "platform": "espressif32",
+  "platform_version": "7.0.1",
+  "framework": "framework-arduinoespressif32",
+  "framework_version": "3.20017.241212+sha.dcc1105b",
+  "toolchain": "toolchain-xtensa-esp32s3",
+  "toolchain_version": "8.4.0+2021r2-patch5",
+  "cpu_mhz": 240,
+  "flash": "16MB QIO",
+  "psram": "8MB OPI",
+  "config": "C1_O3",
+  "compile_commands_checked": 1,
+  "compile_commands_with_Os": 0,
+  "compile_commands_with_O3": 1,
+  "compile_commands_with_funroll_loops": 0,
+  "compile_commands_with_fno_unroll_loops": 0,
+  "strip_os_guard_line": "Processing esp32s3_sup_micro01_c1_o3 (platform: espressif32@7.0.1; board: esp32-s3-devkitc-1; framework: arduino; board_upload.flash_size: 16MB; board_build.arduino.memory_type: qio_opi; board_build.flash_mode: qio; build_flags: -D BOARD_HAS_PSRAM, -mfix-esp32-psram-cache-issue, -O3, -funroll-loops, -D TINYLLM_Q8_KERNEL_MODE=8, -D TINYLLM_THREE_ARM_EXPERIMENT=1, -D TINYLLM_TA_FORMAL_M=1, -D SCI_EXPERIMENT_ID=15, -D SUP_MICRO01_CONFIG_ID=\\\"C1_O3\\\"; build_unflags: -Os, -funroll-loops; extra_scripts: pre:scripts/pio_fix_scons_verbose.py, post:scripts/pio_strip_os.py; upload_port: COM7; monitor_port: COM7; monitor_speed: 115200; monitor_filters: direct)",
+  "sources": {
+    "firmware/src/operators_int8.cpp": {
+      "sha256": "3f1563ce1d64c1cec6c84d808c576d7cf0ab9589979951bbfcc56620a9358c7c",
+      "bytes": 24352
+    },
+    "firmware/include/operators_int8.h": {
+      "sha256": "854fe37627b060ff2b5ad01ff2ca8e670da4b8651db213bc652a916a42d90ae3",
+      "bytes": 7814
+    },
+    "firmware/src/micro_kernels.cpp": {
+      "sha256": "118fa45aea93b4a7afc53d8589cb5afc17920e55dbb418b22c244df4bad1f286",
+      "bytes": 8259
+    },
+    "firmware/src/main.cpp": {
+      "sha256": "51b84435c8c364107855cd54cc1f32cbbe09db199269590263fb5f69ba36f0c8",
+      "bytes": 14698
+    },
+    "firmware/src/micro_data.cpp": {
+      "sha256": "7571aa8fa7f5ce6728ea1c654113a896089125c7338c1337102cffca8aecba90",
+      "bytes": 361632
+    },
+    "firmware/include/micro_data.h": {
+      "sha256": "27d01d75a1cbc61491aa3beb2323b83d09763ad934bb8d5b401750ad8649592d",
+      "bytes": 770
+    },
+    "firmware/include/micro_kernels.h": {
+      "sha256": "47b066172bd6c0d4f4d885fa54248a47c49622e22a94b9b95f6f11f272f2da49",
+      "bytes": 917
+    },
+    "firmware/platformio.ini": {
+      "sha256": "1bf59a6d60887b864bf4e50f28450d051c6df194360ab910ffde6d1e89fb5765",
+      "bytes": 1263
+    }
+  },
+  "artifacts": {
+    "artifacts/C1_O3/firmware.bin": {
+      "sha256": "12b6d7a46a3b4a710b2f3f9cccd496f75b59e20658f910d148eedc930f9da253",
+      "bytes": 352208
+    },
+    "artifacts/C1_O3/firmware.elf": {
+      "sha256": "176eee77457b4ea77100a50477bf51a93acaaa2a574275db12069ce7b1abfa5d",
+      "bytes": 7069840
+    },
+    "artifacts/C1_O3/firmware.map": {
+      "sha256": "92af30759b5027f6d6761ab072bbd0115c4ad18b62d0fcc0b5b6b5251c100a67",
+      "bytes": 9847017
+    },
+    "artifacts/C1_O3/disassembly.txt": {
+      "sha256": "1b86e9c3974430eb969b1c226766672dac8684d0d0afb3c2c7cddb4a28a2fb2f",
+      "bytes": 3682259
+    }
+  },
+  "kernel_audit": {
+    "A1U1": {
+      "addr": 1107306032,
+      "size": 104,
+      "instrs": 38,
+      "loop_start": 1107306064,
+      "loop_end": 1107306083,
+      "loop_instrs": 8,
+      "madd": 1,
+      "l8ui": 1,
+      "lsi": 1,
+      "ssi": 0,
+      "accs": [
+        "f1"
+      ],
+      "frame": 32,
+      "ssi_hot": 0,
+      "lsi_hot": 0,
+      "fp_hot": 0,
+      "int_hot": 0,
+      "ssi_tail": 0,
+      "lsi_tail": 0,
+      "fp_tail": 0,
+      "int_tail": 0,
+      "tail_start": null,
+      "tail_end": null,
+      "tail_instrs": 0,
+      "sp_insns": []
+    },
+    "A1U8": {
+      "addr": 1107306136,
+      "size": 258,
+      "instrs": 91,
+      "loop_start": 1107306194,
+      "loop_end": 1107306324,
+      "loop_instrs": 45,
+      "madd": 8,
+      "l8ui": 8,
+      "lsi": 8,
+      "ssi": 0,
+      "accs": [
+        "f0"
+      ],
+      "frame": 32,
+      "ssi_hot": 0,
+      "lsi_hot": 0,
+      "fp_hot": 0,
+      "int_hot": 0,
+      "ssi_tail": 0,
+      "lsi_tail": 0,
+      "fp_tail": 0,
+      "int_tail": 0,
+      "tail_start": 1107306340,
+      "tail_end": 1107306359,
+      "tail_instrs": 8,
+      "sp_insns": []
+    },
+    "Q8U8": {
+      "addr": 1107306396,
+      "size": 316,
+      "instrs": 112,
+      "loop_start": 1107306480,
+      "loop_end": 1107306616,
+      "loop_instrs": 47,
+      "madd": 8,
+      "l8ui": 8,
+      "lsi": 9,
+      "ssi": 1,
+      "accs": [
+        "f0",
+        "f14",
+        "f3",
+        "f13",
+        "f1",
+        "f12",
+        "f2",
+        "f15"
+      ],
+      "frame": 48,
+      "ssi_hot": 1,
+      "lsi_hot": 1,
+      "fp_hot": 2,
+      "int_hot": 0,
+      "ssi_tail": 0,
+      "lsi_tail": 0,
+      "fp_tail": 0,
+      "int_tail": 1,
+      "tail_start": 1107306652,
+      "tail_end": 1107306673,
+      "tail_instrs": 9,
+      "sp_insns": [
+        {
+          "addr": 1107306548,
+          "text": "ssi f4, a1, 8"
+        },
+        {
+          "addr": 1107306598,
+          "text": "lsi f4, a1, 8"
+        }
+      ]
+    },
+    "Q8U8_lowlive": {
+      "addr": 1107306712,
+      "size": 312,
+      "instrs": 110,
+      "loop_start": 1107306798,
+      "loop_end": 1107306928,
+      "loop_instrs": 45,
+      "madd": 8,
+      "l8ui": 8,
+      "lsi": 8,
+      "ssi": 0,
+      "accs": [
+        "f1",
+        "f7",
+        "f4",
+        "f0",
+        "f2",
+        "f6",
+        "f3",
+        "f5"
+      ],
+      "frame": 48,
+      "ssi_hot": 0,
+      "lsi_hot": 0,
+      "fp_hot": 0,
+      "int_hot": 0,
+      "ssi_tail": 0,
+      "lsi_tail": 0,
+      "fp_tail": 0,
+      "int_tail": 1,
+      "tail_start": 1107306964,
+      "tail_end": 1107306985,
+      "tail_instrs": 9,
+      "sp_insns": []
+    }
+  },
+  "reference_identity": {
+    "A1U1": {
+      "found": true,
+      "size_ours": 104,
+      "size_ref": 104,
+      "size_equal": true,
+      "insns_a": 38,
+      "insns_b": 38,
+      "mismatch_excl_l32r": 0,
+      "l32r_pc_relative_diff": 1,
+      "length_equal": true
+    },
+    "A1U8": {
+      "found": true,
+      "size_ours": 258,
+      "size_ref": 258,
+      "size_equal": true,
+      "insns_a": 91,
+      "insns_b": 91,
+      "mismatch_excl_l32r": 0,
+      "l32r_pc_relative_diff": 1,
+      "length_equal": true
+    },
+    "Q8U8": {
+      "found": true,
+      "size_ours": 316,
+      "size_ref": 316,
+      "size_equal": true,
+      "insns_a": 112,
+      "insns_b": 112,
+      "mismatch_excl_l32r": 0,
+      "l32r_pc_relative_diff": 1,
+      "length_equal": true
+    }
+  },
+  "placement": {
+    "g_micro_weights": {
+      "addr": 1006884592,
+      "size": 74496,
+      "section": ".flash.rodata"
+    },
+    "g_micro_scales": {
+      "addr": 1006883056,
+      "size": 1536,
+      "section": ".flash.rodata"
+    },
+    "g_x": {
+      "addr": 1070160428,
+      "size": 2048,
+      "section": ".dram0.bss"
+    },
+    "g_y_a1u1": {
+      "addr": 1070160172,
+      "size": 256,
+      "section": ".dram0.bss"
+    }
+  }
+}

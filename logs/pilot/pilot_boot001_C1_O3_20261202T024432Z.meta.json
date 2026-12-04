@@ -1,0 +1,62 @@
+{
+  "schedule": "<PACKAGE_ROOT>\\protocol\\pilot_schedule.json",
+  "schedule_name": "pilot",
+  "seed": 20261201,
+  "boot": {
+    "boot_index": 1,
+    "round_id": 0,
+    "config_id": "C1_O3",
+    "env": "esp32s3_sup_comp01_c1_o3",
+    "config_position": 1,
+    "wl_order": 0,
+    "wl_order_name": "C37>C64",
+    "order_table": [
+      4,
+      3,
+      5,
+      0,
+      2,
+      1,
+      1,
+      2,
+      0,
+      5,
+      3,
+      4
+    ],
+    "config_digest": "D2B51334",
+    "bin": "artifacts/C1_O3/firmware.bin",
+    "bin_sha256": "11334c9586ba01adae5ca89422a7be27a738feb6364d6b7a29417ee271377857",
+    "bin_size": 731120
+  },
+  "identity": {
+    "artifact": "<PACKAGE_ROOT>\\artifacts\\C1_O3\\firmware.bin",
+    "artifact_sha256": "11334c9586ba01adae5ca89422a7be27a738feb6364d6b7a29417ee271377857",
+    "size": 731120,
+    "pio_build_bin": "<PACKAGE_ROOT>\\firmware\\.pio\\build\\esp32s3_sup_comp01_c1_o3\\firmware.bin",
+    "pio_build_sha256": "11334c9586ba01adae5ca89422a7be27a738feb6364d6b7a29417ee271377857",
+    "flash_extras": {
+      "bootloader.bin": {
+        "offset": 0,
+        "sha256": "2a71d69b471e20c2bac7fb469f3c6a807b3ebee780e348e5889db0da849ca363",
+        "size": 15104
+      },
+      "partitions.bin": {
+        "offset": 32768,
+        "sha256": "1d9cca96de0fe07ad7fc0648b9878ddecd9ce565e38b589ad20fea698ed4c80c",
+        "size": 3072
+      }
+    }
+  },
+  "port": "COM7",
+  "baud": 115200,
+  "reset_method": "software_flash_reset_pilot_only",
+  "physical_power_cycle": false,
+  "reset_note": "esptool/PlatformIO flash followed by serial RTS reset; software/flash reset, not physical power cycling",
+  "flash_verified": true,
+  "acquire_exit": 0,
+  "raw_log": "logs\\pilot\\pilot_boot001_C1_O3_20261202T024432Z.log",
+  "firmware_reset_reason": "POWERON",
+  "parser_exit": 0,
+  "analysis_json": "logs\\pilot\\pilot_boot001_C1_O3_20261202T024432Z.analysis.json"
+}

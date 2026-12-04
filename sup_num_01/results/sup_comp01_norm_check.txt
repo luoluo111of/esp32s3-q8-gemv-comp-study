@@ -1,0 +1,7 @@
+SUP_COMP_01 read-only norm audit (2026-12-03): 48 successful formal boots (49 captures; boot035 att1 parser_exit=1, att2 canonical) x 24 measured blocks = 1,152 blocks, all valid=1/flags=OK.
+rel_l2 observed 1.46855451e-07..1.55095485e-07; 0/1,152 blocks have rel_l2==0; max_abs_diff 3.81469727e-06..4.76837158e-06; top1_agree 1,152/1,152.
+Logit digests: hash_a1u1==hash_a1u8 in 1,152/1,152 blocks; hash_q8u8 differs in 1,152/1,152 (2 workload hashes: C37/C64).
+ta_formal_m.cpp:1382-1414 computes ref_sq=sum(A1U1_logit^2); rel_l2 is computed only when ref_sq>0, otherwise it stays exactly 0.0 with no error/norm flag.
+Inference: every observed rel_l2>0 requires ref_sq>0, so ref_sq==0 did not occur in any of the 1,152 formal blocks; a zero-norm block would be silently reported as rel_l2=0 (indistinguishable from perfect equality).
+SUP_NUM_01 cross-check: per_candidate norm_status_counts={"OK":256} for A1U8 and Q8U8 in both C1_O3 and C2_O3; counts refs=256, prompts=8, session_ok=true, errors=[].
+Residual risk: ta_formal_m has no explicit zero-norm guard/report; the rel_l2>0 evidence proves ref_sq>0 for this run, but the code path remains silent if a future block has ref_sq==0.

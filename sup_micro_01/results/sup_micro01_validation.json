@@ -1,0 +1,78 @@
+{
+  "project": "SUP_MICRO_01",
+  "dims": [
+    32,
+    64,
+    128,
+    172,
+    256,
+    512
+  ],
+  "n": 64,
+  "M": 64,
+  "samples": 576,
+  "kernels": [
+    "A1U1",
+    "A1U8",
+    "Q8U8",
+    "Q8U8_lowlive"
+  ],
+  "verify": {
+    "32": {
+      "d": "32",
+      "a1u8_vs_a1u1_bytes": "0",
+      "a1u8_vs_a1u1_floats": "0",
+      "qlow_vs_q8u8_bytes": "0",
+      "qlow_vs_q8u8_floats": "0",
+      "q8u8_vs_a1u1_max_abs": "5.7220459e-06",
+      "rel_l2": "1.20308125e-07"
+    },
+    "64": {
+      "d": "64",
+      "a1u8_vs_a1u1_bytes": "0",
+      "a1u8_vs_a1u1_floats": "0",
+      "qlow_vs_q8u8_bytes": "0",
+      "qlow_vs_q8u8_floats": "0",
+      "q8u8_vs_a1u1_max_abs": "7.62939453e-06",
+      "rel_l2": "1.35171801e-07"
+    },
+    "128": {
+      "d": "128",
+      "a1u8_vs_a1u1_bytes": "0",
+      "a1u8_vs_a1u1_floats": "0",
+      "qlow_vs_q8u8_bytes": "0",
+      "qlow_vs_q8u8_floats": "0",
+      "q8u8_vs_a1u1_max_abs": "1.90734863e-05",
+      "rel_l2": "2.37852323e-07"
+    },
+    "172": {
+      "d": "172",
+      "a1u8_vs_a1u1_bytes": "0",
+      "a1u8_vs_a1u1_floats": "0",
+      "qlow_vs_q8u8_bytes": "0",
+      "qlow_vs_q8u8_floats": "0",
+      "q8u8_vs_a1u1_max_abs": "3.05175781e-05",
+      "rel_l2": "2.82907053e-07"
+    },
+    "256": {
+      "d": "256",
+      "a1u8_vs_a1u1_bytes": "0",
+      "a1u8_vs_a1u1_floats": "0",
+      "qlow_vs_q8u8_bytes": "0",
+      "qlow_vs_q8u8_floats": "0",
+      "q8u8_vs_a1u1_max_abs": "3.43322754e-05",
+      "rel_l2": "2.44015147e-07"
+    },
+    "512": {
+      "d": "512",
+      "a1u8_vs_a1u1_bytes": "0",
+      "a1u8_vs_a1u1_floats": "0",
+      "qlow_vs_q8u8_bytes": "0",
+      "qlow_vs_q8u8_floats": "0",
+      "q8u8_vs_a1u1_max_abs": "4.95910645e-05",
+      "rel_l2": "3.73150819e-07"
+    }
+  },
+  "closure_max_ppm_dev": 407.4,
+  "figure": "artifacts/fig_micro_dim_sweep.pdf"
+}

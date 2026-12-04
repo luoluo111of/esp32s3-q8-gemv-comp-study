@@ -1,0 +1,649 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3808,len:0x4bc
+load:0x403c9700,len:0xbd8
+load:0x403cc700,len:0x2a0c
+entry 0x403c98d0
+MICRO_META config=C1_O3 n=64 M=64 warmup_blocks=4 measured_blocks=24 dims=32,64,128,172,256,512 cpu_mhz=240
+MICRO_PLACEMENT weights=0x3C03D6F0 scales=0x3C03D0F0 x=0x3FC95A2C y=0x3FC9592C
+MICRO_DATA total_weights=74496 total_scales=384 rows=384 zero_rows=0 rows_missing_extreme=0 min=-127 max=127
+MICRO_VERIFY d=32 a1u8_vs_a1u1_bytes=0 a1u8_vs_a1u1_floats=0 qlow_vs_q8u8_bytes=0 qlow_vs_q8u8_floats=0 q8u8_vs_a1u1_max_abs=5.7220459e-06 rel_l2=1.20308125e-07
+MICRO_SAMPLE d=32 block=0 slot=0 kernel=A1U1 calls=64 cycles=1381251 us=5756 cpr=337.219482 cpm=10.538108826 closure=0.999863
+MICRO_SAMPLE d=32 block=0 slot=1 kernel=A1U8 calls=64 cycles=972630 us=4053 cpr=237.458496 cpm=7.420578003 closure=0.999907
+MICRO_SAMPLE d=32 block=0 slot=2 kernel=Q8U8 calls=64 cycles=1113969 us=4642 cpr=271.965088 cpm=8.498908997 closure=0.999900
+MICRO_SAMPLE d=32 block=0 slot=3 kernel=Q8U8_lowlive calls=64 cycles=1077273 us=4490 cpr=263.006104 cpm=8.218940735 closure=0.999697
+MICRO_SAMPLE d=32 block=1 slot=0 kernel=A1U1 calls=64 cycles=1381243 us=5756 cpr=337.217529 cpm=10.538047791 closure=0.999857
+MICRO_SAMPLE d=32 block=1 slot=1 kernel=A1U8 calls=64 cycles=972397 us=4053 cpr=237.401611 cpm=7.418800354 closure=0.999668
+MICRO_SAMPLE d=32 block=1 slot=2 kernel=Q8U8_lowlive calls=64 cycles=1075302 us=4481 cpr=262.524902 cpm=8.203903198 closure=0.999872
+MICRO_SAMPLE d=32 block=1 slot=3 kernel=Q8U8 calls=64 cycles=1111859 us=4634 cpr=271.449951 cpm=8.482810974 closure=0.999729
+MICRO_SAMPLE d=32 block=2 slot=0 kernel=A1U1 calls=64 cycles=1379427 us=5748 cpr=336.774170 cpm=10.524192810 closure=0.999933
+MICRO_SAMPLE d=32 block=2 slot=1 kernel=Q8U8 calls=64 cycles=1111860 us=4633 cpr=271.450195 cpm=8.482818604 closure=0.999946
+MICRO_SAMPLE d=32 block=2 slot=2 kernel=A1U8 calls=64 cycles=972390 us=4053 cpr=237.399902 cpm=7.418746948 closure=0.999661
+MICRO_SAMPLE d=32 block=2 slot=3 kernel=Q8U8_lowlive calls=64 cycles=1077008 us=4489 cpr=262.941406 cpm=8.216918945 closure=0.999673
+MICRO_SAMPLE d=32 block=3 slot=0 kernel=A1U1 calls=64 cycles=1381250 us=5756 cpr=337.219238 cpm=10.538101196 closure=0.999862
+MICRO_SAMPLE d=32 block=3 slot=1 kernel=Q8U8 calls=64 cycles=1113555 us=4641 cpr=271.864014 cpm=8.495750427 closure=0.999744
+MICRO_SAMPLE d=32 block=3 slot=2 kernel=Q8U8_lowlive calls=64 cycles=1077000 us=4488 cpr=262.939453 cpm=8.216857910 closure=0.999889
+MICRO_SAMPLE d=32 block=3 slot=3 kernel=A1U8 calls=64 cycles=972383 us=4052 cpr=237.398193 cpm=7.418693542 closure=0.999900
+MICRO_SAMPLE d=32 block=4 slot=0 kernel=A1U1 calls=64 cycles=1381240 us=5756 cpr=337.216797 cpm=10.538024902 closure=0.999855
+MICRO_SAMPLE d=32 block=4 slot=1 kernel=Q8U8_lowlive calls=64 cycles=1077007 us=4489 cpr=262.941162 cpm=8.216911316 closure=0.999672
+MICRO_SAMPLE d=32 block=4 slot=2 kernel=A1U8 calls=64 cycles=972394 us=4052 cpr=237.400879 cpm=7.418777466 closure=0.999912
+MICRO_SAMPLE d=32 block=4 slot=3 kernel=Q8U8 calls=64 cycles=1111838 us=4634 cpr=271.444824 cpm=8.482650757 closure=0.999710
+MICRO_SAMPLE d=32 block=5 slot=0 kernel=A1U1 calls=64 cycles=1379430 us=5748 cpr=336.774902 cpm=10.524215698 closure=0.999935
+MICRO_SAMPLE d=32 block=5 slot=1 kernel=Q8U8_lowlive calls=64 cycles=1075294 us=4481 cpr=262.522949 cpm=8.203842163 closure=0.999864
+MICRO_SAMPLE d=32 block=5 slot=2 kernel=Q8U8 calls=64 cycles=1111859 us=4633 cpr=271.449951 cpm=8.482810974 closure=0.999945
+MICRO_SAMPLE d=32 block=5 slot=3 kernel=A1U8 calls=64 cycles=972402 us=4052 cpr=237.402832 cpm=7.418838501 closure=0.999920
+MICRO_SAMPLE d=32 block=6 slot=0 kernel=A1U8 calls=64 cycles=972421 us=4053 cpr=237.407471 cpm=7.418983459 closure=0.999693
+MICRO_SAMPLE d=32 block=6 slot=1 kernel=A1U1 calls=64 cycles=1379439 us=5748 cpr=336.777100 cpm=10.524284363 closure=0.999941
+MICRO_SAMPLE d=32 block=6 slot=2 kernel=Q8U8 calls=64 cycles=1111846 us=4634 cpr=271.446777 cpm=8.482711792 closure=0.999718
+MICRO_SAMPLE d=32 block=6 slot=3 kernel=Q8U8_lowlive calls=64 cycles=1075294 us=4481 cpr=262.522949 cpm=8.203842163 closure=0.999864
+MICRO_SAMPLE d=32 block=7 slot=0 kernel=A1U8 calls=64 cycles=972383 us=4053 cpr=237.398193 cpm=7.418693542 closure=0.999654
+MICRO_SAMPLE d=32 block=7 slot=1 kernel=A1U1 calls=64 cycles=1381253 us=5757 cpr=337.219971 cpm=10.538124084 closure=0.999691
+MICRO_SAMPLE d=32 block=7 slot=2 kernel=Q8U8_lowlive calls=64 cycles=1077007 us=4488 cpr=262.941162 cpm=8.216911316 closure=0.999895
+MICRO_SAMPLE d=32 block=7 slot=3 kernel=Q8U8 calls=64 cycles=1113651 us=4641 cpr=271.887451 cpm=8.496482849 closure=0.999830
+MICRO_SAMPLE d=32 block=8 slot=0 kernel=A1U8 calls=64 cycles=972394 us=4053 cpr=237.400879 cpm=7.418777466 closure=0.999665
+MICRO_SAMPLE d=32 block=8 slot=1 kernel=Q8U8 calls=64 cycles=1113575 us=4640 cpr=271.868896 cpm=8.495903015 closure=0.999978
+MICRO_SAMPLE d=32 block=8 slot=2 kernel=A1U1 calls=64 cycles=1381252 us=5756 cpr=337.219727 cpm=10.538116455 closure=0.999864
+MICRO_SAMPLE d=32 block=8 slot=3 kernel=Q8U8_lowlive calls=64 cycles=1077012 us=4488 cpr=262.942383 cpm=8.216949463 closure=0.999900
+MICRO_SAMPLE d=32 block=9 slot=0 kernel=A1U8 calls=64 cycles=972394 us=4052 cpr=237.400879 cpm=7.418777466 closure=0.999912
+MICRO_SAMPLE d=32 block=9 slot=1 kernel=Q8U8 calls=64 cycles=1111845 us=4634 cpr=271.446533 cpm=8.482704163 closure=0.999717
+MICRO_SAMPLE d=32 block=9 slot=2 kernel=Q8U8_lowlive calls=64 cycles=1075293 us=4481 cpr=262.522705 cpm=8.203834534 closure=0.999863
+MICRO_SAMPLE d=32 block=9 slot=3 kernel=A1U1 calls=64 cycles=1379448 us=5749 cpr=336.779297 cpm=10.524353027 closure=0.999774
+MICRO_SAMPLE d=32 block=10 slot=0 kernel=A1U8 calls=64 cycles=972394 us=4052 cpr=237.400879 cpm=7.418777466 closure=0.999912
+MICRO_SAMPLE d=32 block=10 slot=1 kernel=Q8U8_lowlive calls=64 cycles=1075230 us=4481 cpr=262.507324 cpm=8.203353882 closure=0.999805
+MICRO_SAMPLE d=32 block=10 slot=2 kernel=A1U1 calls=64 cycles=1381241 us=5756 cpr=337.217041 cpm=10.538032532 closure=0.999856
+MICRO_SAMPLE d=32 block=10 slot=3 kernel=Q8U8 calls=64 cycles=1113563 us=4641 cpr=271.865967 cpm=8.495811462 closure=0.999751
+MICRO_SAMPLE d=32 block=11 slot=0 kernel=A1U8 calls=64 cycles=972502 us=4053 cpr=237.427246 cpm=7.419601440 closure=0.999776
+MICRO_SAMPLE d=32 block=11 slot=1 kernel=Q8U8_lowlive calls=64 cycles=1077018 us=4488 cpr=262.943848 cpm=8.216995239 closure=0.999905
+MICRO_SAMPLE d=32 block=11 slot=2 kernel=Q8U8 calls=64 cycles=1113652 us=4641 cpr=271.887695 cpm=8.496490479 closure=0.999831
+MICRO_SAMPLE d=32 block=11 slot=3 kernel=A1U1 calls=64 cycles=1381148 us=5755 cpr=337.194336 cpm=10.537322998 closure=0.999962
+MICRO_SAMPLE d=32 block=12 slot=0 kernel=Q8U8 calls=64 cycles=1113669 us=4641 cpr=271.891846 cpm=8.496620178 closure=0.999846
+MICRO_SAMPLE d=32 block=12 slot=1 kernel=A1U1 calls=64 cycles=1379425 us=5748 cpr=336.773682 cpm=10.524177551 closure=0.999931
+MICRO_SAMPLE d=32 block=12 slot=2 kernel=A1U8 calls=64 cycles=972402 us=4053 cpr=237.402832 cpm=7.418838501 closure=0.999673
+MICRO_SAMPLE d=32 block=12 slot=3 kernel=Q8U8_lowlive calls=64 cycles=1075305 us=4482 cpr=262.525635 cpm=8.203926086 closure=0.999651
+MICRO_SAMPLE d=32 block=13 slot=0 kernel=Q8U8 calls=64 cycles=1113667 us=4641 cpr=271.891357 cpm=8.496604919 closure=0.999845
+MICRO_SAMPLE d=32 block=13 slot=1 kernel=A1U1 calls=64 cycles=1381250 us=5756 cpr=337.219238 cpm=10.538101196 closure=0.999862
+MICRO_SAMPLE d=32 block=13 slot=2 kernel=Q8U8_lowlive calls=64 cycles=1075282 us=4482 cpr=262.520020 cpm=8.203750610 closure=0.999630
+MICRO_SAMPLE d=32 block=13 slot=3 kernel=A1U8 calls=64 cycles=972404 us=4053 cpr=237.403320 cpm=7.418853760 closure=0.999675
+MICRO_SAMPLE d=32 block=14 slot=0 kernel=Q8U8 calls=64 cycles=1113571 us=4641 cpr=271.867920 cpm=8.495872498 closure=0.999758
+MICRO_SAMPLE d=32 block=14 slot=1 kernel=A1U8 calls=64 cycles=972389 us=4052 cpr=237.399658 cpm=7.418739319 closure=0.999906
+MICRO_SAMPLE d=32 block=14 slot=2 kernel=A1U1 calls=64 cycles=1379428 us=5749 cpr=336.774414 cpm=10.524200439 closure=0.999759
+MICRO_SAMPLE d=32 block=14 slot=3 kernel=Q8U8_lowlive calls=64 cycles=1075280 us=4481 cpr=262.519531 cpm=8.203735352 closure=0.999851
+MICRO_SAMPLE d=32 block=15 slot=0 kernel=Q8U8 calls=64 cycles=1111848 us=4634 cpr=271.447266 cpm=8.482727051 closure=0.999719
+MICRO_SAMPLE d=32 block=15 slot=1 kernel=A1U8 calls=64 cycles=972378 us=4052 cpr=237.396973 cpm=7.418655396 closure=0.999895
+MICRO_SAMPLE d=32 block=15 slot=2 kernel=Q8U8_lowlive calls=64 cycles=1075297 us=4481 cpr=262.523682 cpm=8.203865051 closure=0.999867
+MICRO_SAMPLE d=32 block=15 slot=3 kernel=A1U1 calls=64 cycles=1381255 us=5756 cpr=337.220459 cpm=10.538139343 closure=0.999866
+MICRO_SAMPLE d=32 block=16 slot=0 kernel=Q8U8 calls=64 cycles=1113576 us=4640 cpr=271.869141 cpm=8.495910645 closure=0.999978
+MICRO_SAMPLE d=32 block=16 slot=1 kernel=Q8U8_lowlive calls=64 cycles=1075289 us=4481 cpr=262.521729 cpm=8.203804016 closure=0.999860
+MICRO_SAMPLE d=32 block=16 slot=2 kernel=A1U1 calls=64 cycles=1381253 us=5756 cpr=337.219971 cpm=10.538124084 closure=0.999865
+MICRO_SAMPLE d=32 block=16 slot=3 kernel=A1U8 calls=64 cycles=972381 us=4053 cpr=237.397705 cpm=7.418678284 closure=0.999651
+MICRO_SAMPLE d=32 block=17 slot=0 kernel=Q8U8 calls=64 cycles=1113560 us=4641 cpr=271.865234 cpm=8.495788574 closure=0.999749
+MICRO_SAMPLE d=32 block=17 slot=1 kernel=Q8U8_lowlive calls=64 cycles=1076998 us=4488 cpr=262.938965 cpm=8.216842651 closure=0.999887
+MICRO_SAMPLE d=32 block=17 slot=2 kernel=A1U8 calls=64 cycles=972407 us=4053 cpr=237.404053 cpm=7.418876648 closure=0.999678
+MICRO_SAMPLE d=32 block=17 slot=3 kernel=A1U1 calls=64 cycles=1379448 us=5748 cpr=336.779297 cpm=10.524353027 closure=0.999948
+MICRO_SAMPLE d=32 block=18 slot=0 kernel=Q8U8_lowlive calls=64 cycles=1075291 us=4481 cpr=262.522217 cpm=8.203819275 closure=0.999861
+MICRO_SAMPLE d=32 block=18 slot=1 kernel=A1U1 calls=64 cycles=1379444 us=5748 cpr=336.778320 cpm=10.524322510 closure=0.999945
+MICRO_SAMPLE d=32 block=18 slot=2 kernel=A1U8 calls=64 cycles=972387 us=4052 cpr=237.399170 cpm=7.418724060 closure=0.999904
+MICRO_SAMPLE d=32 block=18 slot=3 kernel=Q8U8 calls=64 cycles=1113565 us=4641 cpr=271.866455 cpm=8.495826721 closure=0.999753
+MICRO_SAMPLE d=32 block=19 slot=0 kernel=Q8U8_lowlive calls=64 cycles=1077012 us=4489 cpr=262.942383 cpm=8.216949463 closure=0.999677
+MICRO_SAMPLE d=32 block=19 slot=1 kernel=A1U1 calls=64 cycles=1381135 us=5755 cpr=337.191162 cpm=10.537223816 closure=0.999953
+MICRO_SAMPLE d=32 block=19 slot=2 kernel=Q8U8 calls=64 cycles=1113557 us=4641 cpr=271.864502 cpm=8.495765686 closure=0.999746
+MICRO_SAMPLE d=32 block=19 slot=3 kernel=A1U8 calls=64 cycles=972398 us=4052 cpr=237.401855 cpm=7.418807983 closure=0.999916
+MICRO_SAMPLE d=32 block=20 slot=0 kernel=Q8U8_lowlive calls=64 cycles=1075298 us=4481 cpr=262.523926 cpm=8.203872681 closure=0.999868
+MICRO_SAMPLE d=32 block=20 slot=1 kernel=A1U8 calls=64 cycles=974213 us=4060 cpr=237.844971 cpm=7.432655334 closure=0.999808
+MICRO_SAMPLE d=32 block=20 slot=2 kernel=A1U1 calls=64 cycles=1381246 us=5756 cpr=337.218262 cpm=10.538070679 closure=0.999860
+MICRO_SAMPLE d=32 block=20 slot=3 kernel=Q8U8 calls=64 cycles=1113663 us=4641 cpr=271.890381 cpm=8.496574402 closure=0.999841
+MICRO_SAMPLE d=32 block=21 slot=0 kernel=Q8U8_lowlive calls=64 cycles=1077010 us=4488 cpr=262.941895 cpm=8.216934204 closure=0.999898
+MICRO_SAMPLE d=32 block=21 slot=1 kernel=A1U8 calls=64 cycles=972391 us=4052 cpr=237.400146 cpm=7.418754578 closure=0.999908
+MICRO_SAMPLE d=32 block=21 slot=2 kernel=Q8U8 calls=64 cycles=1113564 us=4641 cpr=271.866211 cpm=8.495819092 closure=0.999752
+MICRO_SAMPLE d=32 block=21 slot=3 kernel=A1U1 calls=64 cycles=1381127 us=5755 cpr=337.189209 cpm=10.537162781 closure=0.999947
+MICRO_SAMPLE d=32 block=22 slot=0 kernel=Q8U8_lowlive calls=64 cycles=1077010 us=4488 cpr=262.941895 cpm=8.216934204 closure=0.999898
+MICRO_SAMPLE d=32 block=22 slot=1 kernel=Q8U8 calls=64 cycles=1113562 us=4641 cpr=271.865723 cpm=8.495803833 closure=0.999750
+MICRO_SAMPLE d=32 block=22 slot=2 kernel=A1U1 calls=64 cycles=1381132 us=5756 cpr=337.190430 cpm=10.537200928 closure=0.999777
+MICRO_SAMPLE d=32 block=22 slot=3 kernel=A1U8 calls=64 cycles=972390 us=4052 cpr=237.399902 cpm=7.418746948 closure=0.999907
+MICRO_SAMPLE d=32 block=23 slot=0 kernel=Q8U8_lowlive calls=64 cycles=1075292 us=4482 cpr=262.522461 cpm=8.203826904 closure=0.999639
+MICRO_SAMPLE d=32 block=23 slot=1 kernel=Q8U8 calls=64 cycles=1111838 us=4633 cpr=271.444824 cpm=8.482650757 closure=0.999926
+MICRO_SAMPLE d=32 block=23 slot=2 kernel=A1U8 calls=64 cycles=972388 us=4052 cpr=237.399414 cpm=7.418731689 closure=0.999905
+MICRO_SAMPLE d=32 block=23 slot=3 kernel=A1U1 calls=64 cycles=1381257 us=5756 cpr=337.220947 cpm=10.538154602 closure=0.999868
+MICRO_SUMMARY d=32 kernel=A1U1 samples=24 median_cpr=337.205566 mean_cpr=337.066874 min_cpr=336.773682 max_cpr=337.220947 median_cpm=10.537673950 mean_cpm=10.533339818
+MICRO_CLOSURE d=32 kernel=A1U1 median_ratio=0.999864 max_ppm_dev=309.0
+MICRO_SUMMARY d=32 kernel=A1U8 samples=24 median_cpr=237.400879 mean_cpr=237.422811 min_cpr=237.396973 max_cpr=237.844971 median_cpm=7.418777466 mean_cpm=7.419462840
+MICRO_CLOSURE d=32 kernel=A1U8 median_ratio=0.999898 max_ppm_dev=348.5
+MICRO_SUMMARY d=32 kernel=Q8U8 samples=24 median_cpr=271.865845 mean_cpr=271.735758 min_cpr=271.444824 max_cpr=271.965088 median_cpm=8.495807648 mean_cpm=8.491742452
+MICRO_CLOSURE d=32 kernel=Q8U8 median_ratio=0.999756 max_ppm_dev=289.5
+MICRO_SUMMARY d=32 kernel=Q8U8_lowlive samples=24 median_cpr=262.525269 mean_cpr=262.716695 min_cpr=262.507324 max_cpr=263.006104 median_cpm=8.203914642 mean_cpm=8.209896723
+MICRO_CLOSURE d=32 kernel=Q8U8_lowlive median_ratio=0.999864 max_ppm_dev=370.0
+MICRO_DIM_DONE d=32
+MICRO_VERIFY d=64 a1u8_vs_a1u1_bytes=0 a1u8_vs_a1u1_floats=0 qlow_vs_q8u8_bytes=0 qlow_vs_q8u8_floats=0 q8u8_vs_a1u1_max_abs=7.62939453e-06 rel_l2=1.35171801e-07
+MICRO_SAMPLE d=64 block=0 slot=0 kernel=A1U1 calls=64 cycles=2701624 us=11257 cpr=659.576172 cpm=10.305877686 closure=0.999979
+MICRO_SAMPLE d=64 block=0 slot=1 kernel=A1U8 calls=64 cycles=1846800 us=7695 cpr=450.878906 cpm=7.044982910 closure=1.000000
+MICRO_SAMPLE d=64 block=0 slot=2 kernel=Q8U8 calls=64 cycles=2037395 us=8490 cpr=497.410889 cpm=7.772045135 closure=0.999899
+MICRO_SAMPLE d=64 block=0 slot=3 kernel=Q8U8_lowlive calls=64 cycles=1969723 us=8208 cpr=480.889404 cpm=7.513896942 closure=0.999900
+MICRO_SAMPLE d=64 block=1 slot=0 kernel=A1U1 calls=64 cycles=2701614 us=11258 cpr=659.573730 cpm=10.305839539 closure=0.999887
+MICRO_SAMPLE d=64 block=1 slot=1 kernel=A1U8 calls=64 cycles=1846659 us=7695 cpr=450.844482 cpm=7.044445038 closure=0.999924
+MICRO_SAMPLE d=64 block=1 slot=2 kernel=Q8U8_lowlive calls=64 cycles=1967630 us=8199 cpr=480.378418 cpm=7.505912781 closure=0.999934
+MICRO_SAMPLE d=64 block=1 slot=3 kernel=Q8U8 calls=64 cycles=2038745 us=8495 cpr=497.740479 cpm=7.777194977 closure=0.999973
+MICRO_SAMPLE d=64 block=2 slot=0 kernel=A1U1 calls=64 cycles=2701720 us=11258 cpr=659.599609 cpm=10.306243896 closure=0.999926
+MICRO_SAMPLE d=64 block=2 slot=1 kernel=Q8U8 calls=64 cycles=2038744 us=8495 cpr=497.740234 cpm=7.777191162 closure=0.999973
+MICRO_SAMPLE d=64 block=2 slot=2 kernel=A1U8 calls=64 cycles=1848360 us=7702 cpr=451.259766 cpm=7.050933838 closure=0.999935
+MICRO_SAMPLE d=64 block=2 slot=3 kernel=Q8U8_lowlive calls=64 cycles=1967635 us=8199 cpr=480.379639 cpm=7.505931854 closure=0.999936
+MICRO_SAMPLE d=64 block=3 slot=0 kernel=A1U1 calls=64 cycles=2701723 us=11258 cpr=659.600342 cpm=10.306255341 closure=0.999927
+MICRO_SAMPLE d=64 block=3 slot=1 kernel=Q8U8 calls=64 cycles=2038746 us=8496 cpr=497.740723 cpm=7.777198792 closure=0.999856
+MICRO_SAMPLE d=64 block=3 slot=2 kernel=Q8U8_lowlive calls=64 cycles=1967633 us=8199 cpr=480.379150 cpm=7.505924225 closure=0.999935
+MICRO_SAMPLE d=64 block=3 slot=3 kernel=A1U8 calls=64 cycles=1846649 us=7695 cpr=450.842041 cpm=7.044406891 closure=0.999918
+MICRO_SAMPLE d=64 block=4 slot=0 kernel=A1U1 calls=64 cycles=2701630 us=11258 cpr=659.577637 cpm=10.305900574 closure=0.999893
+MICRO_SAMPLE d=64 block=4 slot=1 kernel=Q8U8_lowlive calls=64 cycles=1967634 us=8199 cpr=480.379395 cpm=7.505928040 closure=0.999936
+MICRO_SAMPLE d=64 block=4 slot=2 kernel=A1U8 calls=64 cycles=1846647 us=7695 cpr=450.841553 cpm=7.044399261 closure=0.999917
+MICRO_SAMPLE d=64 block=4 slot=3 kernel=Q8U8 calls=64 cycles=2037012 us=8489 cpr=497.317383 cpm=7.770584106 closure=0.999829
+MICRO_SAMPLE d=64 block=5 slot=0 kernel=A1U1 calls=64 cycles=2701615 us=11258 cpr=659.573975 cpm=10.305843353 closure=0.999887
+MICRO_SAMPLE d=64 block=5 slot=1 kernel=Q8U8_lowlive calls=64 cycles=1967638 us=8200 cpr=480.380371 cpm=7.505943298 closure=0.999816
+MICRO_SAMPLE d=64 block=5 slot=2 kernel=Q8U8 calls=64 cycles=2036989 us=8488 cpr=497.311768 cpm=7.770496368 closure=0.999936
+MICRO_SAMPLE d=64 block=5 slot=3 kernel=A1U8 calls=64 cycles=1848434 us=7703 cpr=451.277832 cpm=7.051216125 closure=0.999845
+MICRO_SAMPLE d=64 block=6 slot=0 kernel=A1U8 calls=64 cycles=1848444 us=7703 cpr=451.280273 cpm=7.051254272 closure=0.999851
+MICRO_SAMPLE d=64 block=6 slot=1 kernel=A1U1 calls=64 cycles=2703442 us=11266 cpr=660.020020 cpm=10.312812805 closure=0.999853
+MICRO_SAMPLE d=64 block=6 slot=2 kernel=Q8U8 calls=64 cycles=2037017 us=8488 cpr=497.318604 cpm=7.770603180 closure=0.999949
+MICRO_SAMPLE d=64 block=6 slot=3 kernel=Q8U8_lowlive calls=64 cycles=1967628 us=8199 cpr=480.377930 cpm=7.505905151 closure=0.999933
+MICRO_SAMPLE d=64 block=7 slot=0 kernel=A1U8 calls=64 cycles=1848382 us=7702 cpr=451.265137 cpm=7.051017761 closure=0.999947
+MICRO_SAMPLE d=64 block=7 slot=1 kernel=A1U1 calls=64 cycles=2701625 us=11258 cpr=659.576416 cpm=10.305881500 closure=0.999891
+MICRO_SAMPLE d=64 block=7 slot=2 kernel=Q8U8_lowlive calls=64 cycles=1967621 us=8200 cpr=480.376221 cpm=7.505878448 closure=0.999807
+MICRO_SAMPLE d=64 block=7 slot=3 kernel=Q8U8 calls=64 cycles=2038765 us=8496 cpr=497.745361 cpm=7.777271271 closure=0.999865
+MICRO_SAMPLE d=64 block=8 slot=0 kernel=A1U8 calls=64 cycles=1848332 us=7702 cpr=451.252930 cpm=7.050827026 closure=0.999920
+MICRO_SAMPLE d=64 block=8 slot=1 kernel=Q8U8 calls=64 cycles=2038745 us=8496 cpr=497.740479 cpm=7.777194977 closure=0.999855
+MICRO_SAMPLE d=64 block=8 slot=2 kernel=A1U1 calls=64 cycles=2701747 us=11258 cpr=659.606201 cpm=10.306346893 closure=0.999936
+MICRO_SAMPLE d=64 block=8 slot=3 kernel=Q8U8_lowlive calls=64 cycles=1969440 us=8207 cpr=480.820312 cpm=7.512817383 closure=0.999878
+MICRO_SAMPLE d=64 block=9 slot=0 kernel=A1U8 calls=64 cycles=1848662 us=7704 cpr=451.333496 cpm=7.052085876 closure=0.999839
+MICRO_SAMPLE d=64 block=9 slot=1 kernel=Q8U8 calls=64 cycles=2037556 us=8491 cpr=497.450195 cpm=7.772659302 closure=0.999861
+MICRO_SAMPLE d=64 block=9 slot=2 kernel=Q8U8_lowlive calls=64 cycles=1968273 us=8202 cpr=480.535400 cpm=7.508365631 closure=0.999895
+MICRO_SAMPLE d=64 block=9 slot=3 kernel=A1U1 calls=64 cycles=2703724 us=11267 cpr=660.088867 cpm=10.313888550 closure=0.999868
+MICRO_SAMPLE d=64 block=10 slot=0 kernel=A1U8 calls=64 cycles=1848495 us=7703 cpr=451.292725 cpm=7.051448822 closure=0.999878
+MICRO_SAMPLE d=64 block=10 slot=1 kernel=Q8U8_lowlive calls=64 cycles=1967643 us=8199 cpr=480.381592 cpm=7.505962372 closure=0.999941
+MICRO_SAMPLE d=64 block=10 slot=2 kernel=A1U1 calls=64 cycles=2701624 us=11258 cpr=659.576172 cpm=10.305877686 closure=0.999890
+MICRO_SAMPLE d=64 block=10 slot=3 kernel=Q8U8 calls=64 cycles=2039136 us=8497 cpr=497.835938 cpm=7.778686523 closure=0.999929
+MICRO_SAMPLE d=64 block=11 slot=0 kernel=A1U8 calls=64 cycles=1848682 us=7704 cpr=451.338379 cpm=7.052162170 closure=0.999850
+MICRO_SAMPLE d=64 block=11 slot=1 kernel=Q8U8_lowlive calls=64 cycles=1967723 us=8200 cpr=480.401123 cpm=7.506267548 closure=0.999859
+MICRO_SAMPLE d=64 block=11 slot=2 kernel=Q8U8 calls=64 cycles=2037412 us=8490 cpr=497.415039 cpm=7.772109985 closure=0.999908
+MICRO_SAMPLE d=64 block=11 slot=3 kernel=A1U1 calls=64 cycles=2703446 us=11266 cpr=660.020996 cpm=10.312828064 closure=0.999854
+MICRO_SAMPLE d=64 block=12 slot=0 kernel=Q8U8 calls=64 cycles=2037024 us=8488 cpr=497.320312 cpm=7.770629883 closure=0.999953
+MICRO_SAMPLE d=64 block=12 slot=1 kernel=A1U1 calls=64 cycles=2701846 us=11258 cpr=659.630371 cpm=10.306724548 closure=0.999973
+MICRO_SAMPLE d=64 block=12 slot=2 kernel=A1U8 calls=64 cycles=1848342 us=7702 cpr=451.255371 cpm=7.050865173 closure=0.999925
+MICRO_SAMPLE d=64 block=12 slot=3 kernel=Q8U8_lowlive calls=64 cycles=1969460 us=8207 cpr=480.825195 cpm=7.512893677 closure=0.999888
+MICRO_SAMPLE d=64 block=13 slot=0 kernel=Q8U8 calls=64 cycles=2037398 us=8490 cpr=497.411621 cpm=7.772056580 closure=0.999901
+MICRO_SAMPLE d=64 block=13 slot=1 kernel=A1U1 calls=64 cycles=2701612 us=11258 cpr=659.573242 cpm=10.305831909 closure=0.999886
+MICRO_SAMPLE d=64 block=13 slot=2 kernel=Q8U8_lowlive calls=64 cycles=1967624 us=8199 cpr=480.376953 cpm=7.505889893 closure=0.999931
+MICRO_SAMPLE d=64 block=13 slot=3 kernel=A1U8 calls=64 cycles=1846631 us=7696 cpr=450.837646 cpm=7.044338226 closure=0.999779
+MICRO_SAMPLE d=64 block=14 slot=0 kernel=Q8U8 calls=64 cycles=2037014 us=8488 cpr=497.317871 cpm=7.770591736 closure=0.999948
+MICRO_SAMPLE d=64 block=14 slot=1 kernel=A1U8 calls=64 cycles=1846615 us=7695 cpr=450.833740 cpm=7.044277191 closure=0.999900
+MICRO_SAMPLE d=64 block=14 slot=2 kernel=A1U1 calls=64 cycles=2703436 us=11265 cpr=660.018555 cpm=10.312789917 closure=0.999939
+MICRO_SAMPLE d=64 block=14 slot=3 kernel=Q8U8_lowlive calls=64 cycles=1967739 us=8200 cpr=480.405029 cpm=7.506328583 closure=0.999867
+MICRO_SAMPLE d=64 block=15 slot=0 kernel=Q8U8 calls=64 cycles=2037017 us=8489 cpr=497.318604 cpm=7.770603180 closure=0.999832
+MICRO_SAMPLE d=64 block=15 slot=1 kernel=A1U8 calls=64 cycles=1848355 us=7703 cpr=451.258545 cpm=7.050914764 closure=0.999803
+MICRO_SAMPLE d=64 block=15 slot=2 kernel=Q8U8_lowlive calls=64 cycles=1969463 us=8207 cpr=480.825928 cpm=7.512905121 closure=0.999890
+MICRO_SAMPLE d=64 block=15 slot=3 kernel=A1U1 calls=64 cycles=2701747 us=11258 cpr=659.606201 cpm=10.306346893 closure=0.999936
+MICRO_SAMPLE d=64 block=16 slot=0 kernel=Q8U8 calls=64 cycles=2038744 us=8495 cpr=497.740234 cpm=7.777191162 closure=0.999973
+MICRO_SAMPLE d=64 block=16 slot=1 kernel=Q8U8_lowlive calls=64 cycles=1967636 us=8199 cpr=480.379883 cpm=7.505935669 closure=0.999937
+MICRO_SAMPLE d=64 block=16 slot=2 kernel=A1U1 calls=64 cycles=2701740 us=11258 cpr=659.604492 cpm=10.306320190 closure=0.999933
+MICRO_SAMPLE d=64 block=16 slot=3 kernel=A1U8 calls=64 cycles=1848465 us=7702 cpr=451.285400 cpm=7.051334381 closure=0.999992
+MICRO_SAMPLE d=64 block=17 slot=0 kernel=Q8U8 calls=64 cycles=2038758 us=8496 cpr=497.743652 cpm=7.777244568 closure=0.999862
+MICRO_SAMPLE d=64 block=17 slot=1 kernel=Q8U8_lowlive calls=64 cycles=1967615 us=8199 cpr=480.374756 cpm=7.505855560 closure=0.999926
+MICRO_SAMPLE d=64 block=17 slot=2 kernel=A1U8 calls=64 cycles=1846638 us=7695 cpr=450.839355 cpm=7.044364929 closure=0.999912
+MICRO_SAMPLE d=64 block=17 slot=3 kernel=A1U1 calls=64 cycles=2701628 us=11258 cpr=659.577148 cpm=10.305892944 closure=0.999892
+MICRO_SAMPLE d=64 block=18 slot=0 kernel=Q8U8_lowlive calls=64 cycles=1967647 us=8200 cpr=480.382568 cpm=7.505977631 closure=0.999821
+MICRO_SAMPLE d=64 block=18 slot=1 kernel=A1U1 calls=64 cycles=2701743 us=11258 cpr=659.605225 cpm=10.306331635 closure=0.999934
+MICRO_SAMPLE d=64 block=18 slot=2 kernel=A1U8 calls=64 cycles=1848350 us=7702 cpr=451.257324 cpm=7.050895691 closure=0.999930
+MICRO_SAMPLE d=64 block=18 slot=3 kernel=Q8U8 calls=64 cycles=2038729 us=8496 cpr=497.736572 cpm=7.777133942 closure=0.999847
+MICRO_SAMPLE d=64 block=19 slot=0 kernel=Q8U8_lowlive calls=64 cycles=1967649 us=8199 cpr=480.383057 cpm=7.505985260 closure=0.999944
+MICRO_SAMPLE d=64 block=19 slot=1 kernel=A1U1 calls=64 cycles=2701620 us=11258 cpr=659.575195 cpm=10.305862427 closure=0.999889
+MICRO_SAMPLE d=64 block=19 slot=2 kernel=Q8U8 calls=64 cycles=2038738 us=8495 cpr=497.738770 cpm=7.777168274 closure=0.999970
+MICRO_SAMPLE d=64 block=19 slot=3 kernel=A1U8 calls=64 cycles=1848354 us=7702 cpr=451.258301 cpm=7.050910950 closure=0.999932
+MICRO_SAMPLE d=64 block=20 slot=0 kernel=Q8U8_lowlive calls=64 cycles=1967649 us=8200 cpr=480.383057 cpm=7.505985260 closure=0.999822
+MICRO_SAMPLE d=64 block=20 slot=1 kernel=A1U8 calls=64 cycles=1846616 us=7696 cpr=450.833984 cpm=7.044281006 closure=0.999770
+MICRO_SAMPLE d=64 block=20 slot=2 kernel=A1U1 calls=64 cycles=2701632 us=11257 cpr=659.578125 cpm=10.305908203 closure=0.999982
+MICRO_SAMPLE d=64 block=20 slot=3 kernel=Q8U8 calls=64 cycles=2038732 us=8496 cpr=497.737305 cpm=7.777145386 closure=0.999849
+MICRO_SAMPLE d=64 block=21 slot=0 kernel=Q8U8_lowlive calls=64 cycles=1967742 us=8200 cpr=480.405762 cpm=7.506340027 closure=0.999869
+MICRO_SAMPLE d=64 block=21 slot=1 kernel=A1U8 calls=64 cycles=1848446 us=7703 cpr=451.280762 cpm=7.051261902 closure=0.999852
+MICRO_SAMPLE d=64 block=21 slot=2 kernel=Q8U8 calls=64 cycles=2038746 us=8496 cpr=497.740723 cpm=7.777198792 closure=0.999856
+MICRO_SAMPLE d=64 block=21 slot=3 kernel=A1U1 calls=64 cycles=2703431 us=11265 cpr=660.017334 cpm=10.312770844 closure=0.999937
+MICRO_SAMPLE d=64 block=22 slot=0 kernel=Q8U8_lowlive calls=64 cycles=1967647 us=8199 cpr=480.382568 cpm=7.505977631 closure=0.999943
+MICRO_SAMPLE d=64 block=22 slot=1 kernel=Q8U8 calls=64 cycles=2038738 us=8495 cpr=497.738770 cpm=7.777168274 closure=0.999970
+MICRO_SAMPLE d=64 block=22 slot=2 kernel=A1U1 calls=64 cycles=2701641 us=11257 cpr=659.580322 cpm=10.305942535 closure=0.999986
+MICRO_SAMPLE d=64 block=22 slot=3 kernel=A1U8 calls=64 cycles=1846650 us=7695 cpr=450.842285 cpm=7.044410706 closure=0.999919
+MICRO_SAMPLE d=64 block=23 slot=0 kernel=Q8U8_lowlive calls=64 cycles=1967641 us=8200 cpr=480.381104 cpm=7.505954742 closure=0.999818
+MICRO_SAMPLE d=64 block=23 slot=1 kernel=Q8U8 calls=64 cycles=2038733 us=8496 cpr=497.737549 cpm=7.777149200 closure=0.999849
+MICRO_SAMPLE d=64 block=23 slot=2 kernel=A1U8 calls=64 cycles=1848470 us=7703 cpr=451.286621 cpm=7.051353455 closure=0.999865
+MICRO_SAMPLE d=64 block=23 slot=3 kernel=A1U1 calls=64 cycles=2701627 us=11258 cpr=659.576904 cpm=10.305889130 closure=0.999892
+MICRO_SUMMARY d=64 kernel=A1U1 samples=24 median_cpr=659.589966 mean_cpr=659.680552 min_cpr=659.573242 max_cpr=660.088867 median_cpm=10.306093216 mean_cpm=10.307508628
+MICRO_CLOSURE d=64 kernel=A1U1 median_ratio=0.999909 max_ppm_dev=147.2
+MICRO_SUMMARY d=64 kernel=A1U8 samples=24 median_cpr=451.257812 mean_cpr=451.115702 min_cpr=450.833740 max_cpr=451.338379 median_cpm=7.050903320 mean_cpm=7.048682849
+MICRO_CLOSURE d=64 kernel=A1U8 median_ratio=0.999915 max_ppm_dev=229.6
+MICRO_SUMMARY d=64 kernel=Q8U8 samples=24 median_cpr=497.737427 mean_cpr=497.585378 min_cpr=497.311768 max_cpr=497.835938 median_cpm=7.777147293 mean_cpm=7.774771531
+MICRO_CLOSURE d=64 kernel=Q8U8 median_ratio=0.999900 max_ppm_dev=170.8
+MICRO_SUMMARY d=64 kernel=Q8U8_lowlive samples=24 median_cpr=480.382080 mean_cpr=480.466034 min_cpr=480.374756 max_cpr=480.889404 median_cpm=7.505970001 mean_cpm=7.507281780
+MICRO_CLOSURE d=64 kernel=Q8U8_lowlive median_ratio=0.999897 max_ppm_dev=192.6
+MICRO_DIM_DONE d=64
+MICRO_VERIFY d=128 a1u8_vs_a1u1_bytes=0 a1u8_vs_a1u1_floats=0 qlow_vs_q8u8_bytes=0 qlow_vs_q8u8_floats=0 q8u8_vs_a1u1_max_abs=1.90734863e-05 rel_l2=2.37852323e-07
+MICRO_SAMPLE d=128 block=0 slot=0 kernel=A1U1 calls=64 cycles=5346119 us=22276 cpr=1305.204834 cpm=10.196912766 closure=0.999977
+MICRO_SAMPLE d=128 block=0 slot=1 kernel=A1U8 calls=64 cycles=3598787 us=14996 cpr=878.610107 cpm=6.864141464 closure=0.999930
+MICRO_SAMPLE d=128 block=0 slot=2 kernel=Q8U8 calls=64 cycles=3887528 us=16199 cpr=949.103516 cpm=7.414871216 closure=0.999940
+MICRO_SAMPLE d=128 block=0 slot=3 kernel=Q8U8_lowlive calls=64 cycles=3751298 us=15631 cpr=915.844238 cpm=7.155033112 closure=0.999962
+MICRO_SAMPLE d=128 block=1 slot=0 kernel=A1U1 calls=64 cycles=5344272 us=22269 cpr=1304.753906 cpm=10.193389893 closure=0.999946
+MICRO_SAMPLE d=128 block=1 slot=1 kernel=A1U8 calls=64 cycles=3598664 us=14995 cpr=878.580078 cpm=6.863906860 closure=0.999962
+MICRO_SAMPLE d=128 block=1 slot=2 kernel=Q8U8_lowlive calls=64 cycles=3752413 us=15636 cpr=916.116455 cpm=7.157159805 closure=0.999940
+MICRO_SAMPLE d=128 block=1 slot=3 kernel=Q8U8 calls=64 cycles=3889062 us=16205 cpr=949.478027 cpm=7.417797089 closure=0.999965
+MICRO_SAMPLE d=128 block=2 slot=0 kernel=A1U1 calls=64 cycles=5344371 us=22269 cpr=1304.778076 cpm=10.193578720 closure=0.999965
+MICRO_SAMPLE d=128 block=2 slot=1 kernel=Q8U8 calls=64 cycles=3889076 us=16205 cpr=949.481445 cpm=7.417823792 closure=0.999968
+MICRO_SAMPLE d=128 block=2 slot=2 kernel=A1U8 calls=64 cycles=3598660 us=14996 cpr=878.579102 cpm=6.863899231 closure=0.999894
+MICRO_SAMPLE d=128 block=2 slot=3 kernel=Q8U8_lowlive calls=64 cycles=3752411 us=15635 cpr=916.115967 cpm=7.157155991 closure=1.000003
+MICRO_SAMPLE d=128 block=3 slot=0 kernel=A1U1 calls=64 cycles=5344393 us=22269 cpr=1304.783447 cpm=10.193620682 closure=0.999969
+MICRO_SAMPLE d=128 block=3 slot=1 kernel=Q8U8 calls=64 cycles=3887244 us=16198 cpr=949.034180 cpm=7.414329529 closure=0.999929
+MICRO_SAMPLE d=128 block=3 slot=2 kernel=Q8U8_lowlive calls=64 cycles=3752371 us=15636 cpr=916.106201 cpm=7.157079697 closure=0.999928
+MICRO_SAMPLE d=128 block=3 slot=3 kernel=A1U8 calls=64 cycles=3598670 us=14996 cpr=878.581543 cpm=6.863918304 closure=0.999897
+MICRO_SAMPLE d=128 block=4 slot=0 kernel=A1U1 calls=64 cycles=5344297 us=22269 cpr=1304.760010 cpm=10.193437576 closure=0.999951
+MICRO_SAMPLE d=128 block=4 slot=1 kernel=Q8U8_lowlive calls=64 cycles=3750696 us=15628 cpr=915.697266 cpm=7.153884888 closure=0.999994
+MICRO_SAMPLE d=128 block=4 slot=2 kernel=A1U8 calls=64 cycles=3598667 us=14996 cpr=878.580811 cpm=6.863912582 closure=0.999896
+MICRO_SAMPLE d=128 block=4 slot=3 kernel=Q8U8 calls=64 cycles=3887275 us=16198 cpr=949.041748 cpm=7.414388657 closure=0.999937
+MICRO_SAMPLE d=128 block=5 slot=0 kernel=A1U1 calls=64 cycles=5346119 us=22277 cpr=1305.204834 cpm=10.196912766 closure=0.999932
+MICRO_SAMPLE d=128 block=5 slot=1 kernel=Q8U8_lowlive calls=64 cycles=3752437 us=15636 cpr=916.122314 cpm=7.157205582 closure=0.999946
+MICRO_SAMPLE d=128 block=5 slot=2 kernel=Q8U8 calls=64 cycles=3887268 us=16198 cpr=949.040039 cpm=7.414375305 closure=0.999935
+MICRO_SAMPLE d=128 block=5 slot=3 kernel=A1U8 calls=64 cycles=3598644 us=14996 cpr=878.575195 cpm=6.863868713 closure=0.999890
+MICRO_SAMPLE d=128 block=6 slot=0 kernel=A1U8 calls=64 cycles=3598660 us=14996 cpr=878.579102 cpm=6.863899231 closure=0.999894
+MICRO_SAMPLE d=128 block=6 slot=1 kernel=A1U1 calls=64 cycles=5344389 us=22269 cpr=1304.782471 cpm=10.193613052 closure=0.999968
+MICRO_SAMPLE d=128 block=6 slot=2 kernel=Q8U8 calls=64 cycles=3887259 us=16198 cpr=949.037842 cpm=7.414358139 closure=0.999933
+MICRO_SAMPLE d=128 block=6 slot=3 kernel=Q8U8_lowlive calls=64 cycles=3752494 us=15637 cpr=916.136230 cpm=7.157314301 closure=0.999897
+MICRO_SAMPLE d=128 block=7 slot=0 kernel=A1U8 calls=64 cycles=3598663 us=14996 cpr=878.579834 cpm=6.863904953 closure=0.999895
+MICRO_SAMPLE d=128 block=7 slot=1 kernel=A1U1 calls=64 cycles=5344275 us=22269 cpr=1304.754639 cpm=10.193395615 closure=0.999947
+MICRO_SAMPLE d=128 block=7 slot=2 kernel=Q8U8_lowlive calls=64 cycles=3750707 us=15629 cpr=915.699951 cpm=7.153905869 closure=0.999933
+MICRO_SAMPLE d=128 block=7 slot=3 kernel=Q8U8 calls=64 cycles=3887267 us=16197 cpr=949.039795 cpm=7.414373398 closure=0.999997
+MICRO_SAMPLE d=128 block=8 slot=0 kernel=A1U8 calls=64 cycles=3598661 us=14996 cpr=878.579346 cpm=6.863901138 closure=0.999895
+MICRO_SAMPLE d=128 block=8 slot=1 kernel=Q8U8 calls=64 cycles=3889073 us=16206 cpr=949.480713 cpm=7.417818069 closure=0.999906
+MICRO_SAMPLE d=128 block=8 slot=2 kernel=A1U1 calls=64 cycles=5344388 us=22269 cpr=1304.782227 cpm=10.193611145 closure=0.999968
+MICRO_SAMPLE d=128 block=8 slot=3 kernel=Q8U8_lowlive calls=64 cycles=3752524 us=15636 cpr=916.143555 cpm=7.157371521 closure=0.999969
+MICRO_SAMPLE d=128 block=9 slot=0 kernel=A1U8 calls=64 cycles=3598656 us=14995 cpr=878.578125 cpm=6.863891602 closure=0.999960
+MICRO_SAMPLE d=128 block=9 slot=1 kernel=Q8U8 calls=64 cycles=3887269 us=16198 cpr=949.040283 cpm=7.414377213 closure=0.999935
+MICRO_SAMPLE d=128 block=9 slot=2 kernel=Q8U8_lowlive calls=64 cycles=3752377 us=15636 cpr=916.107666 cpm=7.157091141 closure=0.999930
+MICRO_SAMPLE d=128 block=9 slot=3 kernel=A1U1 calls=64 cycles=5344423 us=22269 cpr=1304.790771 cpm=10.193677902 closure=0.999974
+MICRO_SAMPLE d=128 block=10 slot=0 kernel=A1U8 calls=64 cycles=3598665 us=14995 cpr=878.580322 cpm=6.863908768 closure=0.999962
+MICRO_SAMPLE d=128 block=10 slot=1 kernel=Q8U8_lowlive calls=64 cycles=3750666 us=15629 cpr=915.689941 cpm=7.153827667 closure=0.999922
+MICRO_SAMPLE d=128 block=10 slot=2 kernel=A1U1 calls=64 cycles=5344396 us=22269 cpr=1304.784180 cpm=10.193626404 closure=0.999969
+MICRO_SAMPLE d=128 block=10 slot=3 kernel=Q8U8 calls=64 cycles=3889099 us=16205 cpr=949.487061 cpm=7.417867661 closure=0.999974
+MICRO_SAMPLE d=128 block=11 slot=0 kernel=A1U8 calls=64 cycles=3598642 us=14995 cpr=878.574707 cpm=6.863864899 closure=0.999956
+MICRO_SAMPLE d=128 block=11 slot=1 kernel=Q8U8_lowlive calls=64 cycles=3752392 us=15636 cpr=916.111328 cpm=7.157119751 closure=0.999934
+MICRO_SAMPLE d=128 block=11 slot=2 kernel=Q8U8 calls=64 cycles=3887282 us=16198 cpr=949.043457 cpm=7.414402008 closure=0.999939
+MICRO_SAMPLE d=128 block=11 slot=3 kernel=A1U1 calls=64 cycles=5346119 us=22277 cpr=1305.204834 cpm=10.196912766 closure=0.999932
+MICRO_SAMPLE d=128 block=12 slot=0 kernel=Q8U8 calls=64 cycles=3887259 us=16198 cpr=949.037842 cpm=7.414358139 closure=0.999933
+MICRO_SAMPLE d=128 block=12 slot=1 kernel=A1U1 calls=64 cycles=5344295 us=22269 cpr=1304.759521 cpm=10.193433762 closure=0.999950
+MICRO_SAMPLE d=128 block=12 slot=2 kernel=A1U8 calls=64 cycles=3598678 us=14995 cpr=878.583496 cpm=6.863933563 closure=0.999966
+MICRO_SAMPLE d=128 block=12 slot=3 kernel=Q8U8_lowlive calls=64 cycles=3752525 us=15636 cpr=916.143799 cpm=7.157373428 closure=0.999969
+MICRO_SAMPLE d=128 block=13 slot=0 kernel=Q8U8 calls=64 cycles=3889060 us=16206 cpr=949.477539 cpm=7.417793274 closure=0.999902
+MICRO_SAMPLE d=128 block=13 slot=1 kernel=A1U1 calls=64 cycles=5344411 us=22269 cpr=1304.787842 cpm=10.193655014 closure=0.999972
+MICRO_SAMPLE d=128 block=13 slot=2 kernel=Q8U8_lowlive calls=64 cycles=3752512 us=15636 cpr=916.140625 cpm=7.157348633 closure=0.999966
+MICRO_SAMPLE d=128 block=13 slot=3 kernel=A1U8 calls=64 cycles=3598651 us=14995 cpr=878.576904 cpm=6.863882065 closure=0.999959
+MICRO_SAMPLE d=128 block=14 slot=0 kernel=Q8U8 calls=64 cycles=3887274 us=16198 cpr=949.041504 cpm=7.414386749 closure=0.999937
+MICRO_SAMPLE d=128 block=14 slot=1 kernel=A1U8 calls=64 cycles=3598669 us=14996 cpr=878.581299 cpm=6.863916397 closure=0.999897
+MICRO_SAMPLE d=128 block=14 slot=2 kernel=A1U1 calls=64 cycles=5346110 us=22276 cpr=1305.202637 cpm=10.196895599 closure=0.999976
+MICRO_SAMPLE d=128 block=14 slot=3 kernel=Q8U8_lowlive calls=64 cycles=3752496 us=15636 cpr=916.136719 cpm=7.157318115 closure=0.999962
+MICRO_SAMPLE d=128 block=15 slot=0 kernel=Q8U8 calls=64 cycles=3887348 us=16199 cpr=949.059570 cpm=7.414527893 closure=0.999894
+MICRO_SAMPLE d=128 block=15 slot=1 kernel=A1U8 calls=64 cycles=3598680 us=14996 cpr=878.583984 cpm=6.863937378 closure=0.999900
+MICRO_SAMPLE d=128 block=15 slot=2 kernel=Q8U8_lowlive calls=64 cycles=3750693 us=15629 cpr=915.696533 cpm=7.153879166 closure=0.999929
+MICRO_SAMPLE d=128 block=15 slot=3 kernel=A1U1 calls=64 cycles=5346111 us=22277 cpr=1305.202881 cpm=10.196897507 closure=0.999931
+MICRO_SAMPLE d=128 block=16 slot=0 kernel=Q8U8 calls=64 cycles=3887276 us=16198 cpr=949.041992 cpm=7.414390564 closure=0.999937
+MICRO_SAMPLE d=128 block=16 slot=1 kernel=Q8U8_lowlive calls=64 cycles=3750685 us=15629 cpr=915.694580 cpm=7.153863907 closure=0.999927
+MICRO_SAMPLE d=128 block=16 slot=2 kernel=A1U1 calls=64 cycles=5344298 us=22268 cpr=1304.760254 cpm=10.193439484 closure=0.999996
+MICRO_SAMPLE d=128 block=16 slot=3 kernel=A1U8 calls=64 cycles=3598655 us=14995 cpr=878.577881 cpm=6.863889694 closure=0.999960
+MICRO_SAMPLE d=128 block=17 slot=0 kernel=Q8U8 calls=64 cycles=3889081 us=16205 cpr=949.482666 cpm=7.417833328 closure=0.999969
+MICRO_SAMPLE d=128 block=17 slot=1 kernel=Q8U8_lowlive calls=64 cycles=3750698 us=15629 cpr=915.697754 cpm=7.153888702 closure=0.999930
+MICRO_SAMPLE d=128 block=17 slot=2 kernel=A1U8 calls=64 cycles=3598664 us=14995 cpr=878.580078 cpm=6.863906860 closure=0.999962
+MICRO_SAMPLE d=128 block=17 slot=3 kernel=A1U1 calls=64 cycles=5344422 us=22270 cpr=1304.790527 cpm=10.193675995 closure=0.999929
+MICRO_SAMPLE d=128 block=18 slot=0 kernel=Q8U8_lowlive calls=64 cycles=3750731 us=15629 cpr=915.705811 cpm=7.153951645 closure=0.999939
+MICRO_SAMPLE d=128 block=18 slot=1 kernel=A1U1 calls=64 cycles=5344307 us=22268 cpr=1304.762451 cpm=10.193456650 closure=0.999998
+MICRO_SAMPLE d=128 block=18 slot=2 kernel=A1U8 calls=64 cycles=3598675 us=14995 cpr=878.582764 cpm=6.863927841 closure=0.999965
+MICRO_SAMPLE d=128 block=18 slot=3 kernel=Q8U8 calls=64 cycles=3889080 us=16206 cpr=949.482422 cpm=7.417831421 closure=0.999907
+MICRO_SAMPLE d=128 block=19 slot=0 kernel=Q8U8_lowlive calls=64 cycles=3750688 us=15628 cpr=915.695312 cpm=7.153869629 closure=0.999991
+MICRO_SAMPLE d=128 block=19 slot=1 kernel=A1U1 calls=64 cycles=5344614 us=22271 cpr=1304.837402 cpm=10.194042206 closure=0.999920
+MICRO_SAMPLE d=128 block=19 slot=2 kernel=Q8U8 calls=64 cycles=3888362 us=16202 cpr=949.307129 cpm=7.416461945 closure=0.999970
+MICRO_SAMPLE d=128 block=19 slot=3 kernel=A1U8 calls=64 cycles=3598753 us=14995 cpr=878.601807 cpm=6.864076614 closure=0.999987
+MICRO_SAMPLE d=128 block=20 slot=0 kernel=Q8U8_lowlive calls=64 cycles=3752665 us=15637 cpr=916.177979 cpm=7.157640457 closure=0.999943
+MICRO_SAMPLE d=128 block=20 slot=1 kernel=A1U8 calls=64 cycles=3598675 us=14995 cpr=878.582764 cpm=6.863927841 closure=0.999965
+MICRO_SAMPLE d=128 block=20 slot=2 kernel=A1U1 calls=64 cycles=5346105 us=22276 cpr=1305.201416 cpm=10.196886063 closure=0.999975
+MICRO_SAMPLE d=128 block=20 slot=3 kernel=Q8U8 calls=64 cycles=3887357 us=16198 cpr=949.061768 cpm=7.414545059 closure=0.999958
+MICRO_SAMPLE d=128 block=21 slot=0 kernel=Q8U8_lowlive calls=64 cycles=3752530 us=15637 cpr=916.145020 cpm=7.157382965 closure=0.999907
+MICRO_SAMPLE d=128 block=21 slot=1 kernel=A1U8 calls=64 cycles=3598687 us=14996 cpr=878.585693 cpm=6.863950729 closure=0.999902
+MICRO_SAMPLE d=128 block=21 slot=2 kernel=Q8U8 calls=64 cycles=3887257 us=16198 cpr=949.037354 cpm=7.414354324 closure=0.999932
+MICRO_SAMPLE d=128 block=21 slot=3 kernel=A1U1 calls=64 cycles=5344285 us=22269 cpr=1304.757080 cpm=10.193414688 closure=0.999949
+MICRO_SAMPLE d=128 block=22 slot=0 kernel=Q8U8_lowlive calls=64 cycles=3750670 us=15628 cpr=915.690918 cpm=7.153835297 closure=0.999987
+MICRO_SAMPLE d=128 block=22 slot=1 kernel=Q8U8 calls=64 cycles=3887282 us=16198 cpr=949.043457 cpm=7.414402008 closure=0.999939
+MICRO_SAMPLE d=128 block=22 slot=2 kernel=A1U1 calls=64 cycles=5344288 us=22269 cpr=1304.757812 cpm=10.193420410 closure=0.999949
+MICRO_SAMPLE d=128 block=22 slot=3 kernel=A1U8 calls=64 cycles=3598934 us=14997 cpr=878.645996 cpm=6.864421844 closure=0.999904
+MICRO_SAMPLE d=128 block=23 slot=0 kernel=Q8U8_lowlive calls=64 cycles=3752766 us=15638 cpr=916.202637 cpm=7.157833099 closure=0.999906
+MICRO_SAMPLE d=128 block=23 slot=1 kernel=Q8U8 calls=64 cycles=3887636 us=16199 cpr=949.129883 cpm=7.415077209 closure=0.999968
+MICRO_SAMPLE d=128 block=23 slot=2 kernel=A1U8 calls=64 cycles=3598737 us=14995 cpr=878.597900 cpm=6.864046097 closure=0.999982
+MICRO_SAMPLE d=128 block=23 slot=3 kernel=A1U1 calls=64 cycles=5344283 us=22269 cpr=1304.756592 cpm=10.193410873 closure=0.999948
+MICRO_SUMMARY d=128 kernel=A1U1 samples=24 median_cpr=1304.782959 mean_cpr=1304.881694 min_cpr=1304.753906 max_cpr=1305.204834 median_cpm=10.193616867 mean_cpm=10.194388231
+MICRO_CLOSURE d=128 kernel=A1U1 median_ratio=0.999958 max_ppm_dev=79.7
+MICRO_SUMMARY d=128 kernel=A1U8 samples=24 median_cpr=878.580566 mean_cpr=878.585785 min_cpr=878.574707 max_cpr=878.645996 median_cpm=6.863910675 mean_cpm=6.863951445
+MICRO_CLOSURE d=128 kernel=A1U8 median_ratio=0.999943 max_ppm_dev=110.0
+MICRO_SUMMARY d=128 kernel=Q8U8 samples=24 median_cpr=949.051514 mean_cpr=949.187968 min_cpr=949.034180 max_cpr=949.487061 median_cpm=7.414464951 mean_cpm=7.415531000
+MICRO_CLOSURE d=128 kernel=Q8U8 median_ratio=0.999937 max_ppm_dev=106.0
+MICRO_SUMMARY d=128 kernel=Q8U8_lowlive samples=24 median_cpr=916.109497 mean_cpr=915.959117 min_cpr=915.689941 max_cpr=916.202637 median_cpm=7.157105446 mean_cpm=7.155930599
+MICRO_CLOSURE d=128 kernel=Q8U8_lowlive median_ratio=0.999939 max_ppm_dev=102.9
+MICRO_DIM_DONE d=128
+MICRO_VERIFY d=172 a1u8_vs_a1u1_bytes=0 a1u8_vs_a1u1_floats=0 qlow_vs_q8u8_bytes=0 qlow_vs_q8u8_floats=0 q8u8_vs_a1u1_max_abs=3.05175781e-05 rel_l2=2.82907053e-07
+MICRO_SAMPLE d=172 block=0 slot=0 kernel=A1U1 calls=64 cycles=7161984 us=29842 cpr=1748.531250 cpm=10.165879360 closure=0.999987
+MICRO_SAMPLE d=172 block=0 slot=1 kernel=A1U8 calls=64 cycles=4853585 us=20224 cpr=1184.957275 cpm=6.889286485 closure=0.999964
+MICRO_SAMPLE d=172 block=0 slot=2 kernel=Q8U8 calls=64 cycles=5238339 us=21827 cpr=1278.891357 cpm=7.435414869 closure=0.999973
+MICRO_SAMPLE d=172 block=0 slot=3 kernel=Q8U8_lowlive calls=64 cycles=5060817 us=21087 cpr=1235.551025 cpm=7.183436194 closure=0.999988
+MICRO_SAMPLE d=172 block=1 slot=0 kernel=A1U1 calls=64 cycles=7160150 us=29835 cpr=1748.083496 cpm=10.163276140 closure=0.999965
+MICRO_SAMPLE d=172 block=1 slot=1 kernel=A1U8 calls=64 cycles=4853486 us=20224 cpr=1184.933105 cpm=6.889145962 closure=0.999944
+MICRO_SAMPLE d=172 block=1 slot=2 kernel=Q8U8_lowlive calls=64 cycles=5060525 us=21086 cpr=1235.479736 cpm=7.183021723 closure=0.999977
+MICRO_SAMPLE d=172 block=1 slot=3 kernel=Q8U8 calls=64 cycles=5236314 us=21819 cpr=1278.396973 cpm=7.432540539 closure=0.999953
+MICRO_SAMPLE d=172 block=2 slot=0 kernel=A1U1 calls=64 cycles=7160160 us=29835 cpr=1748.085938 cpm=10.163290334 closure=0.999966
+MICRO_SAMPLE d=172 block=2 slot=1 kernel=Q8U8 calls=64 cycles=5238552 us=21828 cpr=1278.943359 cpm=7.435717206 closure=0.999968
+MICRO_SAMPLE d=172 block=2 slot=2 kernel=A1U8 calls=64 cycles=4853691 us=20225 cpr=1184.983154 cpm=6.889436944 closure=0.999936
+MICRO_SAMPLE d=172 block=2 slot=3 kernel=Q8U8_lowlive calls=64 cycles=5060792 us=21087 cpr=1235.544922 cpm=7.183400709 closure=0.999983
+MICRO_SAMPLE d=172 block=3 slot=0 kernel=A1U1 calls=64 cycles=7161962 us=29842 cpr=1748.525879 cpm=10.165848133 closure=0.999984
+MICRO_SAMPLE d=172 block=3 slot=1 kernel=Q8U8 calls=64 cycles=5238604 us=21829 cpr=1278.956055 cpm=7.435791016 closure=0.999932
+MICRO_SAMPLE d=172 block=3 slot=2 kernel=Q8U8_lowlive calls=64 cycles=5060521 us=21086 cpr=1235.478760 cpm=7.183016045 closure=0.999976
+MICRO_SAMPLE d=172 block=3 slot=3 kernel=A1U8 calls=64 cycles=4853451 us=20223 cpr=1184.924561 cpm=6.889096282 closure=0.999986
+MICRO_SAMPLE d=172 block=4 slot=0 kernel=A1U1 calls=64 cycles=7161973 us=29843 cpr=1748.528564 cpm=10.165863747 closure=0.999952
+MICRO_SAMPLE d=172 block=4 slot=1 kernel=Q8U8_lowlive calls=64 cycles=5060537 us=21086 cpr=1235.482666 cpm=7.183038756 closure=0.999980
+MICRO_SAMPLE d=172 block=4 slot=2 kernel=A1U8 calls=64 cycles=4853460 us=20223 cpr=1184.926758 cpm=6.889109057 closure=0.999988
+MICRO_SAMPLE d=172 block=4 slot=3 kernel=Q8U8 calls=64 cycles=5238063 us=21826 cpr=1278.823975 cpm=7.435023108 closure=0.999966
+MICRO_SAMPLE d=172 block=5 slot=0 kernel=A1U1 calls=64 cycles=7161888 us=29842 cpr=1748.507812 cpm=10.165743096 closure=0.999973
+MICRO_SAMPLE d=172 block=5 slot=1 kernel=Q8U8_lowlive calls=64 cycles=5060539 us=21087 cpr=1235.483154 cpm=7.183041595 closure=0.999933
+MICRO_SAMPLE d=172 block=5 slot=2 kernel=Q8U8 calls=64 cycles=5238292 us=21827 cpr=1278.879883 cpm=7.435348156 closure=0.999964
+MICRO_SAMPLE d=172 block=5 slot=3 kernel=A1U8 calls=64 cycles=4853680 us=20224 cpr=1184.980469 cpm=6.889421330 closure=0.999984
+MICRO_SAMPLE d=172 block=6 slot=0 kernel=A1U8 calls=64 cycles=4853468 us=20223 cpr=1184.928711 cpm=6.889120412 closure=0.999989
+MICRO_SAMPLE d=172 block=6 slot=1 kernel=A1U1 calls=64 cycles=7161988 us=29842 cpr=1748.532227 cpm=10.165885038 closure=0.999987
+MICRO_SAMPLE d=172 block=6 slot=2 kernel=Q8U8 calls=64 cycles=5238403 us=21828 cpr=1278.906982 cpm=7.435505712 closure=0.999939
+MICRO_SAMPLE d=172 block=6 slot=3 kernel=Q8U8_lowlive calls=64 cycles=5060738 us=21088 cpr=1235.531738 cpm=7.183324060 closure=0.999925
+MICRO_SAMPLE d=172 block=7 slot=0 kernel=A1U8 calls=64 cycles=4855277 us=20232 cpr=1185.370361 cpm=6.891688147 closure=0.999917
+MICRO_SAMPLE d=172 block=7 slot=1 kernel=A1U1 calls=64 cycles=7162001 us=29842 cpr=1748.535400 cpm=10.165903491 closure=0.999989
+MICRO_SAMPLE d=172 block=7 slot=2 kernel=Q8U8_lowlive calls=64 cycles=5060516 us=21086 cpr=1235.477539 cpm=7.183008948 closure=0.999975
+MICRO_SAMPLE d=172 block=7 slot=3 kernel=Q8U8 calls=64 cycles=5238119 us=21827 cpr=1278.837646 cpm=7.435102596 closure=0.999931
+MICRO_SAMPLE d=172 block=8 slot=0 kernel=A1U8 calls=64 cycles=4853462 us=20231 cpr=1184.927246 cpm=6.889111896 closure=0.999593
+MICRO_SAMPLE d=172 block=8 slot=1 kernel=Q8U8 calls=64 cycles=5238164 us=21827 cpr=1278.848633 cpm=7.435166470 closure=0.999940
+MICRO_SAMPLE d=172 block=8 slot=2 kernel=A1U1 calls=64 cycles=7161992 us=29843 cpr=1748.533203 cpm=10.165890716 closure=0.999954
+MICRO_SAMPLE d=172 block=8 slot=3 kernel=Q8U8_lowlive calls=64 cycles=5060539 us=21087 cpr=1235.483154 cpm=7.183041595 closure=0.999933
+MICRO_SAMPLE d=172 block=9 slot=0 kernel=A1U8 calls=64 cycles=4853457 us=20223 cpr=1184.926025 cpm=6.889104799 closure=0.999987
+MICRO_SAMPLE d=172 block=9 slot=1 kernel=Q8U8 calls=64 cycles=5238065 us=21827 cpr=1278.824463 cpm=7.435025947 closure=0.999921
+MICRO_SAMPLE d=172 block=9 slot=2 kernel=Q8U8_lowlive calls=64 cycles=5060525 us=21086 cpr=1235.479736 cpm=7.183021723 closure=0.999977
+MICRO_SAMPLE d=172 block=9 slot=3 kernel=A1U1 calls=64 cycles=7160134 us=29835 cpr=1748.079590 cpm=10.163253429 closure=0.999963
+MICRO_SAMPLE d=172 block=10 slot=0 kernel=A1U8 calls=64 cycles=4853464 us=20223 cpr=1184.927734 cpm=6.889114735 closure=0.999988
+MICRO_SAMPLE d=172 block=10 slot=1 kernel=Q8U8_lowlive calls=64 cycles=5060559 us=21086 cpr=1235.488037 cpm=7.183069983 closure=0.999984
+MICRO_SAMPLE d=172 block=10 slot=2 kernel=A1U1 calls=64 cycles=7161948 us=29843 cpr=1748.522461 cpm=10.165828261 closure=0.999948
+MICRO_SAMPLE d=172 block=10 slot=3 kernel=Q8U8 calls=64 cycles=5238179 us=21826 cpr=1278.852295 cpm=7.435187761 closure=0.999988
+MICRO_SAMPLE d=172 block=11 slot=0 kernel=A1U8 calls=64 cycles=4853444 us=20223 cpr=1184.922852 cpm=6.889086346 closure=0.999984
+MICRO_SAMPLE d=172 block=11 slot=1 kernel=Q8U8_lowlive calls=64 cycles=5060551 us=21087 cpr=1235.486084 cpm=7.183058628 closure=0.999935
+MICRO_SAMPLE d=172 block=11 slot=2 kernel=Q8U8 calls=64 cycles=5238062 us=21826 cpr=1278.823730 cpm=7.435021689 closure=0.999966
+MICRO_SAMPLE d=172 block=11 slot=3 kernel=A1U1 calls=64 cycles=7161999 us=29842 cpr=1748.534912 cpm=10.165900652 closure=0.999989
+MICRO_SAMPLE d=172 block=12 slot=0 kernel=Q8U8 calls=64 cycles=5238147 us=21826 cpr=1278.844482 cpm=7.435142340 closure=0.999982
+MICRO_SAMPLE d=172 block=12 slot=1 kernel=A1U1 calls=64 cycles=7160140 us=29834 cpr=1748.081055 cpm=10.163261946 closure=0.999997
+MICRO_SAMPLE d=172 block=12 slot=2 kernel=A1U8 calls=64 cycles=4853556 us=20224 cpr=1184.950195 cpm=6.889245322 closure=0.999958
+MICRO_SAMPLE d=172 block=12 slot=3 kernel=Q8U8_lowlive calls=64 cycles=5062319 us=21094 cpr=1235.917725 cpm=7.185568166 closure=0.999952
+MICRO_SAMPLE d=172 block=13 slot=0 kernel=Q8U8 calls=64 cycles=5238130 us=21827 cpr=1278.840332 cpm=7.435118209 closure=0.999933
+MICRO_SAMPLE d=172 block=13 slot=1 kernel=A1U1 calls=64 cycles=7161871 us=29842 cpr=1748.503662 cpm=10.165718966 closure=0.999971
+MICRO_SAMPLE d=172 block=13 slot=2 kernel=Q8U8_lowlive calls=64 cycles=5060518 us=21087 cpr=1235.478027 cpm=7.183011787 closure=0.999928
+MICRO_SAMPLE d=172 block=13 slot=3 kernel=A1U8 calls=64 cycles=4853440 us=20223 cpr=1184.921875 cpm=6.889080669 closure=0.999984
+MICRO_SAMPLE d=172 block=14 slot=0 kernel=Q8U8 calls=64 cycles=5238138 us=21826 cpr=1278.842285 cpm=7.435129565 closure=0.999981
+MICRO_SAMPLE d=172 block=14 slot=1 kernel=A1U8 calls=64 cycles=4855283 us=20231 cpr=1185.371826 cpm=6.891696664 closure=0.999968
+MICRO_SAMPLE d=172 block=14 slot=2 kernel=A1U1 calls=64 cycles=7161975 us=29842 cpr=1748.529053 cpm=10.165866586 closure=0.999985
+MICRO_SAMPLE d=172 block=14 slot=3 kernel=Q8U8_lowlive calls=64 cycles=5060519 us=21086 cpr=1235.478271 cpm=7.183013206 closure=0.999976
+MICRO_SAMPLE d=172 block=15 slot=0 kernel=Q8U8 calls=64 cycles=5236347 us=21819 cpr=1278.405029 cpm=7.432587380 closure=0.999959
+MICRO_SAMPLE d=172 block=15 slot=1 kernel=A1U8 calls=64 cycles=4853465 us=20224 cpr=1184.927979 cpm=6.889116154 closure=0.999939
+MICRO_SAMPLE d=172 block=15 slot=2 kernel=Q8U8_lowlive calls=64 cycles=5060537 us=21087 cpr=1235.482666 cpm=7.183038756 closure=0.999932
+MICRO_SAMPLE d=172 block=15 slot=3 kernel=A1U1 calls=64 cycles=7162008 us=29843 cpr=1748.537109 cpm=10.165913427 closure=0.999956
+MICRO_SAMPLE d=172 block=16 slot=0 kernel=Q8U8 calls=64 cycles=5238161 us=21826 cpr=1278.847900 cpm=7.435162212 closure=0.999985
+MICRO_SAMPLE d=172 block=16 slot=1 kernel=Q8U8_lowlive calls=64 cycles=5060530 us=21086 cpr=1235.480957 cpm=7.183028820 closure=0.999978
+MICRO_SAMPLE d=172 block=16 slot=2 kernel=A1U1 calls=64 cycles=7160156 us=29835 cpr=1748.084961 cpm=10.163284657 closure=0.999966
+MICRO_SAMPLE d=172 block=16 slot=3 kernel=A1U8 calls=64 cycles=4853479 us=20223 cpr=1184.931396 cpm=6.889136026 closure=0.999992
+MICRO_SAMPLE d=172 block=17 slot=0 kernel=Q8U8 calls=64 cycles=5238131 us=21826 cpr=1278.840576 cpm=7.435119629 closure=0.999979
+MICRO_SAMPLE d=172 block=17 slot=1 kernel=Q8U8_lowlive calls=64 cycles=5062343 us=21094 cpr=1235.923584 cpm=7.185602232 closure=0.999957
+MICRO_SAMPLE d=172 block=17 slot=2 kernel=A1U8 calls=64 cycles=4853563 us=20224 cpr=1184.951904 cpm=6.889255258 closure=0.999959
+MICRO_SAMPLE d=172 block=17 slot=3 kernel=A1U1 calls=64 cycles=7160160 us=29835 cpr=1748.085938 cpm=10.163290334 closure=0.999966
+MICRO_SAMPLE d=172 block=18 slot=0 kernel=Q8U8_lowlive calls=64 cycles=5060540 us=21086 cpr=1235.483398 cpm=7.183043014 closure=0.999980
+MICRO_SAMPLE d=172 block=18 slot=1 kernel=A1U1 calls=64 cycles=7162216 us=29844 cpr=1748.587891 cpm=10.166208666 closure=0.999952
+MICRO_SAMPLE d=172 block=18 slot=2 kernel=A1U8 calls=64 cycles=4855377 us=20232 cpr=1185.394775 cpm=6.891830089 closure=0.999938
+MICRO_SAMPLE d=172 block=18 slot=3 kernel=Q8U8 calls=64 cycles=5238385 us=21828 cpr=1278.902588 cpm=7.435480162 closure=0.999936
+MICRO_SAMPLE d=172 block=19 slot=0 kernel=Q8U8_lowlive calls=64 cycles=5060512 us=21086 cpr=1235.476562 cpm=7.183003270 closure=0.999975
+MICRO_SAMPLE d=172 block=19 slot=1 kernel=A1U1 calls=64 cycles=7160417 us=29836 cpr=1748.148682 cpm=10.163655126 closure=0.999969
+MICRO_SAMPLE d=172 block=19 slot=2 kernel=Q8U8 calls=64 cycles=5238618 us=21829 cpr=1278.959473 cpm=7.435810888 closure=0.999935
+MICRO_SAMPLE d=172 block=19 slot=3 kernel=A1U8 calls=64 cycles=4853592 us=20225 cpr=1184.958984 cpm=6.889296421 closure=0.999916
+MICRO_SAMPLE d=172 block=20 slot=0 kernel=Q8U8_lowlive calls=64 cycles=5060533 us=21087 cpr=1235.481689 cpm=7.183033078 closure=0.999931
+MICRO_SAMPLE d=172 block=20 slot=1 kernel=A1U8 calls=64 cycles=4853559 us=20224 cpr=1184.950928 cpm=6.889249580 closure=0.999959
+MICRO_SAMPLE d=172 block=20 slot=2 kernel=A1U1 calls=64 cycles=7160149 us=29835 cpr=1748.083252 cpm=10.163274721 closure=0.999965
+MICRO_SAMPLE d=172 block=20 slot=3 kernel=Q8U8 calls=64 cycles=5238145 us=21826 cpr=1278.843994 cpm=7.435139501 closure=0.999982
+MICRO_SAMPLE d=172 block=21 slot=0 kernel=Q8U8_lowlive calls=64 cycles=5060536 us=21087 cpr=1235.482422 cpm=7.183037336 closure=0.999932
+MICRO_SAMPLE d=172 block=21 slot=1 kernel=A1U8 calls=64 cycles=4855309 us=20232 cpr=1185.378174 cpm=6.891733569 closure=0.999924
+MICRO_SAMPLE d=172 block=21 slot=2 kernel=Q8U8 calls=64 cycles=5238124 us=21826 cpr=1278.838867 cpm=7.435109693 closure=0.999978
+MICRO_SAMPLE d=172 block=21 slot=3 kernel=A1U1 calls=64 cycles=7161889 us=29842 cpr=1748.508057 cpm=10.165744515 closure=0.999973
+MICRO_SAMPLE d=172 block=22 slot=0 kernel=Q8U8_lowlive calls=64 cycles=5060523 us=21086 cpr=1235.479248 cpm=7.183018884 closure=0.999977
+MICRO_SAMPLE d=172 block=22 slot=1 kernel=Q8U8 calls=64 cycles=5238156 us=21827 cpr=1278.846680 cpm=7.435155114 closure=0.999938
+MICRO_SAMPLE d=172 block=22 slot=2 kernel=A1U1 calls=64 cycles=7161990 us=29843 cpr=1748.532715 cpm=10.165887877 closure=0.999954
+MICRO_SAMPLE d=172 block=22 slot=3 kernel=A1U8 calls=64 cycles=4853467 us=20223 cpr=1184.928467 cpm=6.889118993 closure=0.999989
+MICRO_SAMPLE d=172 block=23 slot=0 kernel=Q8U8_lowlive calls=64 cycles=5060538 us=21087 cpr=1235.482910 cpm=7.183040175 closure=0.999932
+MICRO_SAMPLE d=172 block=23 slot=1 kernel=Q8U8 calls=64 cycles=5238042 us=21826 cpr=1278.818848 cpm=7.434993300 closure=0.999962
+MICRO_SAMPLE d=172 block=23 slot=2 kernel=A1U8 calls=64 cycles=4853472 us=20224 cpr=1184.929688 cpm=6.889126090 closure=0.999941
+MICRO_SAMPLE d=172 block=23 slot=3 kernel=A1U1 calls=64 cycles=7162179 us=29844 cpr=1748.578857 cpm=10.166156148 closure=0.999947
+MICRO_SUMMARY d=172 kernel=A1U1 samples=24 median_cpr=1748.524170 mean_cpr=1748.385915 min_cpr=1748.079590 max_cpr=1748.587891 median_cpm=10.165838197 mean_cpm=10.165034390
+MICRO_CLOSURE d=172 kernel=A1U1 median_ratio=0.999966 max_ppm_dev=53.2
+MICRO_SUMMARY d=172 kernel=A1U8 samples=24 median_cpr=1184.932251 mean_cpr=1185.012685 min_cpr=1184.921875 max_cpr=1185.394775 median_cpm=6.889140994 mean_cpm=6.889608635
+MICRO_CLOSURE d=172 kernel=A1U8 median_ratio=0.999962 max_ppm_dev=407.4
+MICRO_SUMMARY d=172 kernel=Q8U8 samples=24 median_cpr=1278.844238 mean_cpr=1278.825684 min_cpr=1278.396973 max_cpr=1278.959473 median_cpm=7.435140920 mean_cpm=7.435033044
+MICRO_CLOSURE d=172 kernel=Q8U8 median_ratio=0.999963 max_ppm_dev=79.2
+MICRO_SUMMARY d=172 kernel=Q8U8_lowlive samples=24 median_cpr=1235.482666 mean_cpr=1235.525584 min_cpr=1235.476562 max_cpr=1235.923584 median_cpm=7.183038756 mean_cpm=7.183288279
+MICRO_CLOSURE d=172 kernel=Q8U8_lowlive median_ratio=0.999975 max_ppm_dev=75.5
+MICRO_DIM_DONE d=172
+MICRO_VERIFY d=256 a1u8_vs_a1u1_bytes=0 a1u8_vs_a1u1_floats=0 qlow_vs_q8u8_bytes=0 qlow_vs_q8u8_floats=0 q8u8_vs_a1u1_max_abs=3.43322754e-05 rel_l2=2.44015147e-07
+MICRO_SAMPLE d=256 block=0 slot=0 kernel=A1U1 calls=64 cycles=10629712 us=44291 cpr=2595.144531 cpm=10.137283325 closure=0.999988
+MICRO_SAMPLE d=256 block=0 slot=1 kernel=A1U8 calls=64 cycles=7099303 us=29581 cpr=1733.228271 cpm=6.770422935 closure=0.999981
+MICRO_SAMPLE d=256 block=0 slot=2 kernel=Q8U8 calls=64 cycles=7586409 us=31611 cpr=1852.150635 cpm=7.234963417 closure=0.999970
+MICRO_SAMPLE d=256 block=0 slot=3 kernel=Q8U8_lowlive calls=64 cycles=7320758 us=30504 cpr=1787.294434 cpm=6.981618881 closure=0.999972
+MICRO_SAMPLE d=256 block=1 slot=0 kernel=A1U1 calls=64 cycles=10629602 us=44290 cpr=2595.117676 cpm=10.137178421 closure=1.000000
+MICRO_SAMPLE d=256 block=1 slot=1 kernel=A1U8 calls=64 cycles=7099126 us=29580 cpr=1733.185059 cpm=6.770254135 closure=0.999990
+MICRO_SAMPLE d=256 block=1 slot=2 kernel=Q8U8_lowlive calls=64 cycles=7318477 us=30494 cpr=1786.737549 cpm=6.979443550 closure=0.999989
+MICRO_SAMPLE d=256 block=1 slot=3 kernel=Q8U8 calls=64 cycles=7587961 us=31617 cpr=1852.529541 cpm=7.236443520 closure=0.999984
+MICRO_SAMPLE d=256 block=2 slot=0 kernel=A1U1 calls=64 cycles=10631413 us=44298 cpr=2595.559814 cpm=10.138905525 closure=0.999990
+MICRO_SAMPLE d=256 block=2 slot=1 kernel=Q8U8 calls=64 cycles=7587958 us=31617 cpr=1852.528809 cpm=7.236440659 closure=0.999984
+MICRO_SAMPLE d=256 block=2 slot=2 kernel=A1U8 calls=64 cycles=7099164 us=29581 cpr=1733.194336 cpm=6.770290375 closure=0.999961
+MICRO_SAMPLE d=256 block=2 slot=3 kernel=Q8U8_lowlive calls=64 cycles=7318521 us=30495 cpr=1786.748291 cpm=6.979485512 closure=0.999962
+MICRO_SAMPLE d=256 block=3 slot=0 kernel=A1U1 calls=64 cycles=10631433 us=44298 cpr=2595.564697 cpm=10.138924599 closure=0.999992
+MICRO_SAMPLE d=256 block=3 slot=1 kernel=Q8U8 calls=64 cycles=7587877 us=31617 cpr=1852.509033 cpm=7.236363411 closure=0.999973
+MICRO_SAMPLE d=256 block=3 slot=2 kernel=Q8U8_lowlive calls=64 cycles=7318502 us=30495 cpr=1786.743652 cpm=6.979467392 closure=0.999959
+MICRO_SAMPLE d=256 block=3 slot=3 kernel=A1U8 calls=64 cycles=7099134 us=29581 cpr=1733.187012 cpm=6.770261765 closure=0.999957
+MICRO_SAMPLE d=256 block=4 slot=0 kernel=A1U1 calls=64 cycles=10629601 us=44291 cpr=2595.117432 cpm=10.137177467 closure=0.999978
+MICRO_SAMPLE d=256 block=4 slot=1 kernel=Q8U8_lowlive calls=64 cycles=7320198 us=30502 cpr=1787.157715 cpm=6.981084824 closure=0.999961
+MICRO_SAMPLE d=256 block=4 slot=2 kernel=A1U8 calls=64 cycles=7100840 us=29587 cpr=1733.603516 cpm=6.771888733 closure=0.999994
+MICRO_SAMPLE d=256 block=4 slot=3 kernel=Q8U8 calls=64 cycles=7587949 us=31617 cpr=1852.526611 cpm=7.236432076 closure=0.999983
+MICRO_SAMPLE d=256 block=5 slot=0 kernel=A1U1 calls=64 cycles=10629714 us=44291 cpr=2595.145020 cpm=10.137285233 closure=0.999988
+MICRO_SAMPLE d=256 block=5 slot=1 kernel=Q8U8_lowlive calls=64 cycles=7320223 us=30502 cpr=1787.163818 cpm=6.981108665 closure=0.999965
+MICRO_SAMPLE d=256 block=5 slot=2 kernel=Q8U8 calls=64 cycles=7587877 us=31617 cpr=1852.509033 cpm=7.236363411 closure=0.999973
+MICRO_SAMPLE d=256 block=5 slot=3 kernel=A1U8 calls=64 cycles=7100828 us=29588 cpr=1733.600586 cpm=6.771877289 closure=0.999959
+MICRO_SAMPLE d=256 block=6 slot=0 kernel=A1U8 calls=64 cycles=7099131 us=29581 cpr=1733.186279 cpm=6.770258904 closure=0.999956
+MICRO_SAMPLE d=256 block=6 slot=1 kernel=A1U1 calls=64 cycles=10629591 us=44291 cpr=2595.114990 cpm=10.137167931 closure=0.999977
+MICRO_SAMPLE d=256 block=6 slot=2 kernel=Q8U8 calls=64 cycles=7587844 us=31617 cpr=1852.500977 cpm=7.236331940 closure=0.999969
+MICRO_SAMPLE d=256 block=6 slot=3 kernel=Q8U8_lowlive calls=64 cycles=7320211 us=30502 cpr=1787.160889 cpm=6.981097221 closure=0.999963
+MICRO_SAMPLE d=256 block=7 slot=0 kernel=A1U8 calls=64 cycles=7100881 us=29588 cpr=1733.613525 cpm=6.771927834 closure=0.999966
+MICRO_SAMPLE d=256 block=7 slot=1 kernel=A1U1 calls=64 cycles=10629738 us=44291 cpr=2595.150879 cpm=10.137308121 closure=0.999990
+MICRO_SAMPLE d=256 block=7 slot=2 kernel=Q8U8_lowlive calls=64 cycles=7320189 us=30502 cpr=1787.155518 cpm=6.981076241 closure=0.999960
+MICRO_SAMPLE d=256 block=7 slot=3 kernel=Q8U8 calls=64 cycles=7587849 us=31617 cpr=1852.502197 cpm=7.236336708 closure=0.999970
+MICRO_SAMPLE d=256 block=8 slot=0 kernel=A1U8 calls=64 cycles=7100850 us=29588 cpr=1733.605957 cpm=6.771898270 closure=0.999962
+MICRO_SAMPLE d=256 block=8 slot=1 kernel=Q8U8 calls=64 cycles=7587958 us=31617 cpr=1852.528809 cpm=7.236440659 closure=0.999984
+MICRO_SAMPLE d=256 block=8 slot=2 kernel=A1U1 calls=64 cycles=10629693 us=44292 cpr=2595.139893 cpm=10.137265205 closure=0.999964
+MICRO_SAMPLE d=256 block=8 slot=3 kernel=Q8U8_lowlive calls=64 cycles=7320201 us=30502 cpr=1787.158447 cpm=6.981087685 closure=0.999962
+MICRO_SAMPLE d=256 block=9 slot=0 kernel=A1U8 calls=64 cycles=7100885 us=29588 cpr=1733.614502 cpm=6.771931648 closure=0.999967
+MICRO_SAMPLE d=256 block=9 slot=1 kernel=Q8U8 calls=64 cycles=7587839 us=31617 cpr=1852.499756 cpm=7.236327171 closure=0.999968
+MICRO_SAMPLE d=256 block=9 slot=2 kernel=Q8U8_lowlive calls=64 cycles=7318517 us=30495 cpr=1786.747314 cpm=6.979481697 closure=0.999961
+MICRO_SAMPLE d=256 block=9 slot=3 kernel=A1U1 calls=64 cycles=10629687 us=44291 cpr=2595.138428 cpm=10.137259483 closure=0.999986
+MICRO_SAMPLE d=256 block=10 slot=0 kernel=A1U8 calls=64 cycles=7100959 us=29588 cpr=1733.632568 cpm=6.772002220 closure=0.999977
+MICRO_SAMPLE d=256 block=10 slot=1 kernel=Q8U8_lowlive calls=64 cycles=7320198 us=30502 cpr=1787.157715 cpm=6.981084824 closure=0.999961
+MICRO_SAMPLE d=256 block=10 slot=2 kernel=A1U1 calls=64 cycles=10631438 us=44298 cpr=2595.565918 cpm=10.138929367 closure=0.999992
+MICRO_SAMPLE d=256 block=10 slot=3 kernel=Q8U8 calls=64 cycles=7586114 us=31609 cpr=1852.078613 cpm=7.234682083 closure=0.999994
+MICRO_SAMPLE d=256 block=11 slot=0 kernel=A1U8 calls=64 cycles=7099146 us=29581 cpr=1733.189941 cpm=6.770273209 closure=0.999959
+MICRO_SAMPLE d=256 block=11 slot=1 kernel=Q8U8_lowlive calls=64 cycles=7318531 us=30495 cpr=1786.750732 cpm=6.979495049 closure=0.999963
+MICRO_SAMPLE d=256 block=11 slot=2 kernel=Q8U8 calls=64 cycles=7586126 us=31610 cpr=1852.081543 cpm=7.234693527 closure=0.999964
+MICRO_SAMPLE d=256 block=11 slot=3 kernel=A1U1 calls=64 cycles=10629631 us=44291 cpr=2595.124756 cpm=10.137206078 closure=0.999980
+MICRO_SAMPLE d=256 block=12 slot=0 kernel=Q8U8 calls=64 cycles=7587846 us=31617 cpr=1852.501465 cpm=7.236333847 closure=0.999969
+MICRO_SAMPLE d=256 block=12 slot=1 kernel=A1U1 calls=64 cycles=10629576 us=44290 cpr=2595.111328 cpm=10.137153625 closure=0.999998
+MICRO_SAMPLE d=256 block=12 slot=2 kernel=A1U8 calls=64 cycles=7099130 us=29580 cpr=1733.186035 cpm=6.770257950 closure=0.999990
+MICRO_SAMPLE d=256 block=12 slot=3 kernel=Q8U8_lowlive calls=64 cycles=7318535 us=30495 cpr=1786.751709 cpm=6.979498863 closure=0.999964
+MICRO_SAMPLE d=256 block=13 slot=0 kernel=Q8U8 calls=64 cycles=7586129 us=31610 cpr=1852.082275 cpm=7.234696388 closure=0.999964
+MICRO_SAMPLE d=256 block=13 slot=1 kernel=A1U1 calls=64 cycles=10629607 us=44290 cpr=2595.118896 cpm=10.137183189 closure=1.000001
+MICRO_SAMPLE d=256 block=13 slot=2 kernel=Q8U8_lowlive calls=64 cycles=7320239 us=30501 cpr=1787.167725 cpm=6.981123924 closure=1.000000
+MICRO_SAMPLE d=256 block=13 slot=3 kernel=A1U8 calls=64 cycles=7100960 us=29588 cpr=1733.632812 cpm=6.772003174 closure=0.999977
+MICRO_SAMPLE d=256 block=14 slot=0 kernel=Q8U8 calls=64 cycles=7588374 us=31619 cpr=1852.630371 cpm=7.236837387 closure=0.999975
+MICRO_SAMPLE d=256 block=14 slot=1 kernel=A1U8 calls=64 cycles=7101097 us=29589 cpr=1733.666260 cpm=6.772133827 closure=0.999963
+MICRO_SAMPLE d=256 block=14 slot=2 kernel=A1U1 calls=64 cycles=10629705 us=44292 cpr=2595.142822 cpm=10.137276649 closure=0.999965
+MICRO_SAMPLE d=256 block=14 slot=3 kernel=Q8U8_lowlive calls=64 cycles=7318755 us=30495 cpr=1786.805420 cpm=6.979708672 closure=0.999994
+MICRO_SAMPLE d=256 block=15 slot=0 kernel=Q8U8 calls=64 cycles=7588401 us=31619 cpr=1852.636963 cpm=7.236863136 closure=0.999979
+MICRO_SAMPLE d=256 block=15 slot=1 kernel=A1U8 calls=64 cycles=7100847 us=29588 cpr=1733.605225 cpm=6.771895409 closure=0.999962
+MICRO_SAMPLE d=256 block=15 slot=2 kernel=Q8U8_lowlive calls=64 cycles=7320222 us=30502 cpr=1787.163574 cpm=6.981107712 closure=0.999965
+MICRO_SAMPLE d=256 block=15 slot=3 kernel=A1U1 calls=64 cycles=10629572 us=44291 cpr=2595.110352 cpm=10.137149811 closure=0.999975
+MICRO_SAMPLE d=256 block=16 slot=0 kernel=Q8U8 calls=64 cycles=7586113 us=31610 cpr=1852.078369 cpm=7.234681129 closure=0.999962
+MICRO_SAMPLE d=256 block=16 slot=1 kernel=Q8U8_lowlive calls=64 cycles=7318509 us=30495 cpr=1786.745361 cpm=6.979474068 closure=0.999960
+MICRO_SAMPLE d=256 block=16 slot=2 kernel=A1U1 calls=64 cycles=10629592 us=44291 cpr=2595.115234 cpm=10.137168884 closure=0.999977
+MICRO_SAMPLE d=256 block=16 slot=3 kernel=A1U8 calls=64 cycles=7100838 us=29587 cpr=1733.603027 cpm=6.771886826 closure=0.999994
+MICRO_SAMPLE d=256 block=17 slot=0 kernel=Q8U8 calls=64 cycles=7587850 us=31617 cpr=1852.502441 cpm=7.236337662 closure=0.999970
+MICRO_SAMPLE d=256 block=17 slot=1 kernel=Q8U8_lowlive calls=64 cycles=7320274 us=30502 cpr=1787.176270 cpm=6.981157303 closure=0.999972
+MICRO_SAMPLE d=256 block=17 slot=2 kernel=A1U8 calls=64 cycles=7100974 us=29589 cpr=1733.636230 cpm=6.772016525 closure=0.999946
+MICRO_SAMPLE d=256 block=17 slot=3 kernel=A1U1 calls=64 cycles=10629723 us=44291 cpr=2595.147217 cpm=10.137293816 closure=0.999989
+MICRO_SAMPLE d=256 block=18 slot=0 kernel=Q8U8_lowlive calls=64 cycles=7318504 us=30494 cpr=1786.744141 cpm=6.979469299 closure=0.999992
+MICRO_SAMPLE d=256 block=18 slot=1 kernel=A1U1 calls=64 cycles=10631436 us=44299 cpr=2595.565430 cpm=10.138927460 closure=0.999970
+MICRO_SAMPLE d=256 block=18 slot=2 kernel=A1U8 calls=64 cycles=7100841 us=29587 cpr=1733.603760 cpm=6.771889687 closure=0.999995
+MICRO_SAMPLE d=256 block=18 slot=3 kernel=Q8U8 calls=64 cycles=7587963 us=31617 cpr=1852.530029 cpm=7.236445427 closure=0.999985
+MICRO_SAMPLE d=256 block=19 slot=0 kernel=Q8U8_lowlive calls=64 cycles=7318536 us=30494 cpr=1786.751953 cpm=6.979499817 closure=0.999997
+MICRO_SAMPLE d=256 block=19 slot=1 kernel=A1U1 calls=64 cycles=10629684 us=44291 cpr=2595.137695 cpm=10.137256622 closure=0.999985
+MICRO_SAMPLE d=256 block=19 slot=2 kernel=Q8U8 calls=64 cycles=7587960 us=31618 cpr=1852.529297 cpm=7.236442566 closure=0.999953
+MICRO_SAMPLE d=256 block=19 slot=3 kernel=A1U8 calls=64 cycles=7100843 us=29587 cpr=1733.604248 cpm=6.771891594 closure=0.999995
+MICRO_SAMPLE d=256 block=20 slot=0 kernel=Q8U8_lowlive calls=64 cycles=7320238 us=30502 cpr=1787.167480 cpm=6.981122971 closure=0.999967
+MICRO_SAMPLE d=256 block=20 slot=1 kernel=A1U8 calls=64 cycles=7100862 us=29588 cpr=1733.608887 cpm=6.771909714 closure=0.999964
+MICRO_SAMPLE d=256 block=20 slot=2 kernel=A1U1 calls=64 cycles=10629624 us=44291 cpr=2595.123047 cpm=10.137199402 closure=0.999980
+MICRO_SAMPLE d=256 block=20 slot=3 kernel=Q8U8 calls=64 cycles=7586131 us=31610 cpr=1852.082764 cpm=7.234698296 closure=0.999965
+MICRO_SAMPLE d=256 block=21 slot=0 kernel=Q8U8_lowlive calls=64 cycles=7318525 us=30495 cpr=1786.749268 cpm=6.979489326 closure=0.999962
+MICRO_SAMPLE d=256 block=21 slot=1 kernel=A1U8 calls=64 cycles=7099161 us=29581 cpr=1733.193604 cpm=6.770287514 closure=0.999961
+MICRO_SAMPLE d=256 block=21 slot=2 kernel=Q8U8 calls=64 cycles=7587958 us=31618 cpr=1852.528809 cpm=7.236440659 closure=0.999952
+MICRO_SAMPLE d=256 block=21 slot=3 kernel=A1U1 calls=64 cycles=10631382 us=44299 cpr=2595.552246 cpm=10.138875961 closure=0.999964
+MICRO_SAMPLE d=256 block=22 slot=0 kernel=Q8U8_lowlive calls=64 cycles=7320233 us=30502 cpr=1787.166260 cpm=6.981118202 closure=0.999966
+MICRO_SAMPLE d=256 block=22 slot=1 kernel=Q8U8 calls=64 cycles=7587974 us=31618 cpr=1852.532715 cpm=7.236455917 closure=0.999954
+MICRO_SAMPLE d=256 block=22 slot=2 kernel=A1U1 calls=64 cycles=10629700 us=44291 cpr=2595.141602 cpm=10.137271881 closure=0.999987
+MICRO_SAMPLE d=256 block=22 slot=3 kernel=A1U8 calls=64 cycles=7099126 us=29580 cpr=1733.185059 cpm=6.770254135 closure=0.999990
+MICRO_SAMPLE d=256 block=23 slot=0 kernel=Q8U8_lowlive calls=64 cycles=7320225 us=30502 cpr=1787.164307 cpm=6.981110573 closure=0.999965
+MICRO_SAMPLE d=256 block=23 slot=1 kernel=Q8U8 calls=64 cycles=7587845 us=31617 cpr=1852.501221 cpm=7.236332893 closure=0.999969
+MICRO_SAMPLE d=256 block=23 slot=2 kernel=A1U8 calls=64 cycles=7100868 us=29588 cpr=1733.610352 cpm=6.771915436 closure=0.999965
+MICRO_SAMPLE d=256 block=23 slot=3 kernel=A1U1 calls=64 cycles=10629595 us=44291 cpr=2595.115967 cpm=10.137171745 closure=0.999977
+MICRO_SUMMARY d=256 kernel=A1U1 samples=24 median_cpr=2595.139160 mean_cpr=2595.219411 min_cpr=2595.110352 max_cpr=2595.565918 median_cpm=10.137262344 mean_cpm=10.137575825
+MICRO_CLOSURE d=256 kernel=A1U1 median_ratio=0.999985 max_ppm_dev=36.4
+MICRO_SUMMARY d=256 kernel=A1U8 samples=24 median_cpr=1733.603638 mean_cpr=1733.457377 min_cpr=1733.185059 max_cpr=1733.666260 median_cpm=6.771889210 mean_cpm=6.771317879
+MICRO_CLOSURE d=256 kernel=A1U8 median_ratio=0.999965 max_ppm_dev=54.4
+MICRO_SUMMARY d=256 kernel=Q8U8 samples=24 median_cpr=1852.505737 mean_cpr=1852.420095 min_cpr=1852.078369 max_cpr=1852.636963 median_cpm=7.236350536 mean_cpm=7.236015995
+MICRO_CLOSURE d=256 kernel=Q8U8 median_ratio=0.999970 max_ppm_dev=47.7
+MICRO_SUMMARY d=256 kernel=Q8U8_lowlive samples=24 median_cpr=1787.156616 mean_cpr=1786.980398 min_cpr=1786.737549 max_cpr=1787.294434 median_cpm=6.981080532 mean_cpm=6.980392178
+MICRO_CLOSURE d=256 kernel=Q8U8_lowlive median_ratio=0.999964 max_ppm_dev=40.7
+MICRO_DIM_DONE d=256
+MICRO_VERIFY d=512 a1u8_vs_a1u1_bytes=0 a1u8_vs_a1u1_floats=0 qlow_vs_q8u8_bytes=0 qlow_vs_q8u8_floats=0 q8u8_vs_a1u1_max_abs=4.95910645e-05 rel_l2=3.73150819e-07
+MICRO_SAMPLE d=512 block=0 slot=0 kernel=A1U1 calls=64 cycles=21609102 us=90039 cpr=5275.659668 cpm=10.304022789 closure=0.999988
+MICRO_SAMPLE d=512 block=0 slot=1 kernel=A1U8 calls=64 cycles=14529469 us=60540 cpr=3547.233643 cpm=6.928190708 closure=0.999991
+MICRO_SAMPLE d=512 block=0 slot=2 kernel=Q8U8 calls=64 cycles=15412527 us=64220 cpr=3762.823975 cpm=7.349265575 closure=0.999982
+MICRO_SAMPLE d=512 block=0 slot=3 kernel=Q8U8_lowlive calls=64 cycles=14876206 us=61985 cpr=3631.886230 cpm=7.093527794 closure=0.999987
+MICRO_SAMPLE d=512 block=1 slot=0 kernel=A1U1 calls=64 cycles=21620529 us=90086 cpr=5278.449463 cpm=10.309471607 closure=0.999995
+MICRO_SAMPLE d=512 block=1 slot=1 kernel=A1U8 calls=64 cycles=14526676 us=60529 cpr=3546.551758 cpm=6.926858902 closure=0.999980
+MICRO_SAMPLE d=512 block=1 slot=2 kernel=Q8U8_lowlive calls=64 cycles=14876074 us=61984 cpr=3631.854004 cpm=7.093464851 closure=0.999994
+MICRO_SAMPLE d=512 block=1 slot=3 kernel=Q8U8 calls=64 cycles=15420420 us=64253 cpr=3764.750977 cpm=7.353029251 closure=0.999981
+MICRO_SAMPLE d=512 block=2 slot=0 kernel=A1U1 calls=64 cycles=21619824 us=90084 cpr=5278.277344 cpm=10.309135437 closure=0.999984
+MICRO_SAMPLE d=512 block=2 slot=1 kernel=Q8U8 calls=64 cycles=15427524 us=64282 cpr=3766.485352 cpm=7.356416702 closure=0.999990
+MICRO_SAMPLE d=512 block=2 slot=2 kernel=A1U8 calls=64 cycles=14528320 us=60536 cpr=3546.953125 cpm=6.927642822 closure=0.999978
+MICRO_SAMPLE d=512 block=2 slot=3 kernel=Q8U8_lowlive calls=64 cycles=14875036 us=61981 cpr=3631.600586 cpm=7.092969894 closure=0.999973
+MICRO_SAMPLE d=512 block=3 slot=0 kernel=A1U1 calls=64 cycles=21619974 us=90084 cpr=5278.313965 cpm=10.309206963 closure=0.999991
+MICRO_SAMPLE d=512 block=3 slot=1 kernel=Q8U8 calls=64 cycles=15412632 us=64221 cpr=3762.849609 cpm=7.349315643 closure=0.999974
+MICRO_SAMPLE d=512 block=3 slot=2 kernel=Q8U8_lowlive calls=64 cycles=14876200 us=61985 cpr=3631.884766 cpm=7.093524933 closure=0.999987
+MICRO_SAMPLE d=512 block=3 slot=3 kernel=A1U8 calls=64 cycles=14528671 us=60537 cpr=3547.038818 cpm=6.927810192 closure=0.999986
+MICRO_SAMPLE d=512 block=4 slot=0 kernel=A1U1 calls=64 cycles=21620151 us=90084 cpr=5278.357178 cpm=10.309291363 closure=1.000000
+MICRO_SAMPLE d=512 block=4 slot=1 kernel=Q8U8_lowlive calls=64 cycles=14875798 us=61984 cpr=3631.786621 cpm=7.093333244 closure=0.999976
+MICRO_SAMPLE d=512 block=4 slot=2 kernel=A1U8 calls=64 cycles=14525242 us=60523 cpr=3546.201660 cpm=6.926175117 closure=0.999981
+MICRO_SAMPLE d=512 block=4 slot=3 kernel=Q8U8 calls=64 cycles=15414780 us=64229 cpr=3763.374023 cpm=7.350339890 closure=0.999988
+MICRO_SAMPLE d=512 block=5 slot=0 kernel=A1U1 calls=64 cycles=21619461 us=90082 cpr=5278.188721 cpm=10.308962345 closure=0.999990
+MICRO_SAMPLE d=512 block=5 slot=1 kernel=Q8U8_lowlive calls=64 cycles=14875933 us=61983 cpr=3631.819580 cpm=7.093397617 closure=1.000001
+MICRO_SAMPLE d=512 block=5 slot=2 kernel=Q8U8 calls=64 cycles=15419892 us=64250 cpr=3764.622070 cpm=7.352777481 closure=0.999993
+MICRO_SAMPLE d=512 block=5 slot=3 kernel=A1U8 calls=64 cycles=14524786 us=60521 cpr=3546.090332 cpm=6.925957680 closure=0.999983
+MICRO_SAMPLE d=512 block=6 slot=0 kernel=A1U8 calls=64 cycles=14526040 us=60526 cpr=3546.396484 cpm=6.926555634 closure=0.999986
+MICRO_SAMPLE d=512 block=6 slot=1 kernel=A1U1 calls=64 cycles=21621435 us=90090 cpr=5278.670654 cpm=10.309903622 closure=0.999992
+MICRO_SAMPLE d=512 block=6 slot=2 kernel=Q8U8 calls=64 cycles=15433650 us=64308 cpr=3767.980957 cpm=7.359337807 closure=0.999983
+MICRO_SAMPLE d=512 block=6 slot=3 kernel=Q8U8_lowlive calls=64 cycles=14876620 us=61987 cpr=3631.987305 cpm=7.093725204 closure=0.999983
+MICRO_SAMPLE d=512 block=7 slot=0 kernel=A1U8 calls=64 cycles=14525323 us=60523 cpr=3546.221436 cpm=6.926213741 closure=0.999986
+MICRO_SAMPLE d=512 block=7 slot=1 kernel=A1U1 calls=64 cycles=21619413 us=90081 cpr=5278.177002 cpm=10.308939457 closure=0.999999
+MICRO_SAMPLE d=512 block=7 slot=2 kernel=Q8U8_lowlive calls=64 cycles=14875858 us=61983 cpr=3631.801270 cpm=7.093361855 closure=0.999996
+MICRO_SAMPLE d=512 block=7 slot=3 kernel=Q8U8 calls=64 cycles=15419481 us=64249 cpr=3764.521729 cpm=7.352581501 closure=0.999982
+MICRO_SAMPLE d=512 block=8 slot=0 kernel=A1U8 calls=64 cycles=14528881 us=60538 cpr=3547.090088 cpm=6.927910328 closure=0.999984
+MICRO_SAMPLE d=512 block=8 slot=1 kernel=Q8U8 calls=64 cycles=15418593 us=64245 cpr=3764.304932 cpm=7.352158070 closure=0.999987
+MICRO_SAMPLE d=512 block=8 slot=2 kernel=A1U1 calls=64 cycles=21619320 us=90081 cpr=5278.154297 cpm=10.308895111 closure=0.999994
+MICRO_SAMPLE d=512 block=8 slot=3 kernel=Q8U8_lowlive calls=64 cycles=14876488 us=61986 cpr=3631.955078 cpm=7.093662262 closure=0.999990
+MICRO_SAMPLE d=512 block=9 slot=0 kernel=A1U8 calls=64 cycles=14528884 us=60538 cpr=3547.090820 cpm=6.927911758 closure=0.999984
+MICRO_SAMPLE d=512 block=9 slot=1 kernel=Q8U8 calls=64 cycles=15426615 us=64279 cpr=3766.263428 cpm=7.355983257 closure=0.999978
+MICRO_SAMPLE d=512 block=9 slot=2 kernel=Q8U8_lowlive calls=64 cycles=14876143 us=61984 cpr=3631.870850 cpm=7.093497753 closure=0.999999
+MICRO_SAMPLE d=512 block=9 slot=3 kernel=A1U1 calls=64 cycles=21620073 us=90084 cpr=5278.338135 cpm=10.309254169 closure=0.999996
+MICRO_SAMPLE d=512 block=10 slot=0 kernel=A1U8 calls=64 cycles=14526799 us=60529 cpr=3546.581787 cpm=6.926917553 closure=0.999989
+MICRO_SAMPLE d=512 block=10 slot=1 kernel=Q8U8_lowlive calls=64 cycles=14876245 us=61985 cpr=3631.895752 cpm=7.093546391 closure=0.999990
+MICRO_SAMPLE d=512 block=10 slot=2 kernel=A1U1 calls=64 cycles=21620916 us=90088 cpr=5278.543945 cpm=10.309656143 closure=0.999991
+MICRO_SAMPLE d=512 block=10 slot=3 kernel=Q8U8 calls=64 cycles=15422949 us=64263 cpr=3765.368408 cpm=7.354235172 closure=0.999989
+MICRO_SAMPLE d=512 block=11 slot=0 kernel=A1U8 calls=64 cycles=14529028 us=60538 cpr=3547.125977 cpm=6.927980423 closure=0.999994
+MICRO_SAMPLE d=512 block=11 slot=1 kernel=Q8U8_lowlive calls=64 cycles=14876785 us=61987 cpr=3632.027588 cpm=7.093803883 closure=0.999994
+MICRO_SAMPLE d=512 block=11 slot=2 kernel=Q8U8 calls=64 cycles=15428136 us=64285 cpr=3766.634766 cpm=7.356708527 closure=0.999983
+MICRO_SAMPLE d=512 block=11 slot=3 kernel=A1U1 calls=64 cycles=21620112 us=90085 cpr=5278.347656 cpm=10.309272766 closure=0.999987
+MICRO_SAMPLE d=512 block=12 slot=0 kernel=Q8U8 calls=64 cycles=15426126 us=64276 cpr=3766.144043 cpm=7.355750084 closure=0.999993
+MICRO_SAMPLE d=512 block=12 slot=1 kernel=A1U1 calls=64 cycles=21619977 us=90084 cpr=5278.314697 cpm=10.309208393 closure=0.999992
+MICRO_SAMPLE d=512 block=12 slot=2 kernel=A1U8 calls=64 cycles=14525374 us=60523 cpr=3546.233887 cpm=6.926238060 closure=0.999990
+MICRO_SAMPLE d=512 block=12 slot=3 kernel=Q8U8_lowlive calls=64 cycles=14876347 us=61986 cpr=3631.920654 cpm=7.093595028 closure=0.999980
+MICRO_SAMPLE d=512 block=13 slot=0 kernel=Q8U8 calls=64 cycles=15423513 us=64265 cpr=3765.506104 cpm=7.354504108 closure=0.999994
+MICRO_SAMPLE d=512 block=13 slot=1 kernel=A1U1 calls=64 cycles=21621402 us=90090 cpr=5278.662598 cpm=10.309887886 closure=0.999991
+MICRO_SAMPLE d=512 block=13 slot=2 kernel=Q8U8_lowlive calls=64 cycles=14876011 us=61985 cpr=3631.838623 cpm=7.093434811 closure=0.999974
+MICRO_SAMPLE d=512 block=13 slot=3 kernel=A1U8 calls=64 cycles=14528848 us=60538 cpr=3547.082031 cpm=6.927894592 closure=0.999981
+MICRO_SAMPLE d=512 block=14 slot=0 kernel=Q8U8 calls=64 cycles=15413541 us=64224 cpr=3763.071533 cpm=7.349749088 closure=0.999986
+MICRO_SAMPLE d=512 block=14 slot=1 kernel=A1U8 calls=64 cycles=14525350 us=60523 cpr=3546.228027 cpm=6.926226616 closure=0.999988
+MICRO_SAMPLE d=512 block=14 slot=2 kernel=A1U1 calls=64 cycles=21619722 us=90083 cpr=5278.252441 cpm=10.309086800 closure=0.999991
+MICRO_SAMPLE d=512 block=14 slot=3 kernel=Q8U8_lowlive calls=64 cycles=14877424 us=61990 cpr=3632.183594 cpm=7.094108582 closure=0.999988
+MICRO_SAMPLE d=512 block=15 slot=0 kernel=Q8U8 calls=64 cycles=15429444 us=64291 cpr=3766.954102 cpm=7.357332230 closure=0.999974
+MICRO_SAMPLE d=512 block=15 slot=1 kernel=A1U8 calls=64 cycles=14527345 us=60531 cpr=3546.715088 cpm=6.927177906 closure=0.999993
+MICRO_SAMPLE d=512 block=15 slot=2 kernel=Q8U8_lowlive calls=64 cycles=14876449 us=61986 cpr=3631.945557 cpm=7.093643665 closure=0.999987
+MICRO_SAMPLE d=512 block=15 slot=3 kernel=A1U1 calls=64 cycles=21620241 us=90085 cpr=5278.379150 cpm=10.309334278 closure=0.999993
+MICRO_SAMPLE d=512 block=16 slot=0 kernel=Q8U8 calls=64 cycles=15420309 us=64252 cpr=3764.723877 cpm=7.352976322 closure=0.999989
+MICRO_SAMPLE d=512 block=16 slot=1 kernel=Q8U8_lowlive calls=64 cycles=14875816 us=61984 cpr=3631.791016 cpm=7.093341827 closure=0.999977
+MICRO_SAMPLE d=512 block=16 slot=2 kernel=A1U1 calls=64 cycles=21619743 us=90083 cpr=5278.257568 cpm=10.309096813 closure=0.999992
+MICRO_SAMPLE d=512 block=16 slot=3 kernel=A1U8 calls=64 cycles=14529430 us=60540 cpr=3547.224121 cpm=6.928172112 closure=0.999988
+MICRO_SAMPLE d=512 block=17 slot=0 kernel=Q8U8 calls=64 cycles=15417759 us=64242 cpr=3764.101318 cpm=7.351760387 closure=0.999979
+MICRO_SAMPLE d=512 block=17 slot=1 kernel=Q8U8_lowlive calls=64 cycles=14875906 us=61983 cpr=3631.812988 cpm=7.093384743 closure=0.999999
+MICRO_SAMPLE d=512 block=17 slot=2 kernel=A1U8 calls=64 cycles=14529049 us=60538 cpr=3547.131104 cpm=6.927990437 closure=0.999995
+MICRO_SAMPLE d=512 block=17 slot=3 kernel=A1U1 calls=64 cycles=21619674 us=90083 cpr=5278.240723 cpm=10.309063911 closure=0.999989
+MICRO_SAMPLE d=512 block=18 slot=0 kernel=Q8U8_lowlive calls=64 cycles=14876107 us=61985 cpr=3631.862061 cpm=7.093480587 closure=0.999980
+MICRO_SAMPLE d=512 block=18 slot=1 kernel=A1U1 calls=64 cycles=21620055 us=90084 cpr=5278.333740 cpm=10.309245586 closure=0.999995
+MICRO_SAMPLE d=512 block=18 slot=2 kernel=A1U8 calls=64 cycles=14528779 us=60538 cpr=3547.065186 cpm=6.927861691 closure=0.999977
+MICRO_SAMPLE d=512 block=18 slot=3 kernel=Q8U8 calls=64 cycles=15416610 us=64237 cpr=3763.820801 cpm=7.351212502 closure=0.999982
+MICRO_SAMPLE d=512 block=19 slot=0 kernel=Q8U8_lowlive calls=64 cycles=14876428 us=61986 cpr=3631.940430 cpm=7.093633652 closure=0.999986
+MICRO_SAMPLE d=512 block=19 slot=1 kernel=A1U1 calls=64 cycles=21620460 us=90086 cpr=5278.432617 cpm=10.309438705 closure=0.999992
+MICRO_SAMPLE d=512 block=19 slot=2 kernel=Q8U8 calls=64 cycles=15423279 us=64264 cpr=3765.448975 cpm=7.354392529 closure=0.999995
+MICRO_SAMPLE d=512 block=19 slot=3 kernel=A1U8 calls=64 cycles=14528443 us=60536 cpr=3546.983154 cpm=6.927701473 closure=0.999986
+MICRO_SAMPLE d=512 block=20 slot=0 kernel=Q8U8_lowlive calls=64 cycles=14876740 us=61988 cpr=3632.016602 cpm=7.093782425 closure=0.999974
+MICRO_SAMPLE d=512 block=20 slot=1 kernel=A1U8 calls=64 cycles=14529361 us=60540 cpr=3547.207275 cpm=6.928139210 closure=0.999984
+MICRO_SAMPLE d=512 block=20 slot=2 kernel=A1U1 calls=64 cycles=21619794 us=90083 cpr=5278.270020 cpm=10.309121132 closure=0.999994
+MICRO_SAMPLE d=512 block=20 slot=3 kernel=Q8U8 calls=64 cycles=15416583 us=64236 cpr=3763.814209 cpm=7.351199627 closure=0.999996
+MICRO_SAMPLE d=512 block=21 slot=0 kernel=Q8U8_lowlive calls=64 cycles=14875342 us=61982 cpr=3631.675293 cpm=7.093115807 closure=0.999977
+MICRO_SAMPLE d=512 block=21 slot=1 kernel=A1U8 calls=64 cycles=14526313 us=60527 cpr=3546.463135 cpm=6.926685810 closure=0.999989
+MICRO_SAMPLE d=512 block=21 slot=2 kernel=Q8U8 calls=64 cycles=15419913 us=64251 cpr=3764.627197 cpm=7.352787495 closure=0.999979
+MICRO_SAMPLE d=512 block=21 slot=3 kernel=A1U1 calls=64 cycles=21619539 us=90082 cpr=5278.207764 cpm=10.308999538 closure=0.999993
+MICRO_SAMPLE d=512 block=22 slot=0 kernel=Q8U8_lowlive calls=64 cycles=14876938 us=61988 cpr=3632.064941 cpm=7.093876839 closure=0.999988
+MICRO_SAMPLE d=512 block=22 slot=1 kernel=Q8U8 calls=64 cycles=15426440 us=64277 cpr=3766.220703 cpm=7.355899811 closure=0.999997
+MICRO_SAMPLE d=512 block=22 slot=2 kernel=A1U1 calls=64 cycles=21619623 us=90083 cpr=5278.228271 cpm=10.309039593 closure=0.999986
+MICRO_SAMPLE d=512 block=22 slot=3 kernel=A1U8 calls=64 cycles=14529007 us=60538 cpr=3547.120850 cpm=6.927970409 closure=0.999992
+MICRO_SAMPLE d=512 block=23 slot=0 kernel=Q8U8_lowlive calls=64 cycles=14876569 us=61987 cpr=3631.974854 cpm=7.093700886 closure=0.999979
+MICRO_SAMPLE d=512 block=23 slot=1 kernel=Q8U8 calls=64 cycles=15423780 us=64266 cpr=3765.571289 cpm=7.354631424 closure=0.999996
+MICRO_SAMPLE d=512 block=23 slot=2 kernel=A1U8 calls=64 cycles=14527627 us=60533 cpr=3546.783936 cpm=6.927312374 closure=0.999980
+MICRO_SAMPLE d=512 block=23 slot=3 kernel=A1U1 calls=64 cycles=21619668 us=90082 cpr=5278.239258 cpm=10.309061050 closure=0.999999
+MICRO_SUMMARY d=512 kernel=A1U1 samples=24 median_cpr=5278.295654 mean_cpr=5278.220703 min_cpr=5275.659668 max_cpr=5278.670654 median_cpm=10.309171200 mean_cpm=10.309024811
+MICRO_CLOSURE d=512 kernel=A1U1 median_ratio=0.999992 max_ppm_dev=15.5
+MICRO_SUMMARY d=512 kernel=A1U8 samples=24 median_cpr=3546.968140 mean_cpr=3546.783905 min_cpr=3546.090332 max_cpr=3547.233643 median_cpm=6.927672148 mean_cpm=6.927312315
+MICRO_CLOSURE d=512 kernel=A1U8 median_ratio=0.999986 max_ppm_dev=23.5
+MICRO_SUMMARY d=512 kernel=Q8U8 samples=24 median_cpr=3764.737427 mean_cpr=3764.999349 min_cpr=3762.823975 max_cpr=3767.980957 median_cpm=7.353002787 mean_cpm=7.353514353
+MICRO_CLOSURE d=512 kernel=Q8U8 median_ratio=0.999986 max_ppm_dev=26.5
+MICRO_SUMMARY d=512 kernel=Q8U8_lowlive samples=24 median_cpr=3631.885498 mean_cpr=3631.891510 min_cpr=3631.600586 max_cpr=3632.183594 median_cpm=7.093526363 mean_cpm=7.093538105
+MICRO_CLOSURE d=512 kernel=Q8U8_lowlive median_ratio=0.999987 max_ppm_dev=27.2
+MICRO_DIM_DONE d=512
+MICRO_DONE

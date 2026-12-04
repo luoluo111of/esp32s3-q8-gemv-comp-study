@@ -1,0 +1,50 @@
+{
+  "protocol_id": "SUP-COMP-01",
+  "purpose": "Pre-Formal Freeze: immutable inputs for formal acquisition and analysis",
+  "frozen_utc": "2026-12-02T03:17:13Z",
+  "algorithm": "SHA-256",
+  "hash_scope": "raw file bytes; paths are relative to the package root",
+  "schedule_boot_count": 48,
+  "files": [
+    {
+      "path": "protocol/formal_schedule.json",
+      "sha256": "a92568b2378e86b50aa3fdbf520e6cc51c85d3f56046c0804337796b583559b5",
+      "size": 66489
+    },
+    {
+      "path": "artifacts/C0_Os/firmware.bin",
+      "sha256": "faa24137b82888468121462ce84699a52d90d43483515a0f1bbf99b58605add8",
+      "size": 722672
+    },
+    {
+      "path": "artifacts/C0_O3/firmware.bin",
+      "sha256": "4863d105df69aa91844a94c63c847c9db381b40e32a00fed9c314c6ed5d3b834",
+      "size": 731152
+    },
+    {
+      "path": "artifacts/C1_O3/firmware.bin",
+      "sha256": "11334c9586ba01adae5ca89422a7be27a738feb6364d6b7a29417ee271377857",
+      "size": 731120
+    },
+    {
+      "path": "artifacts/C2_O3/firmware.bin",
+      "sha256": "c2537cd5361ebe112649dee6112d2610dde6aa9546333f8c02168bdefec09c1c",
+      "size": 746928
+    },
+    {
+      "path": "firmware/src/operators_int8.cpp",
+      "sha256": "3f1563ce1d64c1cec6c84d808c576d7cf0ab9589979951bbfcc56620a9358c7c",
+      "size": 24352
+    },
+    {
+      "path": "firmware/include/operators_int8.h",
+      "sha256": "854fe37627b060ff2b5ad01ff2ca8e670da4b8651db213bc652a916a42d90ae3",
+      "size": 7814
+    },
+    {
+      "path": "scripts/parse_and_analyze.py",
+      "sha256": "6b3ba9efde24a6b0d7c114c83e37ea663e4f982eeef02b9575f14d4c7f97fb5b",
+      "size": 49733
+    }
+  ]
+}

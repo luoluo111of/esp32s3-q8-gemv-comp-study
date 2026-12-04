@@ -1,0 +1,528 @@
+\documentclass{ieeeaccess}
+% Local T1 Times family (the official template ships the TFM/PFB files).
+\DeclareFontFamily{T1}{times}{}
+\DeclareFontShape{T1}{times}{m}{n}{<-> t1-times}{}
+\DeclareFontShape{T1}{times}{m}{it}{<-> t1-times-italic}{}
+\DeclareFontShape{T1}{times}{m}{b}{<-> t1-times-bold}{}
+\DeclareFontShape{T1}{times}{m}{bi}{<-> t1-times-bolditalic}{}
+\DeclareFontShape{T1}{times}{b}{n}{<-> t1-times-bold}{}
+\DeclareFontShape{T1}{times}{b}{it}{<-> t1-times-bolditalic}{}
+\DeclareFontShape{T1}{times}{n}{n}{<-> t1-times}{}
+\DeclareFontShape{T1}{times}{n}{it}{<-> t1-times-italic}{}
+\usepackage{cite}
+\usepackage{array}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{graphicx}
+\usepackage{placeins}
+\usepackage{textcomp}
+\usepackage{bm}
+\usepackage{listings}
+\usepackage{xurl}
+\urlstyle{same}
+\makeatletter
+\AtBeginDocument{\DeclareMathVersion{bold}
+\SetSymbolFont{operators}{bold}{T1}{times}{b}{n}
+\SetSymbolFont{NewLetters}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathrm}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathit}{bold}{T1}{times}{b}{it}
+\SetMathAlphabet{\mathbf}{bold}{T1}{times}{b}{n}
+\SetMathAlphabet{\mathtt}{bold}{OT1}{pcr}{b}{n}
+\SetSymbolFont{symbols}{bold}{OMS}{cmsy}{b}{n}
+\renewcommand\boldmath{\@nomath\boldmath\mathversion{bold}}}
+\makeatother
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\newcommand{\code}[1]{{\fontfamily{pcr}\fontseries{m}\selectfont\hyphenchar\font=`\-\relax #1}}
+
+\begin{document}
+\emergencystretch=1.5em
+\history{}
+\doi{}
+
+\title{Paired End-to-End Latency Evaluation of Scalar Q8 GEMV Kernels for Small Language Model Inference on ESP32-S3}
+
+% TODO(authors): replace with the full author list, ORCID iDs, affiliation,
+% department, city, and country before submission.
+% TODO(corresp): corresponding author name and e-mail.
+% TODO(funding): funding statement, if any.
+\author{\uppercase{Author Name}\authorrefmark{1}}
+\address[1]{Department, Institution, City, Country}
+\markboth{Author Name \emph{et al.}}
+{Paired End-to-End Latency Evaluation of Scalar Q8 GEMV Kernels}
+\corresp{}
+
+\begin{abstract}
+Selecting the right scalar Q8 (weight-only W8A32) GEMV kernel can shorten small-language-model latency on a microcontroller, and we compare three candidates by paired measurement. On one ESP32-S3 at 240\,MHz we run a single firmware binary (BIN) and one INT8-weight-quantized model with five layers, model dimension 64, SwiGLU intermediate dimension 172, and vocabulary 512. One runtime dispatcher selects among one accumulator without unrolling (A1U1), one accumulator with 8-item unrolling (A1U8), and eight accumulators with 8-way unrolling (Q8U8). With a fixed prompt, forced decode tokens, and probes off, three separate sessions with log-reported \code{POWERON} resets (physical power cycling not independently verified) yield 72 measured blocks and 216 measured arm runs on the 37-forward trace C37 and the 64-forward trace C64. Relative to A1U1, A1U8 and Q8U8 reduce end-to-end latency by 23.17\%--25.20\%, and all four A1U1 comparisons pass the conjunction of sign, interval, 1\% threshold, and positional-stratum criteria. The two unrolled arms agree in direction but fall below the 1\% criterion under the unified A1U1 denominator; as a reporting note, the relative threshold depends on the chosen denominator, whereas the absolute differences and their sign do not. Top-1 agrees in 72/72 timed blocks at the final position of these two fixed forced traces; the Q8U8 logits digest differs, marking the numerical boundary. The study covers one board, one model, fixed traces, and three log-reported power-on sessions.
+\end{abstract}
+
+\begin{keywords}
+End-to-end latency, kernel substitution, microcontrollers, paired measurement, Q8 GEMV, reproducibility, small language models
+\end{keywords}
+
+\titlepgskip=-21pt
+\maketitle
+
+\section{Introduction}
+\label{sec:introduction}
+\PARstart{I}{n} on-device inference, end-to-end latency is a direct criterion for selecting and tuning a small language model (SLM). For a fixed prompt and decoding trace, a request accumulates the cost of many forward passes. Once the model architecture, quantization format, and runtime are fixed, the GEMV implementation of projection matrices remains an adjustable engineering variable: manual unrolling, accumulator count and reduction order, and memory access order. A kernel that is faster in a microbenchmark need not shorten the full inference path proportionally, because end-to-end latency also reflects call boundaries, cache state, timing overhead, execution order, and thermal state.
+
+For MCU systems engineers, a scalar Q8 GEMV in portable C is the baseline that transfers across chips without SIMD or DSP extensions, and it is the reference point to beat before committing to vendor intrinsics or a new accelerator path. Single-kernel intuition can also mislead: at the small SLM dimensions used here ($d=64$), an 8-accumulator schedule that looks better in isolation can lose to a single-accumulator unrolled chain end to end, so the comparison must be paired at the full inference path.
+
+Identifying the source of a difference is harder than establishing that it repeats. An observable probe inside the timed region adds overhead that must itself be quantified and can alter both numerical and timing traces; call counts, first-iteration state, and execution position can be confounded. Repeatable end-to-end difference and attributable difference are therefore conclusions of different strength, and this paper reports them separately.
+
+The evaluation uses one ESP32-S3 at 240\,MHz, one firmware BIN, one INT8-weight-quantized five-layer SLM with $d=64$, three scalar Q8 GEMV arms selected by a runtime dispatcher, and 37- and 64-forward fixed traces; three separate sessions with log-reported \code{POWERON} resets (physical power cycling not independently verified) and probes off supply the paired data. The study contributes: (i) a same-condition, single-board, single-BIN, probe-off paired comparison analyzed at the boot level with conditional intervals and a positional-stratum screen; and (ii) a separation of numerical agreement from attribution, since top-1 agrees at the final position of the fixed traces, the Q8U8 digest differs, and the probe diagnostic failed its conjunction, so no call-level mechanism is assigned. As a reporting note, relative thresholds depend on the chosen reference denominator, whereas the absolute differences and their sign do not. Section~\ref{sec:related} reviews related work, Section~\ref{sec:methods} defines the protocol, Section~\ref{sec:results} reports the measurements, Section~\ref{sec:discussion} discusses boundaries, Section~\ref{sec:conclusion} concludes, and Appendix~\ref{app:segment} gives the segmented arithmetic.
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Small-Model Deployment and Quantization Libraries}
+Deeploy is a DNN compiler and deployment flow for heterogeneous MCUs that generates low-overhead C code for the multi-core RV32 plus NPU Siracusa platform and reports end-to-end deployment of TinyStories-like small language models under on-chip memory constraints \cite{deeploy2024}. EdgeVolution is an open-source, hardware-in-the-loop pipeline that couples multi-objective NAS with Zephyr/TFLite Micro deployment across Nordic nRF52-class MCUs for four small classification workloads \cite{edgevolution2026}.
+
+Bochem \emph{et al.} distribute Transformer layers across low-power MCUs to reduce off-chip traffic \cite{bochem2025}, and MobileLLM restructures sub-billion-parameter weights for on-device use \cite{mobilellm2024}. This paper instead replaces one GEMV implementation on a single chip, holding model scale and structure fixed.
+
+CMSIS-NN provides Cortex-M kernels \cite{cmsisnn2018}; PULP-NN targets parallel ultra-low-power RISC-V clusters with DSP extensions \cite{pulpnn2020}; TensorFlow Lite Micro supplies an embedded runtime \cite{tflm2021}; and CMix-NN is a mixed low-precision convolution library for memory-constrained edge devices \cite{capotondi2020cmixnn}. These libraries exploit data width, DSP extensions, multicore parallelism, and memory management, whereas the three arms here are Xtensa scalar Q8 GEMV kernels that use none of those paths.
+
+\subsection{Benchmarks and Controlled Kernel Substitution}
+MLPerf Tiny benchmarks ultra-low-power TinyML systems \cite{mlperftiny2021}, and MLPerf Inference covers measurement rules from embedded devices to data centers \cite{mlperfinference2020}. Both establish end-to-end benchmarking practice; this paper pursues a verifiable single-device record with an exploratory $n=3$ analysis. Georges \emph{et al.} \cite{georges2007rigorous} and Kalibera and Jones \cite{kalibera2013rigorous} motivate the paired design and interval approach adopted here.
+
+Zhang and Poonawala are closest in hardware platform, accelerating lightweight AI inference on the ESP32-S3 with SIMD \cite{zhang2025simd}. All three arms here are scalar; the measured object is paired end-to-end latency across three arms in one BIN at one call site, complementing that SIMD line with a portable scalar reference.
+
+Chen's preprint \emph{The Integer Alibi} is methodologically closest: it fixes checkpoint, prompt, hardware, engine, decoding, and quantization, and replaces only the INT8 linear kernel of vLLM (CUTLASS versus Triton) on one RTX 4090 with Qwen3-1.7B/8B and vLLM 0.27.1, reporting sequence agreement of 0/8, 0/16, and 0/64 \cite{chen2026alibi}. The present study differs in device class (GPU versus MCU), kernel family (GPU INT8 GEMM versus MCU scalar GEMV), quantization (W8A8 scaled GEMM versus INT8 weights with FP32 row scaling and FP32 non-weight tensors), and measurement object (sequences versus end-to-end latency); the shared element is substituting one kernel under fixed conditions.
+
+\subsection{Floating-Point Reduction Order and Numerical Reproducibility}
+Floating-point addition is non-associative, so summation and reduction order change the rounding path. Higham compares floating-point summation methods and finds no single method uniformly more accurate across inputs \cite{higham1993}; Ahrens \emph{et al.} study reproducible floating-point summation and show that dynamic/runtime scheduling and non-associative addition impede bitwise reproducibility \cite{ahrens2020}; FPRev by Xie \emph{et al.} uses numerical tests to reveal dynamic/runtime software and hardware accumulation order \cite{xie2024fprev}. These results motivate reporting top-1 agreement separately from logits-digest agreement. The pairwise tree reduction of Q8U8 and the single-chain accumulation of A1U8 can follow different rounding paths; this study does not recover the actual accumulation orders of the three arms.
+
+\textbf{Summary and Research Gap.} Existing research covers cross-platform deployment, SIMD acceleration, and GPU kernel substitution; it does not provide a same-condition, single-chip, probe-off, single-BIN paired comparison of GEMV implementations. This paper is a single-device measurement study whose value lies in recording paired criteria, absolute latency, uncertainty, normalization sensitivity, and the attribution boundary together, so that each conclusion can be checked item by item and later tested by call-level attribution. Section~\ref{sec:methods} specifies the model, operators, hardware configuration, and validity gates that make such a record reproducible.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Model, W8A32 Operator, and Three Arms}
+\textbf{Model.} The model is a mixed-precision small model: 5 layers; model dimension (\code{d\_model}) 64; SwiGLU intermediate dimension (\code{hidden\_dim}) 172; 8 query heads; 4 KV heads; head dimension 8; KV projection dimension (\code{kv\_dim}) 32; vocabulary 512; maximum model sequence length 512 and run-time maximum sequence length 64. Wq, Wk, Wv, Wo, W1, W2, and W3 are stored as INT8 weights with FP32 row scales; token embedding, RMSNorm weights, RoPE tables, and the shared classifier remain FP32. Weights derive from a checkpoint trained on stories260K. The runtime has a single forward path; the model structure implies the design constants $35=5\times7$ GEMV calls per forward and $3000=5\times(64+32+32+64+172+64+172)=5\times600$ output rows (per-row scales).
+
+\textbf{Operator.} We describe every linear projection as a weight-only W8A32 GEMV, as summarized in (\ref{eq:quant}): symmetric INT8 weights, one FP32 scale per output row, FP32 activations, and FP32 accumulation and output. For output row $r$ of projection $t$ in layer $l$, with input dimension $d_t$,
+\begin{equation}
+\begin{aligned}
+s_{l,r}^{(t)}&=\frac{1}{127}\max_{0\le c<d_t}\left|W_{l,r,c}^{(t)}\right|,\\
+q_{l,r,c}^{(t)}&=\operatorname{clip}\!\left(\operatorname{round}\!\left(W_{l,r,c}^{(t)}/s_{l,r}^{(t)}\right),-127,127\right),\\
+y_{l,r}^{(t)}&=s_{l,r}^{(t)}\sum_{c=0}^{d_t-1}q_{l,r,c}^{(t)}\,x_{l,c}^{(t)},\\
+&\quad q_{l,r,c}^{(t)}\in\{-127,\dots,127\},\quad x_l^{(t)},s_{l,r}^{(t)},y_{l,r}^{(t)}\in\mathrm{FP32}.
+\end{aligned}
+\label{eq:quant}
+\end{equation}
+Here $x_l^{(t)}\in\mathbb{R}^{d_t}$ is the FP32 activation vector of projection $t$ in layer $l$; $d_t$ is its input dimension, and the sum runs over the $d_t$ columns $c=0,\dots,d_t-1$; the symbol is fixed by $t$, not by the output row. The zero point is structurally zero. Activations remain FP32, and ``A32'' denotes FP32 activations with FP32 accumulation. The scale multiplies once after the complete row reduction.
+
+The evidence boundary for range and zero point is as follows. The range is $[-127,127]$, deliberately excluding $-128$ to preserve symmetry about zero. Across the 226,560 elements of the seven weight tensors linked into the measurement build, the observed minimum and maximum are $-127$ and $+127$; every output row contains at least one $\pm127$, and $-128$ occurs zero times. Zero elements exist (for example, 141 in Wq and 563 in W2), but they are rounding outcomes and do not imply a nonzero zero point. Each output row has exactly one scale, and scales differ across rows; endpoint saturation follows directly from $s_r=\max_c|W_{r,c}|/127$ and is not an additional data property.
+
+The input dimension $d_t$ of six projections is 64; W2 is $64\times172$, and $172=21\times8+4$ is the only dimension that produces a 4-element scalar tail in an 8-item unrolled kernel, whereas W1 and W3 with $d=64$ have no tail. The classifier (LM head) shares the same $512\times64$ weight with the FP32 token embedding (131,072\,B) and executes one complete FP32 matrix--vector product unconditionally after the five layers and final RMSNorm in every forward, producing 512 logits. It is recomputed at every decode step, not only at the final sequence position, and it is not an INT8 head.
+
+\textbf{Three arms.} The three arms share one dispatch entry; the forward path, KV reset, and timing boundaries are common, and the merged options are \code{-O3 -fno-unroll-loops}, so compiler auto-unrolling is disabled and manual unrolling comes only from the source. All three are scalar C without SIMD intrinsics, and the measurement ELF is bound to the BIN. Disassembly shows 32\,B entry stack frames for A1U8 and Q8U8 and 44 static instructions in both 8-element hot loops; A1U8 issues eight \code{madd.s} into one accumulator, whereas Q8U8 uses eight independent accumulators reduced by seven \code{add.s} in a pairwise tree. Neither hot loop accesses the stack, and no spill was observed. The ESP32-S3 technical reference manual documents the PIE extension and unaligned vector access \cite{espressiftrm}; the arms use neither. Table~\ref{tab:arms} summarizes the structure, and the arm names describe implementation rather than mechanism.
+
+\begin{table}[!t]
+\centering
+\caption{Implementation Structure of the Three GEMV Arms}
+\label{tab:arms}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{1.0cm}p{1.9cm}>{\raggedright\arraybackslash}p{3.35cm}@{}}
+\hline
+Arm & Accumulators & Unrolling and reduction \\
+\hline
+A1U1 & 1 FP32 & Column step 1, no manual unrolling \\
+A1U8 & 1 FP32 & Manual 8-item unrolling, strict column-order single chain \\
+Q8U8 & 8 FP32 & 8-way unrolling, 8 partial sums reduced by a pairwise tree, then scalar tail \\
+\hline
+\end{tabular}
+\end{table}
+
+The shared per-row structure and the differences among the arms appear as structural pseudocode in Algorithm~\ref{alg:pseudo}; there $n$ is the output-row count, $d$ the input dimension, and \code{f32} the FP32 conversion. The three arms differ only in reduction structure.
+
+\begin{algorithm}[!t]
+\centering
+\caption{Structural Pseudocode of the Three Scalar GEMV Arms}
+\label{alg:pseudo}
+\lstset{basicstyle=\fontsize{7.2}{8.4}\ttfamily,columns=fullflexible,
+  frame=none,aboveskip=1pt,belowskip=1pt,xleftmargin=2pt,language={}}
+\begin{lstlisting}
+# A1U1: single chain, step 1
+for r in 0..n-1:
+  acc = 0.0
+  for c in 0..d-1:
+    acc += f32(q[r*d+c]) * x[c]
+  y[r] = acc * s[r]
+# A1U8: single chain, unroll 8 + tail
+for r in 0..n-1:
+  acc = 0.0; c = 0
+  while c + 8 <= d:
+    for k in 0..7:
+      acc += f32(q[r*d+c+k]) * x[c+k]
+    c += 8
+  while c < d:
+    acc += f32(q[r*d+c]) * x[c]; c += 1
+  y[r] = acc * s[r]
+# Q8U8: 8 chains, pairwise tree
+for r in 0..n-1:
+  a[0..7] = 0.0; c = 0
+  while c + 8 <= d:
+    for k in 0..7:
+      a[k] += f32(q[r*d+c+k]) * x[c+k]
+    c += 8
+  acc = ((a[0]+a[1])+(a[2]+a[3]))
+  acc = acc + ((a[4]+a[5])+(a[6]+a[7]))
+  while c < d:
+    acc += f32(q[r*d+c]) * x[c]; c += 1
+  y[r] = acc * s[r]
+\end{lstlisting}
+\end{algorithm}
+
+\FloatBarrier
+
+\subsection{Hardware, Memory, and RTOS Configuration}
+The device is one ESP32-S3 development board (QFN56 package) at 240\,MHz; firmware runs on a single core and logs are parsed offline. All three boot logs self-report a power-on start (\code{POWERON}); physical power cycling was not independently verified. Flashing and readback records confirm that the three sessions used the same board and 8\,MB PSRAM. The three independent units are sessions---three log-reported \code{POWERON} resets, three distinct boot identifiers, and three new acquisition prefixes---not blocks and not devices.
+
+\textbf{Memory residency.} The Q8 weights occupy 226,560\,B and the FP32 scales 12,000\,B, totaling 238,560\,B in the flash-mapped read-only section \code{.flash.rodata}; this is 61.4\% of the 388,832\,B model-resident total (derived ratio of section sizes). The FP32-preserved embedding/classifier (131,072\,B) accounts for 33.7\%, and the RMSNorm (2,816\,B) and RoPE tables (16,384\,B) account for the remaining 19,200\,B (4.9\%), bringing the FP32-preserved tensors to 150,272\,B (38.6\%) of the 388,832\,B model-resident total. The KV cache (81,920\,B), logits (2,048\,B), and activation buffers reside in \code{.dram0.bss} in internal SRAM. PSRAM is detected at startup (8,386,215\,B), but the measurement path contains no \code{malloc}, \code{ps\_malloc}, or \code{heap\_caps\_malloc} call, and free and total differ by only 424\,B; dynamic state is therefore limited to those buffers. These section and symbol sizes are capacity and allocation facts.
+
+\textbf{Runtime context and RTOS configuration.} The timing loop runs in the Arduino \code{loopTask} on core 1 at priority 1; the experiment is invoked inside \code{setup()}, which does not return during the experiment, so the 1\,s delay in \code{loop()} does not execute inside the timed region. The framework sets \code{CONFIG\_FREERTOS\_HZ=1000}, a 1\,ms tick; the tick is used only for RUN-command waiting and the \code{loop()} delay, whereas each RUN is timed with the 64-bit \code{esp\_timer\_get\_time()} (1\,$\mu$s resolution) and the 32-bit CCOUNT, not with the tick. The timing path contains no \code{portDISABLE\_INTERRUPTS}, \code{taskENTER\_CRITICAL}, \code{cli()}, or \code{esp\_intr\_alloc} call. The application records no interrupt count, ISR duration, or masking duration.
+
+\textbf{Watchdog, radio, and environment.} The framework is precompiled with a 5\,s task watchdog (TWDT), panic enabled, idle-task checking only on CPU0, and a 300\,ms interrupt watchdog; \code{loopTask} is not subscribed to the TWDT at startup. All three boots report \code{reset\_reason} as \code{POWERON} with no watchdog reset. We verify this configuration and the absence of resets only, and do not infer per-iteration feeding or masking duration. The application source contains no \code{WiFi.begin}, \code{esp\_wifi\_init}, or \code{btStart} call, whereas the framework image includes the Bluetooth stack; the application therefore did not initialize the radio. No temperature, cooling, or thermal-steady-state record exists; the three sessions were separated by about 23.4\,s and 28.6\,s in a continuous power-on acquisition, consistent with log-reported \code{POWERON} resets rather than independently verified physical power cycling.
+
+\textbf{Build and image.} The build log records Espressif 32 platform 7.0.1, the framework-arduinoespressif32 package at version 3.20017.241212, tool-esptoolpy 2.41100.0 (esptool 4.11.0), and toolchain-xtensa-esp32s3 8.4.0+2021r2-patch5. The PlatformIO Core version and the full compiler version string are not printed in the build log. Merging the base and measurement environments gives \code{-O3 -fno-unroll-loops}: the base \code{-funroll-loops} is removed by \code{build\_unflags}, \code{-ffast-math} is not enabled, and a PSRAM cache fix is enabled. The build log does not print the complete compile command line. All three arms are selected within the same build by the runtime dispatcher.
+
+The firmware image is a 694,144\,B BIN whose SHA-256 matches the \code{app0} readback binary byte for byte. The ELF digest embedded at a fixed BIN offset matches the SHA-256 of the build-produced \code{firmware.elf}, and the \code{.flash.text} machine code is byte-identical in the BIN and the ELF, completing the BIN--ELF binding. The linker reports 693,785\,B of flash ``used,'' whereas the BIN file is 694,144\,B; the 359\,B difference arises because the linker section statistic and the \code{elf2image} product include different image headers, alignment, and trailing checksum fields. Identity is therefore anchored to the BIN hash rather than to the linker's flash figure.
+
+\subsection{Pairing and Validity Gates}
+\textbf{Fixed traces.} The prompt is fixed as \code{Once upon a time}, which the runtime tokenizer maps to five tokens at positions 0--4: 1, 403, 407, 261, and 378. During decoding, each step is forced to input token 378; there is no sampling, no next-token selection from logits, and no EOS feedback. The KV cache is reset outside the timed region before every arm run, so each arm starts from the same empty-cache state.
+
+\begin{table}[!t]
+\centering
+\caption{Fixed Traces and the Two Workloads (Prompt Positions 0--4)}
+\label{tab:loads}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Workload & Seq. length & Prompt positions & Decode & Forwards \\
+\hline
+C37 & 37 & 0--4 & 32 & 37 \\
+C64 & 64 & 0--4 & 59 & 64 \\
+\hline
+\end{tabular}
+\end{table}
+
+C64 equals the run-time maximum sequence length of 64, and conclusions are not extrapolated to longer contexts. Both workloads share the same prompt and forced token, and both prefill five positions; they differ only in the number of decode steps and hence in total forwards (Table~\ref{tab:loads}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.88\textwidth]{figures/fig1_design.pdf}
+\caption{Experimental design and statistical unit. (a) Three separate sessions with log-reported \code{POWERON} resets (physical power cycling not independently verified) sharing one BIN and one board. (b) Each boot runs C37 and then C64; each workload has two warm-up blocks and twelve measured blocks, with one untimed lead-in before the first arm. (c) The three arms share the forward path and the dual-clock timing boundary, and measurement runs use probes off; the protocol-fixed order IDs of the twelve measured blocks are shown, and their permutation mapping is given in Table~\ref{tab:orders}. (d) The statistical unit is the boot: twelve blocks give one boot-level paired mean, and the three boot means give the 95\% conditional $t$-interval ($\mathrm{df}=2$); neither blocks nor boots are independent device samples.}
+\label{fig:design}
+\end{figure*}
+
+\textbf{Block structure and collection.} Each boot and workload contains two warm-up blocks and twelve measured blocks. The twelve measured blocks consist of six arm permutations, each repeated twice; each block contains exactly one triplet, that is, three measured arm runs. Each workload therefore has 12 measured blocks and 36 measured arm runs. Before the first arm of each block, one untimed, probe-off lead-in of the same arm is executed; lead-in timing does not enter any pairing or gate. Each boot thus has 14 blocks and 56 runs per workload and 28 blocks and 112 runs across the two workloads: 72 measured arm runs, 28 lead-ins, and 12 warm-up arm runs. Across all three boots, the 336 RUNs partition into 216 measured arm runs plus $3\times(28$ lead-ins $+\,12$ warm-up runs$)$. The acquisition structure is shown in Fig.~\ref{fig:design}.
+
+Each boot uses an independent acquisition prefix and a boot identifier generated by a hardware random-number generator; the three identifiers differ, raw logs are stored separately, and the parser validates each boot independently without cross-boot concatenation. The protocol, build, prompt, fixed token, permutation table, and sequence digest are identical across boots; the twelve-block permutation sequence is a protocol-fixed table, identical in all three boots and not randomized. Per boot, the plan, run, block, and prompt record counts are 28, 112, 28, and 5; abort records are zero; every session terminates with a COMPLETE status and a passing session-end validity flag (\code{end\_gate = 1}). Within each boot, C37 always runs before C64; this order is fixed in firmware and in the parser and is not randomized. Workload is therefore confounded with acquisition time and with any thermal drift across the boot, so a difference between the workload-level latency differences cannot be interpreted directly as a context-length effect; no thermal state was recorded.
+
+\begin{table}[!t]
+\centering
+\caption{Six Arm Permutations (Order IDs 0--5)}
+\label{tab:orders}
+\footnotesize
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}crrr@{}}
+\hline
+Order ID & Slot 0 & Slot 1 & Slot 2 \\
+\hline
+0 & A1U1 & A1U8 & Q8U8 \\
+1 & A1U1 & Q8U8 & A1U8 \\
+2 & A1U8 & A1U1 & Q8U8 \\
+3 & A1U8 & Q8U8 & A1U1 \\
+4 & Q8U8 & A1U1 & A1U8 \\
+5 & Q8U8 & A1U8 & A1U1 \\
+\hline
+\end{tabular}
+\end{table}
+
+Under 1-based indexing $k\in\{1,\dots,12\}$, the twelve-block permutation sequence $\pi(k)=0,2,4,1,3,5,5,3,1,4,2,0$ satisfies the mirror-palindrome relation $\pi(k)=\pi(13-k)$. Each mirrored block pair $(k,13-k)$ therefore shares the same \code{order\_id} and has a block-index sum of 13 (mean 6.5); each permutation appears twice, at block indices symmetric about 6.5, and the six permutations are listed in Table~\ref{tab:orders}. Within each boot and workload, every arm appears exactly four times in every slot, a $3\times3$ full balance. Within-block pairing cancels block-level common-mode drift of arbitrary shape; the 4/4/4 balance cancels additive slot main effects in arm-mean differences; the mirror palindrome cancels linear block-order drift between the two appearances of each permutation. The protocol therefore supports the algebraic cancellation under additive and linear conditions. Arm-by-slot interaction, arm-correlated drift, and nonlinear block-order drift are not canceled; slot and within-block time are collinear and cannot be separated; and the fixed sequence, identical across boots, is not randomized.
+
+\textbf{Timing boundary.} The timed interval starts before the first forward of the prompt and ends after the last forced decode forward. Three time bases are used with explicit symbols and units: the 32-bit free-running CCOUNT (cycles, uint32), the 64-bit \code{esp\_timer\_get\_time()} ($\mu$s, uint64), and the 240\,MHz conversion (cycles $=$ $\mu$s $\times$ 240). The CCOUNT start--end difference is computed by unsigned subtraction modulo $2^{32}$, allowing one natural wrap. At 240\,MHz the 32-bit full scale is $2^{32}/(240\,\mathrm{MHz})=17.896\,\mathrm{s}$, and the code uses a conservative wrap guard at a total latency of at least 17,000,000\,$\mu$s (17.0\,s); the guard admits at most one natural wrap.
+
+Prefill, decode, and total latency are recorded separately in microseconds, and $T_{\mathrm{total}}=T_{\mathrm{prefill}}+T_{\mathrm{decode}}$ is required. KV reset, logits copying, digest computation, and log output occur outside the interval. The dual-clock difference $\delta=\mathrm{outer\_cycles}-\mathrm{total\_us}\times240$ (cycles, int64) is screened against $\max(5000\,\mathrm{ppm},2000\,\mathrm{cycles})$, a coarse protocol screen rather than a clock-accuracy or error bound.
+
+\textbf{Row-level validity.} A row requires positive times, segment sum equal to the total, CCOUNT and microsecond timers agreeing within tolerance, a valid CCOUNT modulo-$2^{32}$ difference allowing one natural wrap, all logits finite, prompt and trace digests matching, no drift of the logits digest for the same boot, workload, and arm, probes off, and call count unobservable with a raw count of zero. The parser independently recomputes permutation order, line counts, and sequence digests without calling firmware code; a missing row, duplicate, misorder, truncation, abort record, non-complete end status, or end gate other than 1 rejects the boot. A cross-arm top-1 difference only adds a flag.
+
+\subsection{Statistical Criteria}
+\label{sec:criteria}
+The statistical unit is the boot, not the block and not a single arm run. For each boot, workload, and arm pair, the arithmetic mean of the twelve block-level paired differences gives one boot-level mean; the sample standard deviation and 95\% conditional $t$-interval are then computed across the three boot means:
+\begin{equation}
+\bar d=\frac{1}{3}\sum_{b=1}^{3} d_b,
+\label{eq:mean}
+\end{equation}
+\begin{equation}
+\bar d \pm 4.303\,\frac{s_{\mathrm{boot}}}{\sqrt{3}},\qquad
+s_{\mathrm{boot}}=\sqrt{\frac{1}{2}\sum_{b=1}^{3}\left(d_b-\bar d\right)^2},
+\label{eq:ci}
+\end{equation}
+where $s_{\mathrm{boot}}$ is the sample standard deviation of the three boot-level means, $\mathrm{df}=2$, and $t=4.303$. Relative change is $\bar d$ divided by the boot-level mean absolute latency of A1U1.
+
+The positional-stratum check is defined as follows. For each execution position 0, 1, and 2 of a non-reference arm, the deviation of that stratum mean from the overall mean must not exceed the larger of $3s_{\mathrm{pos}}$ and 2000 cycles, where $s_{\mathrm{pos}}$ is the cross-boot standard deviation of the stratum mean. This check is a protocol-defined descriptive stability rule: it asks whether the three execution-slot deviations fall within the bound. It is not a statistical equivalence test (TOST), and passing it does not establish equivalence. Because $s_{\mathrm{pos}}$ is estimated from the same three boots, a larger cross-boot standard deviation widens the bound; the check is therefore descriptive and data-referential rather than an independent equivalence test, and it was not modified after the data were seen.
+
+The protocol conjunction requires four conditions at once: same sign of the boot-level mean, interval excluding zero, $|\text{relative change}|\ge1\%$, and the positional-stratum check. The interval is conditional: it describes repeatability across three power-on boots of the same board, BIN, and firmware, not a device population or a cross-device interval. The 36 blocks are not pooled, and the 12 blocks are not treated as independent device samples. The analysis is exploratory: no $p$-value, family-wise correction, equivalence test, minimum detectable effect, or prospective power analysis is reported; the 1\% threshold and the 2000-cycle floor were fixed in advance without external registration. The 1\% threshold is a conjunctive protocol condition, not a significance test, and the denominator is uniformly A1U1; Section~\ref{sec:position} reports the alternative-denominator sensitivity. Section~\ref{sec:results} reports the absolute and paired latency under these criteria, followed by the positional and denominator checks and the numerical-agreement results.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Absolute and Paired Latency}
+Relative to A1U1, A1U8 and Q8U8 reduce end-to-end latency by 23.17\%--25.20\% on both fixed traces, and all four A1U1 comparisons satisfy the four-condition conjunction (Tables~\ref{tab:absolute} and~\ref{tab:paired}, Fig.~\ref{fig:paired}). Within the unrolled pair, A1U8 is lower than Q8U8 by 7.970\,ms on C37 and 13.783\,ms on C64, so the absolute ordering is A1U8, Q8U8, A1U1; the two A1U8$-$Q8U8 differences point in the same direction but fall below the 1\% criterion under the unified A1U1 denominator, and changing the denominator alters only that outcome, not the sign.
+
+\begin{table}[!t]
+\centering
+\caption{End-to-End Total Latency by Arm (ms; Each Cell Is the Mean of 12 Measured Blocks)}
+\label{tab:absolute}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llrrr@{}}
+\hline
+Workload & Boot & A1U1 & A1U8 & Q8U8 \\
+\hline
+C37 & First & 940.730 & 703.698 & 711.668 \\
+C37 & Second & 940.724 & 703.701 & 711.673 \\
+C37 & Third & 940.729 & 703.700 & 711.669 \\
+C37 & \textbf{Mean} & \textbf{940.728} & \textbf{703.700} & \textbf{711.670} \\
+\hline
+C64 & First & 1710.138 & 1300.141 & 1313.921 \\
+C64 & Second & 1710.129 & 1300.142 & 1313.928 \\
+C64 & Third & 1710.137 & 1300.142 & 1313.925 \\
+C64 & \textbf{Mean} & \textbf{1710.135} & \textbf{1300.141} & \textbf{1313.924} \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Absolute latency.} The millisecond values in Table~\ref{tab:absolute} are converted from the original microsecond means and shown to three decimals (1\,$\mu$s); ranges and standard deviations are computed from the original microseconds. Block-level standard deviations of absolute arm latency are 8.2--20.9\,$\mu$s, and block-level paired-difference standard deviations are 15.1--28.6\,$\mu$s; the range of the three boot means for any arm is at most 0.010\,ms. On both workloads A1U8 has the lowest absolute latency, followed by Q8U8, with A1U1 highest.
+
+\begin{table*}[!t]
+\centering
+\caption{Boot-Level Paired Differences and Protocol Criteria (ms; 95\% Conditional $t$-Interval, $n=3$, $\mathrm{df}=2$, $t=4.303$)}
+\label{tab:paired}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrcc@{}}
+\hline
+Workload & Arm pair & Mean $\Delta$ (ms) & 95\% interval (ms) & Relative to A1U1 & $|\Delta|\ge 1\%$ & Pos. check & Decision \\
+\hline
+C37 & A1U8$-$A1U1 & $-237.028$ & $[-237.039,\,-237.018]$ & $-25.196\%$ & Yes & Yes & Pass (four) \\
+C37 & Q8U8$-$A1U1 & $-229.058$ & $[-229.072,\,-229.044]$ & $-24.349\%$ & Yes & Yes & Pass (four) \\
+C37 & A1U8$-$Q8U8 & $-7.970$ & $[-7.974,\,-7.966]$ & $-0.847\%$ & No & No & Fail \\
+C64 & A1U8$-$A1U1 & $-409.993$ & $[-410.007,\,-409.979]$ & $-23.974\%$ & Yes & Yes & Pass (four) \\
+C64 & Q8U8$-$A1U1 & $-396.210$ & $[-396.231,\,-396.190]$ & $-23.168\%$ & Yes & Yes & Pass (four) \\
+C64 & A1U8$-$Q8U8 & $-13.783$ & $[-13.790,\,-13.776]$ & $-0.806\%$ & No & Yes & Fail (1\% only) \\
+\hline
+\end{tabular*}
+\par\vspace{2pt}{\scriptsize Pos.\ check: positional-stratum criterion defined in Section~\ref{sec:criteria}.}
+\end{table*}
+
+\textbf{Paired differences.} Relative changes in Table~\ref{tab:paired} use the boot-level A1U1 mean as denominator; a negative value means that the former arm has lower latency. ``Pass (four)'' means that same sign, interval excluding zero, $|\Delta|\ge1\%$, and the positional-stratum check hold simultaneously. All six arm-pair means are negative in all three boots, and within every boot and workload all twelve block-level differences are negative, so each arm pair has 36/36 negative block-level differences over the three boots. Interval half-widths are 3.9--20.6\,$\mu$s, far below the effect sizes. From the tabulated endpoints, the absolute mean difference exceeds the interval half-width by a factor of about $2.0\times10^{3}$ to $2.9\times10^{4}$ across the six pairs; this ratio is descriptive for these data. Sign agreement and exclusion of zero establish that the direction repeats on this device and these traces. Fig.~\ref{fig:paired} shows the boot-level paired differences and interval widths.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig2_paired_diff.pdf}
+\caption{Per-boot paired differences, repeatability, and denominator sensitivity. (a) Boot-level paired means (points) and 95\% conditional $t$-intervals (lines; $\mathrm{df}=2$, $t=4.303$) for the six arm pairs; filled markers denote that all four criteria pass and open markers denote failure, and the half-widths of 3.95--20.58\,$\mu$s are invisible at the millisecond scale and are expanded in (b). (b) Each open circle is one boot's deviation from that arm-pair mean ($\mu$s), and the colored band is the same conditional interval; the panel shows $n=3$ repeatability and interval width without treating blocks as independent samples. (c) The same differences with alternative denominators, as absolute relative change on a logarithmic axis, with the 1\% threshold dashed; A1U8$-$Q8U8 is 0.847\%/0.806\% under the A1U1 denominator and 1.120\%/1.049\% under the Q8U8 denominator. The sign is the same under both denominators; only the 1\% threshold outcome changes.}
+\label{fig:paired}
+\end{figure*}
+
+On C37, A1U8 is lower than A1U1 by 237.028\,ms and Q8U8 by 229.058\,ms; on C64, the corresponding reductions are 409.993\,ms and 396.210\,ms. The two A1U8$-$Q8U8 comparisons point in the same direction with intervals far from zero, yet fail the 1\% condition, and the C37 comparison also fails the positional-stratum check. Under the protocol they are recorded as same-direction but below the protocol difference criterion.
+
+\textbf{Collection validity.} All three boots were accepted by the parser with empty error and warning lists, and all sessions completed with run records 112/112, block records 28/28, measured arm runs 72/72, zero invalid rows, and end gate 1. The longest RUN is 1.710201\,s ($4.10\times10^{8}$ cycles), allowing at most one natural wrap; of 336 RUNs, 21 have a raw \code{ccount\_end < ccount\_start} (a natural wrap), and after modulo-$2^{32}$ restoration none disagrees with the logged \code{outer\_cycles}. The dual-clock difference is positive in 336/336 rows, ranges from $+29$ to $+722$ cycles ($+0.121$ to $+3.008\,\mu$s), and has a mean of $+423.74$ cycles, far below the coarse protocol screen. Re-parsing the raw logs with the same parser and re-aggregating at $n=3$ reproduced the means, conditional intervals, and criteria of the primary analysis. The three sessions share the build and protocol, and raw logs are stored separately with boot identifiers distinguished by a hardware random number, while the same BIN and board are shared; ``independent'' therefore means separate sessions with log-reported \code{POWERON} resets only, and physical power cycling was not independently verified. The descriptive arithmetic of segment means and per-forward differences is given in Appendix~\ref{app:segment}; total-latency results are governed by Tables~\ref{tab:absolute} and~\ref{tab:paired}.
+
+\subsection{Position and Denominator}
+\label{sec:position}
+Positions 0, 1, and 2 refer to the execution slot of the first (minuend) arm in a triplet: A1U8$-$A1U1 and A1U8$-$Q8U8 use A1U8's slot, and Q8U8$-$A1U1 uses Q8U8's slot. Each stratum has four blocks per boot and workload. The deviation is the stratum mean minus the arm-pair overall mean, and the bound is $\max(3s_{\mathrm{pos}},2000\,\mathrm{cycles})$, where $s_{\mathrm{pos}}$ is the cross-boot sample standard deviation of the stratum mean; Table~\ref{tab:position} gives the per-stratum values.
+
+\begin{table*}[!t]
+\centering
+\caption{Positional-Stratum Deviations (cycles) and Bounds}
+\label{tab:position}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrl@{}}
+\hline
+Workload & Arm pair & Position 0 deviation / bound & Position 1 deviation / bound & Position 2 deviation / bound & Result \\
+\hline
+C37 & A1U8$-$A1U1 & $+1038.8$ / 4389.9 & $-32.6$ / 4792.3 & $-1006.2$ / 2722.8 & All pass \\
+C37 & Q8U8$-$A1U1 & $+4255.3$ / 5752.2 & $-1664.7$ / 2589.0 & $-2590.6$ / 5299.3 & All pass \\
+C37 & A1U8$-$Q8U8 & $+3492.5$ / 2000.0 & $-3337.5$ / 2084.0 & $-155.0$ / 3460.7 & Positions 0, 1 out \\
+C64 & A1U8$-$A1U1 & $+37.5$ / 3240.9 & $-244.6$ / 7144.3 & $+207.0$ / 2000.0 & All pass \\
+C64 & Q8U8$-$A1U1 & $+1342.9$ / 10,673.1 & $-478.1$ / 3672.8 & $-864.8$ / 10,675.9 & All pass \\
+C64 & A1U8$-$Q8U8 & $+283.3$ / 2000.0 & $+1156.1$ / 2376.6 & $-1439.4$ / 3943.9 & All pass \\
+\hline
+\end{tabular*}
+\end{table*}
+
+For A1U8$-$Q8U8 on C37, position 0 is 3492.5 cycles high (about 14.55\,$\mu$s), exceeding the 2000-cycle bound, and position 1 is 3337.5 cycles low (about 13.91\,$\mu$s), exceeding the 2084.0-cycle bound. These deviations are about 0.18\% and 0.17\% of the $-7.970$\,ms total difference, too small to support a positional-mechanism explanation; they are recorded only as a criterion failure. For C64 the same arm pair is within bounds in all three strata but still fails the 1\% condition at 0.806\%.
+
+The 2000-cycle floor is about 8.33\,$\mu$s at 240\,MHz and is part of the protocol. The position-0 bound of 2000.0 cycles for C37 A1U8$-$Q8U8 indicates that the stratum's $3\times$ sample standard deviation does not exceed 2000; lowering the floor would only tighten that bound and would not turn the $+3492.5$-cycle excursion into a pass. The position-1 bound is 2083.99 cycles (2084.0 when rounded to one decimal in Table~\ref{tab:position}) and is set by $3\times$ the sample standard deviation, so lowering the floor would not change it. The C37 failure is therefore insensitive to lowering the floor; only raising it could alter the criterion outcome, which would be a post hoc relaxation and is not done. All four comparisons against A1U1 keep every stratum deviation within its bound; the largest, C37 Q8U8$-$A1U1 at 4255.3 cycles (about 17.7\,$\mu$s), is negligible relative to the 229\,ms effect.
+
+\textbf{Denominator sensitivity.} Under the unified A1U1 denominator, A1U8$-$Q8U8 is $-0.847\%$ on C37 and $-0.806\%$ on C64; under the Q8U8 denominator, the same differences are $-1.120\%$ and $-1.049\%$. Only the threshold outcome changes; the sign and the positional-stratum results do not.
+
+\subsection{Top-1 and Logits Agreement}
+\begin{table*}[!t]
+\centering
+\caption{Top-1/Top-2 Token IDs; Margin (Top-1 Minus Top-2 Logit, 6 Decimal Places); Cross-Arm Differences (3 Significant Digits)}
+\label{tab:top1}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrp{4.4cm}@{}}
+\hline
+Workload & Top-1 / top-2 (token IDs) & Margin range & Max abs.\ cross-arm difference & Relative L2 difference & Logits digest \\
+\hline
+C37 & 432 / 426 & 0.898335--0.898336 & $3.81\times10^{-6}$ & $1.55\times10^{-7}$ & A1U1 = A1U8; Q8U8 differs \\
+C64 & 432 / 426 & 1.057776--1.057777 & $4.77\times10^{-6}$ & $1.47\times10^{-7}$ & A1U1 = A1U8; Q8U8 differs \\
+\hline
+\end{tabular*}
+\end{table*}
+
+Top-1 agrees in 72/72 measured blocks at the final position of these two fixed forced traces; the parser records top-1 token 432 and top-2 token 426 for all 336 runs, including warm-up and lead-in (Table~\ref{tab:top1}). Margin is the top-1 logit minus the top-2 logit, reported at six decimals; cross-arm differences use three significant digits. The maximum same-block cross-arm absolute logits difference is $3.81\times10^{-6}$ on C37 and $4.77\times10^{-6}$ on C64, and the relative L2 difference is $1.55\times10^{-7}$ and $1.47\times10^{-7}$; all are computed outside the timed interval. On this fixed prompt and trace, the top-1/top-2 margin is about $2.2\times10^{5}$ (C64) to $2.4\times10^{5}$ (C37) times the maximum cross-arm absolute logit difference; this ratio is descriptive for these traces only. A smaller margin or a longer generation could in principle permit a top-1 divergence, but this is a possibility, not an experimental finding. Logits differences are reported to three significant digits and not in ULP, since no reference values are available.
+
+Digest comparison gives a stronger boundary: A1U1 and A1U8 share the logits digest on each workload, whereas Q8U8 differs, so the three arms are not bitwise identical. At the final position of this fixed prompt and trace, the three arms share the same argmax and the maximum cross-arm absolute difference does not exceed $4.77\times10^{-6}$; the claim is limited to that position and trace.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Microbenchmark Intuition and the A1U8--Q8U8 Ordering}
+A1U8 uses one FP32 accumulator and 8-item manual unrolling; Q8U8 uses eight FP32 accumulators. One plausible hypothesis is that the eight independent accumulators expose more instruction-level parallelism (ILP) in the 8-element loop than the single dependency chain of A1U8, so Q8U8 would be faster. This hypothesis is testable: it would predict a per-call cycle advantage for Q8U8 under matched conditions, which would require dynamic instruction and stall counts or a calibrated per-call timer. The end-to-end point estimate points the other way---A1U8 is lower by 7.970\,ms on C37 and 13.783\,ms on C64---so if the ILP hypothesis holds, its inner-loop advantage must be offset elsewhere in the forward path. We cannot test that offset here, and the observation remains an empirical ordering awaiting explanation rather than evidence against ILP. Two static facts sharpen this into a falsifiable microarchitectural hypothesis: six of the seven projection matrices have input dimension $d=64$, so an 8-way unrolled hot loop iterates only eight times, and Q8U8 ends each row with seven data-dependent \code{add.s} reductions, whereas A1U8 issues eight \code{madd.s} into one chain. An arithmetic order-of-magnitude check is consistent with this scale: the Table~\ref{tab:quotients} gap of $-215.5\,\mu$s per forward between A1U8 and Q8U8 equals about 51,720 cycles per forward at 240\,MHz, or about 17.2 cycles per design output row across 3,000 rows. This is a design-row arithmetic check, not a dynamic counter measurement, and it is consistent in scale with Q8U8's per-row epilogue of eight accumulator initializations and seven data-dependent \code{add.s} reductions. The same six projections account for $2{,}680/3{,}000$ rows (89.3\%), where the 8-way unrolled loop executes only eight iterations---far shorter than server LLM dimensions ($d\ge1024$)---leaving insufficient trip count to amortize 8-accumulator epilogue overhead. At such short trip counts the dependent epilogue may consume the ILP benefit of eight accumulators; testing this requires dynamic counters, which were not collected.
+
+The point estimates are small relative to the A1U1 contrast: 0.847\% and 0.806\% under the A1U1 denominator, and 1.120\% and 1.049\% under Q8U8's own mean. This is the source of the threshold sensitivity: because the protocol uses the A1U1 mean for all three arm pairs, ``below 1\%'' holds only under that denominator. The C37 comparison also fails the positional-stratum check at positions 0 and 1; changing the denominator affects neither the sign nor that check. We therefore record ``same direction but below the protocol difference criterion,'' not ``no difference'' or ``equivalent.'' The 1\% threshold has no reference invariance: the same absolute difference passes or fails depending on which arm mean is the denominator. The positional bound is likewise data-referential and widens with the estimated dispersion. The same rule is permissive in one stratum and binding in another because $s_{\mathrm{pos}}$ differs. We therefore describe both criteria as protocol-defined screens whose outcomes depend on the chosen reference and on the estimated spread, rather than as reference-free statistical tests. In this 260K model (where 89.3\% of Q8 output rows have $d=64$ and $W_2$ has $d=172$), A1U8 achieves the full 23.97\%--25.20\% end-to-end latency reduction while matching A1U1's final-position logits digest (at the final position of these two fixed forced traces, A1U1 = A1U8 in Table~\ref{tab:top1}); establishing a general dimension crossover requires sweeping $d$ directly.
+
+\subsection{Instrumentation, Probes, and the Attribution Gap}
+Only the paired campaign supplies latency claims: it measures end-to-end latency with probes off and therefore cannot assign the difference to the call level. A separate preliminary probe-perturbation check (D4) was run to test whether probes alter the timing trajectory, and it is the reason the main campaign stayed probe-off. D4 used four independent boots and 24 stratified combinations (two workloads $\times$ three arms $\times$ two probe modes $\times$ two lead-in states; no lead-in or one untimed lead-in, \code{lead0} and \code{lead1}), each with $n=4$ and a 90\% $t$-interval. An $F$ statistic compares first-versus-last rounds of a triplet under one probe state, and a $P$ statistic compares probe-on and probe-off differences after subtracting a fixed calibrated overhead. The $F$ gate requires the interval within $\pm\max(3\times\text{sd},2000)$ cycles with the same sign in all four repeats; the $P$ gate requires it within $\pm\max(3\times\text{sd},10\%\times|\mathrm{mean}(p)|)$ cycles.
+
+Of the 24 combinations, 21 fail the preset conjunctive $F/P$ gates. Sign reversals of the first--last round difference are concentrated in \code{lead1} (11/12), whereas F-interval excursions (7/8) and P-interval excursions (2/2) occur mostly or entirely in \code{lead0}. D4 is therefore reported as a failed gate: a failed gate is compatible with perturbation, design artifacts, or both, so 21/24 is not causal evidence of perturbation, nor are the three passing combinations evidence of its absence. D4 is separate from the paired campaign, and its design is limited by fixed ordering, shared boots, and self-referential gates.
+
+Instrumentation exposes call-level information but may alter the timing trajectory, whereas an untimed lead-in stabilizes the first-round state while introducing carry-over from prior runs. A short triplet reduces acquisition time but heightens sensitivity to first-round state and position. These design trade-offs define the diagnostic's scope and lead into the validity boundaries below.
+
+\subsection{Threats to Validity and Future Work}
+\textbf{Internal validity.} Within each boot, C37 always precedes C64, so workload is confounded with time, thermal state, and drift, and no causal workload comparison is possible. The twelve-block sequence is fixed and identical across boots, so arm order and arm differences cannot be fully separated. The positional-stratum check is a descriptive stability rule with data-referential bounds rather than an equivalence test or a physical criterion. Probes-off runs provide no independent GEMV call count or per-call cycles; a recorded zero means the instrument was not enabled, and the design constant 35 is not a measured count. D4 failed its conjunction, so no call-level evidence assigns the difference to a submodule. Static instruction and stack-frame facts are not dynamic counts, stall cycles, or cache/thermal data. All three implementations are scalar C reference baselines, and absent SIMD data do not show that SIMD is unhelpful.
+
+\textbf{Statistical and construct validity.} Section~\ref{sec:criteria} defines the protocol scope: three boots ($\mathrm{df}=2$) give same-board conditional intervals, not device-population inference, although boot-to-boot dispersion is small (arm-mean range at most 0.010\,ms). The analysis is exploratory: effect size, $\alpha$, and power were not pre-specified, no minimum detectable effect or $p$-value is reported, and no family-wise correction or equivalence test is applied. The six comparison units (three arm pairs $\times$ two workloads) share the same boots and are not mutually independent; an interval half-width is not a generalizable detection limit. The 1\% threshold and 2000-cycle floor (about 8.33\,$\mu$s at 240\,MHz) are protocol screens, sensitive to the denominator, with no external registration; a pass obtained by raising the threshold is not treated as a result.
+
+\textbf{External validity.} The study uses one ESP32-S3 (QFN56), one model, one BIN, and one quantization format; results do not extrapolate to other chips, memory hierarchies, or formats. The 240\,MHz value is checked at startup and not swept; no energy, junction-temperature, or dynamic-frequency effect is reported. Final-position top-1 covers one position, one token, and one trace, not a full generation or other prompts. The 260K model fits in internal SRAM and the flash-mapped read-only section (388,832\,B model-resident), and the measurement path never allocated the 8\,MB external PSRAM; external-PSRAM bandwidth behavior was therefore not measured here. For larger models that spill to external PSRAM and become memory-bound, the 23\%--25\% unrolling benefit may attenuate, a case not tested here.
+
+\textbf{Future work.} Future work would increase the number of boots and balance workload order. A follow-up protocol would require lead-in and positional diagnostics to pass before pursuing call-level attribution with a calibrated probe that leaves the numerical trajectory invariant while reporting probe overhead and closure residual. Energy conclusions would additionally require power and thermal state to be measured together, and cross-device conclusions would require repeating the paired design across boards, models, and BINs.
+
+\section{Conclusion}
+\label{sec:conclusion}
+On one ESP32-S3, with one INT8-weight-quantized small model, one BIN, a fixed prompt and token trace, and three separate sessions with log-reported \code{POWERON} resets (physical power cycling not independently verified), we compared the end-to-end latency of three scalar Q8 GEMV implementations using a paired design of 72 measured blocks and 216 measured arm runs. Under the conjunction of boot-level paired means, conditional $t$-intervals, a 1\% threshold, and the positional-stratum check, A1U8 and Q8U8 satisfy the protocol conditions relative to A1U1 on both C37 and C64, with end-to-end latency reductions of 23.17\%--25.20\% ($-237.028$ and $-229.058$\,ms on C37; $-409.993$ and $-396.210$\,ms on C64). In this 260K model, where 89.3\% of Q8 output rows have $d=64$ and $W_2$ has $d=172$, A1U8 is the engineering choice: it delivers the full 23.97\%--25.20\% end-to-end latency reduction, is slightly faster than Q8U8 ($-7.970$ and $-13.783$\,ms), and matches A1U1's final-position logits digest at the final position of these two fixed forced traces (A1U1 = A1U8); establishing a general dimension crossover requires sweeping $d$ directly. For systems engineers, that combination of latency and numerical stability is the practical outcome of the campaign.
+
+Methodologically, the study separates repeatability from attribution. All measurement runs had probes off, and the GEMV call count was unobservable; the D4 probe diagnostic failed 21 of 24 stratified combinations, so the repeatable end-to-end difference is supported by the paired criteria while a call-level mechanism is not established. The A1U8$-$Q8U8 differences do not meet the protocol difference criterion under the unified A1U1 denominator ($-0.847\%$ and $-0.806\%$), although their sign is denominator-invariant. Top-1 agrees in 72/72 measured blocks at the final position of these two fixed forced traces, and the maximum cross-arm absolute logits difference does not exceed $4.77\times10^{-6}$, whereas the Q8U8 digest differs.
+
+The scope is one board, one model, fixed traces, and three log-reported power-on sessions; the study does not establish a general performance ranking, quality equivalence, or a pure context effect. Future work will increase the boot count, balance workload order, and pursue call-level attribution with a calibrated probe.
+
+\appendix
+\section{Descriptive Arithmetic of Segmented Latency}
+\label{app:segment}
+
+\begin{table*}[!t]
+\centering
+\caption{Segment Means and Paired Differences for the First Boot ($\mu$s)}
+\label{tab:segment}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\hline
+Workload & Segment & A1U1 & A1U8 & Q8U8 & A1U8$-$A1U1 & Q8U8$-$A1U1 & A1U8$-$Q8U8 \\
+\hline
+C37 & Prefill & 119,462.33 & 87,437.50 & 88,515.08 & $-32,024.83$ & $-30,947.25$ & $-1077.58$ \\
+C37 & Decode & 821,267.42 & 616,260.75 & 623,152.42 & $-205,006.67$ & $-198,115.00$ & $-6891.67$ \\
+C64 & Prefill & 119,461.67 & 87,438.58 & 88,518.17 & $-32,023.08$ & $-30,943.50$ & $-1079.58$ \\
+C64 & Decode & 1,590,676.42 & 1,212,702.25 & 1,225,402.58 & $-377,974.17$ & $-365,273.83$ & $-12,700.34$ \\
+\hline
+\end{tabular*}
+\end{table*}
+
+Table~\ref{tab:segment} gives the prefill and decode segment means and their differences for the first boot; the three-boot total-latency summary is Table~\ref{tab:absolute}. Segment values are displayed at 0.01\,$\mu$s from the raw timings. For same-precision values the segment sum differs from the full-precision total by no more than 0.01\,$\mu$s; comparison against the three-decimal millisecond table adds up to 0.5\,$\mu$s of display rounding. The twelve per-forward quotients below were recomputed from the full-precision segment means; after rounding to 0.01\,$\mu$s they agree with the tabulated values, and each arm's prefill plus decode sums to its total within floating-point rounding in the least significant digit. Values come from firmware segment timing.
+
+
+
+Dividing each segment difference by its forward count gives the per-forward quotients in Table~\ref{tab:quotients}.
+
+\begin{table}[!t]
+\centering
+\caption{Per-Forward Quotients of Segment Differences ($\mu$s per forward)}
+\label{tab:quotients}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Segment & Forwards & A1U8$-$A1U1 & Q8U8$-$A1U1 & A1U8$-$Q8U8 \\
+\hline
+C37 prefill & 5  & $-6404.97$ & $-6189.45$ & $-215.52$ \\
+C37 decode  & 32 & $-6406.46$ & $-6191.09$ & $-215.36$ \\
+C64 prefill & 5  & $-6404.62$ & $-6188.70$ & $-215.92$ \\
+C64 decode  & 59 & $-6406.34$ & $-6191.08$ & $-215.26$ \\
+\hline
+\end{tabular}
+\end{table}
+
+All values carry the sign of the original segment difference. The four A1U8$-$A1U1 quotients lie between $-6406.5$ and $-6404.6\,\mu$s, the four Q8U8$-$A1U1 quotients are about $-6.190$\,ms per forward, and the four A1U8$-$Q8U8 quotients are about $-215.5\,\mu$s per forward. The A1U8$-$Q8U8 values are obtained only from the segment means of the first boot; they are single-boot descriptive quotients.
+
+The difference between the C37 and C64 paired differences (about 237/229\,ms on C37 and 410/396\,ms on C64) is arithmetically consistent with the forward-count difference (37 versus 64), and the per-forward quotient is nearly constant. Tables~\ref{tab:segment} and~\ref{tab:quotients} report whole-forward segment latency differences, not isolated GEMV times. The nearly constant per-forward difference (for A1U8$-$A1U1, $-6{,}404.97$ versus $-6{,}406.46\,\mu$s per forward on C37) alongside rising total per-forward latency ($23.89$\,ms per forward for C37 prefill, $25.66$\,ms for C37 decode, and $26.96$\,ms for C64 decode) is consistent with an Amdahl-dilution pattern: attention and the unconditional FP32 LM head do not shrink with the GEMV change, so the relative latency reduction narrows from 25.20\% (C37) to 23.97\% (C64). This reading is subject to the fixed C37-before-C64 ordering and does not constitute an isolated GEMV time-share measurement.
+
+\section*{Data Availability}
+\label{sec:data}
+The de-identified aggregate tables, the 72-block records, the paired data shown in Fig.~\ref{fig:paired}, and the D4 definitions and calibration values are archived locally and are available from the corresponding author upon reasonable request, pending public release. Device identifiers, raw logs, firmware images, and build identities are excluded from the archived package. % TODO(data-link): add repository URL or DOI only after an actual public release.
+
+\section*{Acknowledgment}
+% TODO(authors): add the real author biographies, affiliations, and funding.
+Claude Code was used for language polishing, editing, and structural revision across Sections~I--VI, and OpenAI Codex assisted with drafting analysis and validation scripts and checking numerical consistency. No experimental measurements, hardware logs, or bibliographic references were generated by AI tools. The authors designed the experiments, collected all hardware logs, independently verified every reported number and script output, and take full responsibility for the content of this publication.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{0pt}
+\scriptsize
+
+\bibitem{deeploy2024} M. Scherer \emph{et al.}, ``Deeploy: Enabling energy-efficient deployment of small language models on heterogeneous microcontrollers,'' \emph{IEEE Trans. Comput.-Aided Design Integr. Circuits Syst.}, vol.~43, no.~11, pp.~4009--4020, 2024, doi: \url{10.1109/TCAD.2024.3443718}.
+
+\bibitem{edgevolution2026} R. Groh, S. Dendorfer, M. \'Avila Pava, E. Egle, S. Zimmermann, and A. M. Kist, ``EdgeVolution: Democratizing multi-objective neural architecture search and end-to-end deployment on microcontrollers,'' \emph{Commun. Eng.}, vol.~5, Art. no.~113, 2026, doi: \url{10.1038/s44172-026-00708-2}.
+
+\bibitem{bochem2025} S. Bochem, V. J. B. Jung, A. S. Prasad, F. Conti, and L. Benini, ``Distributed inference with minimal off-chip traffic for Transformers on low-power MCUs,'' in \emph{Proc. Design, Autom. Test Eur. Conf. (DATE)}, 2025, pp.~1--7, doi: \url{10.23919/DATE64628.2025.10992712}.
+
+\bibitem{mobilellm2024} Z. Liu \emph{et al.}, ``MobileLLM: Optimizing sub-billion parameter language models for on-device use cases,'' in \emph{Proc. 41st Int. Conf. Mach. Learn. (ICML)}, PMLR, vol.~235, 2024, pp.~32431--32454.
+
+\bibitem{cmsisnn2018} L. Lai, N. Suda, and V. Chandra, ``CMSIS-NN: Efficient neural network kernels for Arm Cortex-M CPUs,'' arXiv:1801.06601, Jan. 2018, doi: \url{10.48550/arXiv.1801.06601}.
+
+\bibitem{pulpnn2020} A. Garofalo, M. Rusci, F. Conti, D. Rossi, and L. Benini, ``PULP-NN: Accelerating quantized neural networks on parallel ultra-low-power RISC-V processors,'' \emph{Philos. Trans. Roy. Soc. A}, vol.~378, no.~2164, Art. no.~20190155, 2020, doi: \url{10.1098/rsta.2019.0155}.
+
+\bibitem{tflm2021} R. David \emph{et al.}, ``TensorFlow Lite Micro: Embedded machine learning on TinyML systems,'' in \emph{Proc. Mach. Learn. Syst. (MLSys)}, vol.~3, 2021, pp.~800--811.
+
+\bibitem{capotondi2020cmixnn} A. Capotondi, M. Rusci, M. Fariselli, and L. Benini, ``CMix-NN: Mixed low-precision CNN library for memory-constrained edge devices,'' \emph{IEEE Trans. Circuits Syst. II, Exp. Briefs}, vol.~67, no.~5, pp.~871--875, 2020, doi: \url{10.1109/TCSII.2020.2983648}.
+
+\bibitem{mlperftiny2021} C. Banbury \emph{et al.}, ``MLPerf Tiny benchmark,'' in \emph{Proc. NeurIPS Datasets and Benchmarks Track (Round 1)}, vol.~1, 2021.
+
+\bibitem{mlperfinference2020} V. J. Reddi \emph{et al.}, ``MLPerf inference benchmark,'' in \emph{Proc. ACM/IEEE Int. Symp. Comput. Archit. (ISCA)}, 2020, pp.~446--459, doi: \url{10.1109/ISCA45697.2020.00045}.
+
+\bibitem{georges2007rigorous} A. Georges, D. Buytaert, and L. Eeckhout, ``Statistically rigorous Java performance evaluation,'' in \emph{Proc. 22nd ACM SIGPLAN Conf. Object-Oriented Program., Syst., Lang., Appl. (OOPSLA)}, 2007, pp.~57--76, doi: \url{10.1145/1297027.1297033}.
+
+\bibitem{kalibera2013rigorous} T. Kalibera and R. Jones, ``Rigorous benchmarking in reasonable time,'' in \emph{Proc. Int. Symp. Memory Manage. (ISMM)}, 2013, pp.~63--74, doi: \url{10.1145/2464157.2464160}.
+
+\bibitem{zhang2025simd} K. Zhang and H. Poonawala, ``Optimizing Edge-AI on the ESP32-S3 using SIMD,'' in \emph{Proc. IEEE Int. Perform., Comput., Commun. Conf. (IPCCC)}, 2025, pp.~1--2, doi: \url{10.1109/IPCCC66453.2025.11304640}.
+
+\bibitem{chen2026alibi} T.-R. Chen, ``The integer alibi: Localizing cross-kernel divergence in INT8-quantized LLM inference,'' arXiv:2608.13756, Aug. 2026, doi: \url{10.48550/arXiv.2608.13756}.
+
+\bibitem{higham1993} N. J. Higham, ``The accuracy of floating point summation,'' \emph{SIAM J. Sci. Comput.}, vol.~14, no.~4, pp.~783--799, 1993, doi: \url{10.1137/0914050}.
+
+\bibitem{ahrens2020} W. Ahrens, J. Demmel, and H. D. Nguyen, ``Algorithms for efficient reproducible floating point summation,'' \emph{ACM Trans. Math. Softw.}, vol.~46, no.~3, pp.~1--49, 2020, doi: \url{10.1145/3389360}.
+
+\bibitem{xie2024fprev} P. Xie, Y. Gao, Y. Wang, and J. Xue, ``Revealing floating-point accumulation orders in software/hardware implementations,'' in \emph{Proc. USENIX Annu. Tech. Conf. (USENIX ATC)}, Jul. 2025, pp.~1425--1440.
+
+\bibitem{espressiftrm} Espressif Systems, ``ESP32-S3 technical reference manual,'' [Online]. Available: \url{https://documentation.espressif.com/esp32-s3_technical_reference_manual_en.pdf}. [Accessed: Dec. 1, 2026].
+
+\end{thebibliography}
+
+% Conditional author-biography block: enable by uncommenting and
+% \input{AUTHOR_BIOS_TEMPLATE} after supplying verified biographies.
+% \input{AUTHOR_BIOS_TEMPLATE}
+
+\EOD
+
+\end{document}
